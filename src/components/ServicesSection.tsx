@@ -45,15 +45,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
     },
     {
       num: '04',
-      title: 'Connection Design & Stamping',
+      title: 'Connection Design & PE/SE Stamping',
       tag: 'Engineering & PE Stamp',
-      desc: 'Verified structural connection calculations and engineering verification using Advance Design Steel Connections (ADSC) and IDEA StatiCa, complete with PE/SE stamped calculation books.',
+      desc: 'Verified structural connection calculations and FEA engineering verification using Advance Design Steel Connections (ADSC) and IDEA StatiCa, complete with PE/SE stamped calculation books ready for city authority review.',
       highlights: [
-        'Moment, shear, vertical bracing, and seismic connection design',
-        'PE / SE licensed engineer stamping across US and Canadian provinces',
-        'Complete calculation packages with limit state checks'
+        'Moment, shear, vertical chevron bracing, truss node, and high-seismic connection design (AISC 341)',
+        'PE / SE licensed engineer stamping across 50 US States and Canadian provinces',
+        'Complete calculation packages with limit-state checks: bolt shear, bearing, block shear & weld capacities',
+        'Economical connection design balancing shop fabrication labor and field erection safety'
       ],
-      compliance: 'AISC 341 Seismic Provisions / ADSC Verification'
+      compliance: 'AISC 360-16 · AISC 341 Seismic · CISC S16 · IDEA StatiCa FEA'
     },
     {
       num: '05',
@@ -99,7 +100,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
             <div
               key={srv.num}
               className={`rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 p-6 sm:p-8 shadow-xs hover:border-[#0099ff] transition-all border-t-4 ${
-                idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#e8250e]'
+                idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
               }`}
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -108,12 +109,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                 <div className="lg:col-span-7 space-y-3">
                   <div className="flex items-center gap-3">
                     <span className={`font-mono text-xs font-semibold px-2.5 py-1 rounded-md ${
-                      idx % 2 === 0 ? 'text-[#0099ff] bg-[#0099ff]/10' : 'text-[#e8250e] bg-[#e8250e]/10'
+                      idx % 2 === 0 ? 'text-[#0099ff] bg-[#0099ff]/10' : 'text-[#f47106] bg-[#f47106]/10'
                     }`}>
                       {srv.num}
                     </span>
                     <span className={`label font-semibold ${
-                      idx % 2 === 0 ? 'text-[#0099ff]' : 'text-[#e8250e]'
+                      idx % 2 === 0 ? 'text-[#0099ff]' : 'text-[#f47106]'
                     }`}>
                       {srv.tag}
                     </span>
@@ -144,7 +145,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                       {srv.highlights.map((h, i) => (
                         <li key={i} className="flex items-center gap-2.5">
                           <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                            idx % 2 === 0 ? 'bg-[#0099ff]' : 'bg-[#e8250e]'
+                            idx % 2 === 0 ? 'bg-[#0099ff]' : 'bg-[#f47106]'
                           }`} />
                           <span>{h}</span>
                         </li>

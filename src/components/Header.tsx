@@ -97,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
                   {isActive && (
                     <motion.span
                       layoutId="nav-dot"
-                      className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#e8250e]"
+                      className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#f47106]"
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     />
                   )}
@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
 
             <button
               onClick={onOpenEnquire}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-4.5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-base font-sans font-bold tracking-wide text-white bg-gradient-to-r from-[#e8250e] to-[#cf1f0a] hover:from-[#cf1f0a] hover:to-[#b51806] transition-all shadow-md shadow-[#e8250e]/20 active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-4.5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-base font-sans font-bold tracking-wide text-white bg-[#f47106] hover:bg-[#dc6000] transition-all shadow-sm active:scale-[0.98]"
             >
               <span>Get Quote</span>
               <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />

@@ -1,12 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-display: "Sora", "Manrope", system-ui, sans-serif;
+  --font-sans: "Archivo", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: "Sora", "Archivo", "Manrope", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", monospace;
-  --font-heading: "Sora", "Manrope", system-ui, sans-serif;
+  --font-heading: "Sora", "Archivo", "Manrope", system-ui, sans-serif;
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --color-ink: #14213D;
+  --color-night: #0B1626;
+  --color-night-soft: #121F33;
+  --color-logo: #1270F9;
+  --color-brand: #0099ff;
+  --color-brand-dark: #007acc;
+  --color-accent: #f47106;
+  --color-accent-dark: #dc6000;
+  --color-green: #28A44A;
+  --color-muted: #5A6578;
+  --color-line: #E4E7EC;
+  --color-surface: #F6F7F9;
+  --color-tint: #EEF4FD;
 }
 
 @layer base {
@@ -28,8 +42,8 @@
     --color-brand-dark: #007acc;
     --color-brand-light: #38bdf8;
 
-    --color-accent: #e8250e;
-    --color-accent-hover: #cf1f0a;
+    --color-accent: #f47106;
+    --color-accent-hover: #dc6000;
 
     --color-text-main: #0f172a;
     --color-text-secondary: #334155;
@@ -101,6 +115,22 @@
   /* Page frame */
   .shell {
     @apply mx-auto w-full max-w-[92rem] px-6 sm:px-10 lg:px-16;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .h-section {
+    @apply font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-slate-900 sm:text-[40px] lg:text-[46px];
+  }
+
+  .lead {
+    @apply text-[15px] sm:text-[17px] leading-[1.65] text-slate-600;
+  }
+
+  .logo-stripe {
+    background: linear-gradient(90deg, #1270F9 0%, #F47106 50%, #28A44A 100%);
   }
 
   .section {
@@ -184,15 +214,15 @@
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-[#e8250e] to-[#cf1f0a] text-white hover:from-[#cf1f0a] hover:to-[#b51806] shadow-md shadow-[#e8250e]/25 font-bold;
+    @apply bg-[#f47106] text-white hover:bg-[#dc6000] shadow-sm font-bold;
   }
 
   .btn-accent {
-    @apply bg-gradient-to-r from-[#e8250e] to-[#cf1f0a] text-white hover:from-[#cf1f0a] hover:to-[#b51806] shadow-md shadow-[#e8250e]/25 font-bold;
+    @apply bg-[#f47106] text-white hover:bg-[#dc6000] shadow-sm font-bold;
   }
 
   .btn-secondary {
-    @apply bg-gradient-to-r from-[#0099ff] to-[#007acc] text-white hover:from-[#0088e6] hover:to-[#006bb3] shadow-md shadow-[#0099ff]/25 font-bold;
+    @apply bg-[#0099ff] text-white hover:bg-[#007acc] shadow-sm font-bold;
   }
 
   .btn-ghost {

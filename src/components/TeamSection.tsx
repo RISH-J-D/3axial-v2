@@ -23,7 +23,7 @@ export const TeamSection: React.FC = () => {
             <div
               key={member.id}
               className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-7 text-center shadow-xs hover:border-[#0099ff] transition-all border-t-4 ${
-                idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#e8250e]'
+                idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
               }`}
             >
               <div className="w-28 h-28 rounded-full overflow-hidden mx-auto mb-5 border-2 border-[#929da7]/30">

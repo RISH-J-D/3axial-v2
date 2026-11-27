@@ -83,7 +83,7 @@ export const SampleDrawingsSection: React.FC = () => {
           <div
             key={draw.id}
             className={`group rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 shadow-xs overflow-hidden flex flex-col justify-between cursor-pointer hover:border-[#0099ff] transition-all border-t-4 ${
-              idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#e8250e]'
+              idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
             }`}
             onClick={() => setActiveDrawing(draw)}
           >
@@ -115,7 +115,7 @@ export const SampleDrawingsSection: React.FC = () => {
                   <span className="text-slate-500 font-mono text-[11px]">
                     PDF / DWG Vector Sheet
                   </span>
-                  <span className="link-line text-xs font-mono font-medium text-[#0099ff] group-hover:text-[#e8250e]">
+                  <span className="link-line text-xs font-mono font-medium text-[#0099ff] group-hover:text-[#f47106]">
                     <span>Inspect</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>

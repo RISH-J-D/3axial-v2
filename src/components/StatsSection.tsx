@@ -3,24 +3,24 @@ import React from 'react';
 export const StatsSection: React.FC = () => {
   const stats = [
     {
-      number: '25+',
-      label: 'Years Combined Expertise',
-      desc: 'Deep roots in AISC/CISC structural detailing and field fabrication'
+      number: 'PE / SE',
+      label: 'Licensed Connection Design',
+      desc: 'AISC 360/341 stamped calculation books across 50 US States and Canada'
     },
     {
-      number: '800+',
-      label: 'Successful Projects',
-      desc: 'Commercial towers, industrial plants & complex stadium roofs'
+      number: '0%',
+      label: 'Shop Floor Rework (QA/QC)',
+      desc: 'Strict 3-tier internal checking protocol guarantees zero fit-up errors'
     },
     {
-      number: '15+',
-      label: 'Countries Served',
-      desc: 'Engineering partners across North America, Europe & APAC'
+      number: '1200+',
+      label: 'Delivered Projects',
+      desc: 'Commercial towers, industrial plants, stadiums & complex infrastructure'
     },
     {
-      number: '100+',
-      label: 'Happy Fabricators',
-      desc: 'Long-term fabricator, erector, and general contractor trust'
+      number: '100%',
+      label: 'AISC & CISC Code Rigor',
+      desc: 'Clash-free Tekla 3D BIM models with automated DSTV/NC1 CNC data'
     }
   ];
 
@@ -32,12 +32,12 @@ export const StatsSection: React.FC = () => {
             <div
               key={index}
               className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs hover:border-[#0099ff] transition-all border-t-4 ${
-                index % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#e8250e]'
+                index % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
               }`}
             >
               <div className="mb-2">
                 <span className={`display-sm text-3xl font-display font-medium tracking-tight ${
-                  index % 2 === 0 ? 'text-[#0099ff]' : 'text-[#e8250e]'
+                  index % 2 === 0 ? 'text-[#0099ff]' : 'text-[#f47106]'
                 }`}>
                   {item.number}
                 </span>

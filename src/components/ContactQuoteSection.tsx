@@ -243,22 +243,22 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
               href="https://maps.app.goo.gl/QZQ683EXPvxZHiecA"
               target="_blank"
               rel="noopener noreferrer"
-              className="group block bg-[#fdfdfe] border border-[#929da7]/35 hover:border-[#e8250e] rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-md transition-all border-l-4 border-l-[#e8250e]"
+              className="group block bg-[#fdfdfe] border border-[#929da7]/35 hover:border-[#f47106] rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-md transition-all border-l-4 border-l-[#f47106]"
               title="Open Austin USA Branch Office on Google Maps"
             >
               <div className="flex items-start justify-between gap-3 mb-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#e8250e]/10 text-[#e8250e] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#f47106]/10 text-[#f47106] flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="label text-[#e8250e] font-bold block text-[11px]">USA Branch Office</span>
-                    <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-[#e8250e] transition-colors">
+                    <span className="label text-[#f47106] font-bold block text-[11px]">USA Branch Office</span>
+                    <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-[#f47106] transition-colors">
                       North American Operations (Austin, TX)
                     </h4>
                   </div>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#e8250e] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
+                <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#f47106] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal pl-12 mt-2">
@@ -266,7 +266,7 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
                 AUSTIN, TX 78731, USA
               </p>
 
-              <div className="pl-12 mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-[#e8250e]">
+              <div className="pl-12 mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-[#f47106]">
                 <span>View on Google Maps</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </div>
@@ -280,7 +280,7 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
                 </div>
                 <div>
                   <h4 className="font-display font-bold text-slate-900 text-sm">Direct Phone</h4>
-                  <a href="tel:+16506956923" className="text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#e8250e] transition-colors block mt-0.5">
+                  <a href="tel:+16506956923" className="text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#f47106] transition-colors block mt-0.5">
                     +1 (650) 695-6923
                   </a>
                   <span className="text-xs text-slate-500 font-mono">24/7 dual-shift operations across US & APAC hours</span>
@@ -293,7 +293,7 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
                 </div>
                 <div>
                   <h4 className="font-display font-bold text-slate-900 text-sm">Email Enquiries</h4>
-                  <a href="mailto:info@3axialsteeldetail.com" className="text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#e8250e] transition-colors block mt-0.5">
+                  <a href="mailto:info@3axialsteeldetail.com" className="text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#f47106] transition-colors block mt-0.5">
                     info@3axialsteeldetail.com
                   </a>
                   <span className="text-xs text-slate-500 font-mono">Drawing files & RFQ submissions</span>

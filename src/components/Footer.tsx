@@ -84,8 +84,17 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
               <span className="chip bg-white/[0.08] border-white/15 text-white/95 font-medium text-xs">
                 AISC Licensed Partner
               </span>
+              <span className="chip bg-white/[0.08] border-emerald-500/30 text-emerald-300 font-medium text-xs">
+                PE/SE Stamped Connections
+              </span>
+              <span className="chip bg-white/[0.08] border-blue-400/30 text-blue-300 font-medium text-xs">
+                3-Tier Zero-Rework QA/QC
+              </span>
               <span className="chip bg-white/[0.08] border-white/15 text-white/95 font-medium text-xs">
                 NISD Member
+              </span>
+              <span className="chip bg-white/[0.08] border-orange-400/30 text-orange-300 font-medium text-xs">
+                IDEA StatiCa &amp; ADSC
               </span>
               <span className="chip bg-white/[0.08] border-white/15 text-white/95 font-medium text-xs">
                 Tekla Certified
@@ -134,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
             {/* Direct Phone & Email */}
             <div className="space-y-3 text-sm sm:text-base text-slate-300">
               <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#e8250e] shrink-0" />
+                <Phone className="w-4 h-4 text-[#f47106] shrink-0" />
                 <a href="tel:+16506956923" className="hover:text-white transition-colors font-mono font-medium">
                   +1 (650) 695-6923
                 </a>
@@ -160,20 +169,20 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
               </div>
             </div>
 
-            {/* Coimbatore Branch Address (Clickable Google Map Link) */}
+            {/* Coimbatore Branch Address */}
             <a
               href="https://maps.app.goo.gl/gKHvPtPitJQvQEdZ9?g_st=aw"
               target="_blank"
               rel="noopener noreferrer"
-              className="group block p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-emerald-500 transition-all"
+              className="group block p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#0099ff] transition-all"
               title="Open Coimbatore Branch in Google Maps"
             >
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                <MapPin className="w-4 h-4 text-[#0099ff] shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-mono font-bold text-emerald-400">BRANCH OFFICE (Coimbatore)</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-400 transition-colors" />
+                    <span className="text-xs font-mono font-bold text-[#0099ff]">BRANCH OFFICE (Coimbatore)</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0099ff] transition-colors" />
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed font-normal">
                     Door No 438 A, 1st Floor, Kamarajar Rd, Peelamedu, Lakshmipuram, Coimbatore, Tamil Nadu - 641004, India
@@ -182,20 +191,20 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
               </div>
             </a>
 
-            {/* USA Branch Office Address (Clickable Google Map Link) */}
+            {/* USA Branch Office Address */}
             <a
               href="https://maps.app.goo.gl/QZQ683EXPvxZHiecA"
               target="_blank"
               rel="noopener noreferrer"
-              className="group block p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#e8250e] transition-all"
+              className="group block p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#f47106] transition-all"
               title="Open Austin USA Branch Office in Google Maps"
             >
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#e8250e] shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                <MapPin className="w-4 h-4 text-[#f47106] shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-mono font-bold text-[#e8250e]">USA BRANCH (Austin, TX)</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#e8250e] transition-colors" />
+                    <span className="text-xs font-mono font-bold text-[#f47106]">USA BRANCH (Austin, TX)</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#f47106] transition-colors" />
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed font-normal">
                     5900 BALCONES DR STE 100, AUSTIN, TX 78731
@@ -210,7 +219,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
         {/* Bottom Legal / Timezone Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs sm:text-sm font-mono text-slate-400 border-t border-white/[0.08]">
           <p>© {new Date().getFullYear()} 3Axial Steel Detailing Services Pvt Ltd. All rights reserved.</p>
-          <p className="tracking-widest uppercase text-slate-400">Bengaluru (HQ) · Coimbatore · Austin, TX · London · Sydney</p>
+          <p className="tracking-widest uppercase text-slate-400">Bengaluru (HQ) · Coimbatore · Austin, TX · Global</p>
         </div>
 
       </div>

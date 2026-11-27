@@ -47,7 +47,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onShowToast }) =
               transition={{ duration: 0.4 }}
               viewport={{ once: true }}
               className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-8 sm:p-10 shadow-xs hover:border-[#0099ff] transition-all flex flex-col justify-between border-t-4 ${
-                idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#e8250e]'
+                idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
               }`}
             >
               <div>
@@ -55,7 +55,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onShowToast }) =
                   <span className="chip text-[#0099ff]">
                     {job.department}
                   </span>
-                  <span className="label text-[#e8250e]">
+                  <span className="label text-[#f47106]">
                     {job.location}
                   </span>
                 </div>

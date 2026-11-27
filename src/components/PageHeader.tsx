@@ -17,57 +17,38 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   onNavigateHome
 }) => {
   return (
-    <div className="relative bg-gradient-to-r from-[#647482] via-[#929da7] to-[#5b6a77] border-b-4 border-[#e8250e] py-10 sm:py-14 overflow-hidden shadow-sm">
-      {/* Structural Steel Construction Backdrop Texture */}
-      <img
-        src="/steel-construction-bg.jpg"
-        alt=""
-        loading="eager"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-30 mix-blend-overlay pointer-events-none"
-      />
-
-      {/* Atmospheric Engineering Lighting using #0099ff & #e8250e */}
-      <div 
-        aria-hidden="true" 
-        className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_15%_25%,rgba(0,153,255,0.28),transparent_70%)] pointer-events-none" 
-      />
-      <div 
-        aria-hidden="true" 
-        className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_85%_75%,rgba(232,37,14,0.15),transparent_65%)] pointer-events-none" 
-      />
-
+    <div className="relative bg-[#f8fafc] border-b border-[#cbd5e1] py-10 sm:py-14 overflow-hidden">
       <div className="shell relative z-10">
         {/* Breadcrumb Trail */}
-        <div className="flex items-center gap-2 text-xs font-mono text-white/90 mb-3">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-3">
           <button 
             onClick={onNavigateHome}
-            className="hover:text-white transition-colors underline-offset-2 hover:underline"
+            className="hover:text-[#0099ff] transition-colors underline-offset-2 hover:underline font-medium"
           >
             Home
           </button>
-          <ChevronRight className="w-3.5 h-3.5 text-white/60" />
-          <span className="px-2.5 py-0.5 rounded-full bg-[#0099ff] text-white text-[11px] font-mono font-medium shadow-sm">
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          <span className="px-2.5 py-0.5 rounded-full bg-[#0099ff]/10 text-[#0099ff] border border-[#0099ff]/20 text-[11px] font-mono font-semibold">
             {currentTab}
           </span>
         </div>
 
         {/* Page Overline Chip */}
         <div className="mb-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-widest text-[#e8250e] bg-[#fdfdfe] border border-[#e8250e]/30 shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e8250e]" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-widest text-[#f47106] bg-white border border-[#f47106]/30 shadow-xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#f47106]" />
             {badge}
           </span>
         </div>
 
         {/* Page Title */}
-        <h1 className="display-md text-white drop-shadow-md">
+        <h1 className="display-md text-slate-900 font-bold">
           {title}<span className="text-[#0099ff]">.</span>
         </h1>
 
         {/* Subtitle */}
         {subtitle && (
-          <p className="text-slate-100 text-xs sm:text-sm max-w-2xl mt-3 font-normal leading-relaxed drop-shadow-xs">
+          <p className="text-slate-600 text-sm sm:text-base max-w-3xl mt-3 font-normal leading-relaxed">
             {subtitle}
           </p>
         )}

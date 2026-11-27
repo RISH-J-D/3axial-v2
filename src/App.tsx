@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { Preloader } from './components/Preloader';
 import { HomeSection } from './components/HomeSection';
 import { ToastNotification } from './components/ToastNotification';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 // Lazy Loaded Pages & Modals for High Performance
 const AboutPage = lazy(() => import('./components/AboutPage').then(m => ({ default: m.AboutPage })));
@@ -86,71 +87,73 @@ export function App() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.35, ease: 'easeInOut' }}
           >
-            <Suspense
-              fallback={
-                <div className="min-h-[60vh] flex items-center justify-center">
-                  <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-[#0099ff]">
-                    <span className="w-2 h-2 rounded-full bg-[#e8250e]" />
-                    <span>Loading Engineering Module...</span>
+            <ErrorBoundary>
+              <Suspense
+                fallback={
+                  <div className="min-h-[60vh] flex items-center justify-center">
+                    <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-[#0099ff]">
+                      <span className="w-2 h-2 rounded-full bg-[#f47106]" />
+                      <span>Loading Engineering Module...</span>
+                    </div>
                   </div>
-                </div>
-              }
-            >
-              {activeTab === 'home' && (
-                <HomeSection
-                  onOpenEnquire={() => setIsEnquireOpen(true)}
-                  onNavigateTab={handleTabChange}
-                />
-              )}
+                }
+              >
+                {activeTab === 'home' && (
+                  <HomeSection
+                    onOpenEnquire={() => setIsEnquireOpen(true)}
+                    onNavigateTab={handleTabChange}
+                  />
+                )}
 
-              {activeTab === 'about' && (
-                <AboutPage
-                  onNavigateHome={() => handleTabChange('home')}
-                  onOpenEnquire={() => setIsEnquireOpen(true)}
-                />
-              )}
+                {activeTab === 'about' && (
+                  <AboutPage
+                    onNavigateHome={() => handleTabChange('home')}
+                    onOpenEnquire={() => setIsEnquireOpen(true)}
+                  />
+                )}
 
-              {activeTab === 'services' && (
-                <ServicesPage
-                  onNavigateHome={() => handleTabChange('home')}
-                  onOpenEnquire={() => setIsEnquireOpen(true)}
-                  onShowToast={showToast}
-                />
-              )}
+                {activeTab === 'services' && (
+                  <ServicesPage
+                    onNavigateHome={() => handleTabChange('home')}
+                    onOpenEnquire={() => setIsEnquireOpen(true)}
+                    onShowToast={showToast}
+                  />
+                )}
 
-              {activeTab === 'projects' && (
-                <ProjectsPage
-                  onNavigateHome={() => handleTabChange('home')}
-                  onOpenEnquire={() => setIsEnquireOpen(true)}
-                />
-              )}
+                {activeTab === 'projects' && (
+                  <ProjectsPage
+                    onNavigateHome={() => handleTabChange('home')}
+                    onOpenEnquire={() => setIsEnquireOpen(true)}
+                  />
+                )}
 
-              {activeTab === 'drawings' && (
-                <DrawingsPage
-                  onNavigateHome={() => handleTabChange('home')}
-                />
-              )}
+                {activeTab === 'drawings' && (
+                  <DrawingsPage
+                    onNavigateHome={() => handleTabChange('home')}
+                  />
+                )}
 
-              {activeTab === 'team' && (
-                <TeamPage
-                  onNavigateHome={() => handleTabChange('home')}
-                />
-              )}
+                {activeTab === 'team' && (
+                  <TeamPage
+                    onNavigateHome={() => handleTabChange('home')}
+                  />
+                )}
 
-              {activeTab === 'careers' && (
-                <CareersPage
-                  onNavigateHome={() => handleTabChange('home')}
-                  onShowToast={showToast}
-                />
-              )}
+                {activeTab === 'careers' && (
+                  <CareersPage
+                    onNavigateHome={() => handleTabChange('home')}
+                    onShowToast={showToast}
+                  />
+                )}
 
-              {activeTab === 'contact' && (
-                <ContactPage
-                  onNavigateHome={() => handleTabChange('home')}
-                  onShowToast={showToast}
-                />
-              )}
-            </Suspense>
+                {activeTab === 'contact' && (
+                  <ContactPage
+                    onNavigateHome={() => handleTabChange('home')}
+                    onShowToast={showToast}
+                  />
+                )}
+              </Suspense>
+            </ErrorBoundary>
           </motion.div>
         </AnimatePresence>
       </main>

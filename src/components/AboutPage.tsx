@@ -2,6 +2,7 @@ import React from 'react';
 import { PageHeader } from './PageHeader';
 import { StatsSection } from './StatsSection';
 import { Backdrop } from './Backdrop';
+import { SectorCarousel, type SectorItem } from './SectorCarousel';
 import { ArrowUpRight } from 'lucide-react';
 
 interface AboutPageProps {
@@ -15,21 +16,88 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 }) => {
   const coreValues = [
     {
-      title: 'AISC & CISC Code Rigor',
-      desc: 'All structural shop drawings adhere rigidly to AISC 360-16, AISC 341 seismic codes, and Canadian CISC S16 standards.'
+      title: 'PE/SE Stamped Connection Design',
+      desc: 'Licensed structural connection calculations and FEA verification using IDEA StatiCa and ADSC, providing sealed calculation books across 50 US States and Canada.'
+    },
+    {
+      title: 'Zero-Rework 3-Tier QA/QC Protocol',
+      desc: 'Rigorous multi-stage independent checking — automated Tekla C# model audits, senior checker peer review, and PE sign-off — guaranteeing 0% shop floor rework.'
     },
     {
       title: 'Tekla Structures 3D BIM Mastery',
-      desc: 'Zero-clash 3D model environment generating automated CNC files, bolt lists, and material callouts with extreme accuracy.'
+      desc: 'Zero-clash 3D model environment generating automated DSTV, NC1, and DXF machine data with extreme tolerance precision.'
     },
     {
-      title: 'Dual-Shift 24/7 Response Time',
-      desc: 'Operating dual engineering shifts aligned directly with US Eastern (EST), Central (CST), Mountain (MST), and Pacific (PST) hours.'
-    },
-    {
-      title: 'In-House R&D & Plugin Innovation',
-      desc: 'Dedicated R&D team building custom Tekla Open API C# plugins to automate repetitive detailing and eliminate drafting errors.'
+      title: 'Dual-Shift Global Turnaround',
+      desc: 'Continuous 24-hour engineering cycle providing overlapping coverage with North American (EST, CST, PST) and European working hours.'
     }
+  ];
+
+  const scrollingBadges = [
+    { label: 'AISC Licensed Partner', color: '#1270F9' },
+    { label: 'PE/SE Stamped Connections', color: '#28A44A' },
+    { label: '3-Tier QA/QC (0% Rework)', color: '#1270F9' },
+    { label: 'Tekla Certified', color: '#F47106' },
+    { label: '1200+ Delivered Projects', color: '#1270F9' },
+  ];
+
+  const sectors: SectorItem[] = [
+    {
+      num: '01',
+      name: 'Industrial Structures',
+      desc: 'Heavy mill framing, pipe racks, furnace & refinery supports with zero shop-floor clash.',
+      image: '/about us/industiral structures.png',
+      tag: 'Heavy Industrial'
+    },
+    {
+      num: '02',
+      name: 'Commercial Buildings',
+      desc: 'Multi-story office towers, corporate headquarters & complex mixed-use commercial steel.',
+      image: '/about us/commercial buildings.png',
+      tag: 'Corporate & Mixed-Use'
+    },
+    {
+      num: '03',
+      name: 'Conveyor Systems',
+      desc: 'Transfer towers, conveyor galleries, bents, gravity take-ups & material handling steel.',
+      image: '/about us/conveyor systems.png',
+      tag: 'Bulk Handling'
+    },
+    {
+      num: '04',
+      name: 'Schools & Colleges',
+      desc: 'University campus complexes, academic facilities, auditoriums & multi-purpose sports arenas.',
+      image: '/about us/school&colleges.png',
+      tag: 'Education & Institutional'
+    },
+    {
+      num: '05',
+      name: 'Shopping Malls & Convention Centres',
+      desc: 'Long-span structural trusses, atrium skylights, expo halls & grand canopy steel.',
+      image: '/about us/Shopping Malls & Convention Centres.png',
+      tag: 'Long-Span Atriums'
+    },
+    {
+      num: '06',
+      name: 'Hospitals and Churches',
+      desc: 'High-seismic clinical patient wings, monumental vaulted arches & sacred sanctuary frames.',
+      image: '/about us/Hospitals and Churches.png',
+      tag: 'High-Seismic & Sacred'
+    },
+    {
+      num: '07',
+      name: 'Plate Work & Duct Work',
+      desc: 'Heavy industrial ductwork, cyclonic hoppers, bins, silos, transition pieces & chute liners.',
+      image: '/about us/Plate Work & Duct Work.png',
+      tag: 'Precision Plate Work'
+    },
+    {
+      num: '08',
+      name: 'Pre-Engineered Metal Building(PEMB)',
+      desc: 'Rigid frame clear-span systems, cold-formed purlins, girts, crane runway beams & canopies.',
+      image: '/about us/Pre-Engineered Metal Building(PEMB).png',
+      tag: 'Clear-Span Systems'
+    },
   ];
 
   return (
@@ -37,61 +105,147 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Page Header Banner */}
       <PageHeader
         title="Engineering Precision in Every Detail"
-        subtitle="3axial Steel Detailing delivers 3D Tekla structural modeling and shop drawings for global fabricators and engineers."
+        subtitle="Global steel drafting, detailing, and estimation services tailored for diverse construction needs across international markets."
         badge="About 3 Axial"
         currentTab="About Us"
         onNavigateHome={onNavigateHome}
       />
 
       {/* Main Content Area */}
-      <div className="section">
-        <div className="shell space-y-10 sm:space-y-12">
+      <div className="section pb-0 pt-8 sm:pt-12">
+        <div className="shell space-y-12 sm:space-y-16">
           
-          {/* Executive Overview Card */}
-          <div className="bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] rounded-3xl p-7 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <p className="eyebrow">
-                Corporate Profile & Heritage
-              </p>
-              <h2 className="display-sm text-slate-900">
-                Delivering Excellence to <span className="text-[#0099ff]">US & Global</span> Fabricators<span className="dot">.</span>
-              </h2>
-              <p className="lede">
-                Headquartered in Bengaluru, with engineering branch operations in Coimbatore (Tamil Nadu) and Austin (Texas, USA), <strong className="text-slate-900 font-semibold">3Axial Steel Detailing Services Pvt Ltd</strong> is a premier structural engineering firm specializing in 3D Tekla steel modeling, connection design, pre-bid estimation, and shop drawing production.
-              </p>
-              <p className="text-slate-600 leading-relaxed text-sm">
-                With a seasoned team of structural detailers, connection engineers, and BIM specialists, we serve steel fabricators, general contractors, and structural engineers across North America, Canada, Europe, and Asia.
-              </p>
-
-              <div className="pt-2 flex flex-wrap gap-2 text-xs font-mono font-medium text-slate-700">
-                <span className="chip text-[#0099ff] border-[#0099ff]/30">AISC Licensed Partner</span>
-                <span className="chip text-[#e8250e] border-[#e8250e]/30">Tekla Certified</span>
-                <span className="chip text-[#0099ff] border-[#0099ff]/30">800+ Completed Projects</span>
+          {/* ============================================================== */}
+          {/* 1. EDITORIAL STORY: WHO WE ARE & WHAT WE DELIVER (NO CARDS) */}
+          {/* ============================================================== */}
+          <div className="space-y-8 sm:space-y-10">
+            {/* Header Eyebrow & Bold Heading */}
+            <div className="max-w-4xl space-y-3">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-[2px] bg-[#f47106]" />
+                <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] font-extrabold text-[#f47106]">
+                  01 // Specialised Detailing &amp; Estimation
+                </span>
               </div>
+              <h2 className="display-lg text-slate-900 text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-[1.1] tracking-tight">
+                High-quality steel drafting, detailing, and estimation services<span className="text-[#0099ff]">.</span>
+              </h2>
             </div>
 
-            <div className="lg:col-span-5 bg-slate-50/90 p-7 sm:p-8 rounded-3xl border border-[#929da7]/35 border-l-4 border-l-[#e8250e] shadow-xs space-y-4">
-              <span className="label text-[#e8250e] block font-semibold">Our Quality Commitment</span>
-              <h3 className="font-display font-medium text-xl text-slate-900">
-                Zero-Clash Tolerance Protocol
-              </h3>
-              <p className="font-serif text-base italic text-slate-700 leading-relaxed">
-                “Every steel assembly drawing is subjected to rigorous 3-tier quality checking before issuance to ensure zero shop floor re-fabrication.”
-              </p>
-              <div className="pt-3 border-t border-[#929da7]/25 flex items-center justify-between text-xs">
-                <span className="label text-slate-500">Tekla Environment</span>
-                <span className="chip bg-white border-[#0099ff]/40 text-[#0099ff] font-semibold">Imperial US & Metric</span>
+            {/* Two-Column Editorial Spread - Seamlessly Filled Without Gaps */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch pt-2 border-t border-[#929da7]/25">
+              {/* Left Column: Lead Narrative & Full Value Proposition */}
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                <p className="font-display text-lg sm:text-xl md:text-[22px] text-slate-900 font-semibold leading-relaxed tracking-tight">
+                  “At 3 Axial Steel, we specialise in delivering high-quality steel drafting, detailing, and estimation services tailored for diverse construction needs across global markets.”
+                </p>
+
+                <p className="text-slate-700 text-base leading-relaxed font-normal">
+                  Backed by years of experience and a team of dedicated professionals, we provide solutions that enhance structural integrity, reduce fabrication errors, and optimize project timelines.
+                </p>
+
+                <p className="text-slate-700 text-base leading-relaxed font-normal">
+                  With every structure we detail, we bring unmatched precision, commitment, and craftsmanship. Our team thrives on delivering architectural and structural steel detailing solutions that are not only technically sound but also on time and quality-assured. We pride ourselves on being a <strong className="text-slate-950 font-bold">one-stop solution</strong> for the construction industry’s steel detailing needs — from concept to construction-ready outputs.
+                </p>
+              </div>
+
+              {/* Right Column: Scope of Detailing in Premium Box */}
+              <div className="lg:col-span-6 flex flex-col justify-between">
+                <div className="p-7 sm:p-9 bg-slate-900 text-white rounded-3xl shadow-xl relative overflow-hidden flex flex-col justify-between h-full border border-slate-800">
+                  <div className="absolute top-0 right-0 w-36 h-36 bg-[#1270F9]/20 rounded-full blur-3xl pointer-events-none" />
+                  <div>
+                    <span className="text-xs font-mono uppercase tracking-widest text-[#f47106] font-bold block mb-3">
+                      Scope of Detailing
+                    </span>
+                    <p className="text-slate-200 text-base sm:text-[17px] leading-relaxed">
+                      From 3D tender modeling using <strong className="text-white">Tekla Structures (X-steel)</strong> to detailed shop and erection drawings, our work reflects precision and compliance with international standards — both imperial and metric. Whether it’s miscellaneous steel detailing, joist and deck drawings, or steel connection design, we ensure every project is executed with clarity, accuracy, and engineering excellence.
+                    </p>
+                  </div>
+                  <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400">
+                    <span className="uppercase tracking-wider">Zero Shop-Floor Clash</span>
+                    <span className="text-[#28A44A] font-bold uppercase tracking-wider">100% Code Verified</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
+          {/* ============================================================== */}
+          {/* 2. CORE STATEMENT: ARCHITECTURAL TYPOGRAPHY HERO */}
+          {/* ============================================================== */}
+          <div className="relative py-10 sm:py-12 border-y border-[#929da7]/30 text-center">
+            {/* Ambient Cartesian Crosshairs */}
+            <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
+            <div className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
+            <div className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
+            <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
+
+            <div className="max-w-4xl mx-auto space-y-4">
+              <blockquote className="font-display text-2xl sm:text-3.5xl md:text-[36px] text-slate-900 font-bold leading-[1.24] tracking-tight">
+                “Experience our work firsthand and witness our efficiency in action — we believe every first-time customer is a customer for life.”
+              </blockquote>
+
+              <p className="font-sans text-sm sm:text-base text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
+                We are shaping the future of business by building strong foundations through smart structural design and precise steel detailing.
+              </p>
+            </div>
+          </div>
+
+          {/* ============================================================== */}
+          {/* 3. BROAD SECTOR CAPABILITIES: 3D COVERFLOW SHOWCASE */}
+          {/* ============================================================== */}
+          <div className="space-y-6 sm:space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-7xl mx-auto">
+              <div className="max-w-3xl space-y-3">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-[2px] bg-[#1270F9]" />
+                  <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] font-extrabold text-[#1270F9]">
+                    02 // Proven Sector Capabilities
+                  </span>
+                </div>
+                <h3 className="display-md text-slate-900 text-2xl sm:text-4xl font-display font-bold">
+                  Specialized detailing solutions across construction sectors<span className="text-[#1270F9]">.</span>
+                </h3>
+              </div>
+              <p className="text-slate-600 text-sm max-w-md leading-relaxed">
+                With proven expertise at 3 Axial, our detailing capabilities span industrial plants, commercial buildings, and infrastructure projects across 8 specialized construction sectors.
+              </p>
+            </div>
+
+            {/* 3D Auto-Scrolling Sector Showcase with Real Images */}
+            <SectorCarousel items={sectors} />
+          </div>
+
+        </div>
+
+        {/* ============================================================== */}
+        {/* 4. EDGE-TO-EDGE CONTINUOUS SCROLLING TICKER (IMAGE 2 DESIGN) */}
+        {/* ============================================================== */}
+        <div className="w-full mt-16 sm:mt-20 bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-4 overflow-hidden marquee-wrap">
+          <div className="animate-marquee-ltr flex items-center gap-10 whitespace-nowrap">
+            {[...scrollingBadges, ...scrollingBadges, ...scrollingBadges, ...scrollingBadges, ...scrollingBadges].map((item, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono font-semibold text-slate-200 tracking-wider uppercase whitespace-nowrap shrink-0"
+              >
+                <span className="w-2 h-2 rounded-full shrink-0 animate-pulse" style={{ backgroundColor: item.color }} />
+                <span>{item.label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* ============================================================== */}
+        {/* 5. STATS, PILLARS & CONVERSION CTA */}
+        {/* ============================================================== */}
+        <div className="shell space-y-12 sm:space-y-16 mt-16 pb-16">
           {/* Stats Bar */}
           <StatsSection />
 
-          {/* Core Pillars / Values Grid */}
-          <div className="bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#e8250e] rounded-3xl p-7 sm:p-10 shadow-sm space-y-8">
+          {/* Core Pillars / Technology Benchmark */}
+          <div className="bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] rounded-3xl p-7 sm:p-10 shadow-sm space-y-8">
             <div className="text-center max-w-xl mx-auto space-y-2">
-              <p className="label text-[#e8250e] font-semibold">Technology Benchmark</p>
+              <p className="label text-[#f47106] font-semibold">Technology Benchmark</p>
               <h2 className="display-sm text-slate-900">
                 Why Fabricators Partner with <span className="text-[#0099ff]">3 Axial</span><span className="dot">.</span>
               </h2>
@@ -105,11 +259,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div
                   key={idx}
                   className={`p-6 sm:p-7 bg-slate-50/70 border border-[#929da7]/30 rounded-3xl flex items-start gap-4 hover:bg-white hover:border-[#0099ff] transition-all border-l-4 ${
-                    idx % 2 === 0 ? 'border-l-[#0099ff]' : 'border-l-[#e8250e]'
+                    idx % 2 === 0 ? 'border-l-[#0099ff]' : 'border-l-[#f47106]'
                   }`}
                 >
                   <span className={`font-mono text-sm font-semibold flex-shrink-0 pt-0.5 px-2 py-0.5 rounded-md ${
-                    idx % 2 === 0 ? 'text-[#0099ff] bg-[#0099ff]/10' : 'text-[#e8250e] bg-[#e8250e]/10'
+                    idx % 2 === 0 ? 'text-[#0099ff] bg-[#0099ff]/10' : 'text-[#f47106] bg-[#f47106]/10'
                   }`}>
                     {`0${idx + 1}.`}
                   </span>
@@ -138,9 +292,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </button>
             </div>
           </div>
-
         </div>
       </div>
     </Backdrop>
   );
 };
+

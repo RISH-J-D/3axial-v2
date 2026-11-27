@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { HeroVideoBanner } from './HeroVideoBanner';
 import { Backdrop } from './Backdrop';
-import { InteractiveGlobe } from './InteractiveGlobe';
+import { GlobalDeliveryMap } from './GlobalDeliveryMap';
+import { FramerCardDeck, type DeckCardItem } from './FramerCardDeck';
+import { FocusReasonsDeck, type ReasonItem } from './FocusReasonsDeck';
 import {
   CheckCircle2,
   ArrowRight,
@@ -12,6 +14,7 @@ import {
   Mail,
   User,
   ShieldCheck,
+  Award,
   MapPin
 } from 'lucide-react';
 
@@ -51,70 +54,204 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
     document.body.removeChild(link);
   };
 
-  const services = [
+  const serviceDeckItems: DeckCardItem[] = [
     {
+      id: '01',
       num: '01',
-      title: 'Commercial Buildings',
-      desc: 'Precision steel detailing for retail, office and mixed-use buildings — code-compliant, fabrication-ready drawings delivered to tight programmes.'
+      title: 'Pre-Bid Estimations & ABM',
+      desc: '3D tender models in Tekla Structures extracting Advance Bill of Materials (ABM) with preliminary marks, phases, and lot sequences for winning competitive global bids.',
+      tag: 'Tekla 3D',
+      accentColor: '#1270F9', // Logo Blue
+      standards: 'AISC · CISC · ASTM',
+      detailedScope: [
+        'Preliminary 3D tender framing models in Tekla Structures',
+        'Accurate structural tonnage extraction & material take-offs',
+        'Advance Bill of Materials (ABM) for early steel mill orders',
+        'Preliminary marks, phases & lot sequences for winning bids'
+      ],
+      deliverables: [
+        'Advance Bill of Materials (ABM)',
+        '3D Tender Model (.ifc / .tekla)',
+        'Comprehensive Material Take-Off Summary',
+        'Bid Phase Sequence Erection Logic'
+      ],
+      software: 'Tekla Structures · Advanced Estimation Data-Link'
     },
     {
+      id: '02',
       num: '02',
-      title: 'Industrial Buildings',
-      desc: 'Structural detailing for factories, warehouses and process plants, with efficient layouts, optimised loads and clear fabrication intent.'
+      title: 'Structural Steel Detailing',
+      desc: 'Complete shop fabrication drawings and general arrangement (GA) erection drawings formatted for both imperial and metric fabrication shops under rigorous AISC and CISC standards.',
+      tag: 'Shop & GA',
+      accentColor: '#F47106', // Logo Orange
+      standards: 'AISC 303 / 360 · CISC',
+      detailedScope: [
+        'Complete shop fabrication assembly drawings with full bill of materials',
+        'General arrangement (GA) erection plans, sections & 3D anchor bolt layouts',
+        'Formatted for both imperial and metric fabrication shops worldwide',
+        'Automated CNC export files (.NC1, DXF, KISS, FabTrol, FabSuite)'
+      ],
+      deliverables: [
+        'Fabrication Shop Assembly Drawings',
+        'GA Erection Drawings & Anchor Bolt Plans',
+        'Advance Bill of Materials & Bolt Lists',
+        'CNC Data (.NC1 / DXF / DSTV)'
+      ],
+      software: 'Tekla Structures · SDS2 · AutoCAD'
     },
     {
+      id: '03',
       num: '03',
-      title: 'Miscellaneous Steel',
-      desc: 'Stairs, handrails, canopies, platforms and custom components detailed to integrate seamlessly with the architectural design.'
+      title: 'Miscellaneous Steel Detailing',
+      desc: 'Specialized detailing for complex architectural metals, monumental stairs, industrial cage ladders, roof access hatches, handrails, dumpster gates, and mechanical screens.',
+      tag: 'Architectural Metals',
+      accentColor: '#28A44A', // Logo Green
+      standards: 'NAAMM · ADA · OSHA · IBC',
+      detailedScope: [
+        'Monumental pan stairs, curved stringers & industrial egress stairs',
+        'ADA compliant multi-line handrails, guardrails & glass balustrades',
+        'Industrial cage ladders, ships ladders & roof access hatches',
+        'Dumpster gates, mechanical rooftop screens, canopies & dunnage'
+      ],
+      deliverables: [
+        'Stair & Railing Shop Drawings',
+        'Field Verification Erection Layouts',
+        'Architectural Metal Part Drawings',
+        'Connection & Anchor Details'
+      ],
+      software: 'Tekla Structures · Advance Steel'
     },
     {
+      id: '04',
       num: '04',
-      title: 'Conveyor Structures',
-      desc: 'Conveyor support structures aligned with machinery layouts and stress-bearing requirements for industrial installations.'
+      title: 'Connection Design & Stamping',
+      desc: 'Verified structural connection calculations and engineering verification using Advance Design Steel Connections (ADSC) and IDEA StatiCa, complete with PE/SE stamped calculation books.',
+      tag: 'PE / SE Stamped',
+      accentColor: '#1270F9', // Logo Blue
+      standards: 'AISC 360 / 341 · Eurocode 3',
+      detailedScope: [
+        'Verified structural connection calculations & joint design',
+        'Engineering verification using ADSC & IDEA StatiCa finite element analysis',
+        'Economical connection design balancing fabrication speed and erection safety',
+        'Licensed Professional Engineer (PE/SE) stamped calculation books'
+      ],
+      deliverables: [
+        'PE/SE Stamped Calculation Books',
+        'IDEA StatiCa 3D Joint Stress Reports',
+        'ADSC Verification Calculation Summaries',
+        'Optimized Weld & Bolt Schedules'
+      ],
+      software: 'ADSC · IDEA StatiCa · RAM Connection'
     },
     {
+      id: '05',
       num: '05',
-      title: 'Pre-Engineered Metal Buildings',
-      desc: 'Accurate PEMB detailing that supports faster erection and fewer on-site modifications, for manufacturers and contractors.'
+      title: 'Research & Development (R&D)',
+      desc: 'Dedicated in-house software division writing custom Tekla C# Open API plugins, automated modeling macros, and parametric component libraries that eliminate drafting human error.',
+      tag: 'Tekla Open API',
+      accentColor: '#F47106', // Logo Orange
+      standards: 'Tekla Open API · C# .NET',
+      detailedScope: [
+        'Dedicated in-house software division writing custom Tekla C# Open API plugins',
+        'Automated modeling macros and drawing validation tools',
+        'Parametric component libraries tailored to client fabrication preferences',
+        'Automated clash detection eliminating drafting human error'
+      ],
+      deliverables: [
+        'Custom C# Tekla Plugins',
+        'Parametric Component (.uel) Libraries',
+        'Automated Quality Checking Scripts',
+        'ERP/BIM Direct Integration Tools'
+      ],
+      software: 'C# .NET · Tekla Structures Open API · Visual Studio'
     },
-    {
-      num: '06',
-      title: 'Special Metals',
-      desc: 'Detailing for aluminium, stainless steel and architectural metals, giving fabricators clear instruction for complex, non-standard assemblies.'
-    }
   ];
 
-  const whyReasons = [
+  const whyReasons: ReasonItem[] = [
     {
       num: '01',
-      title: 'Compliance with global standards',
-      desc: 'AISC 303/360, CISC, Eurocode 3, AS 4100 and BS 5950 compliance across all project deliverables.'
+      title: 'Connection Design & Global Codes',
+      desc: 'AISC 360-16, AISC 341 Seismic Provisions, CISC S16, and Eurocode 3 verified joint engineering with PE/SE stamped calculation books.',
+      metric: 'PE / SE Stamped',
+      accentColor: '#1270F9', // Logo Blue
+      tag: 'Licensed Stamping',
+      iconName: 'shield',
+      points: [
+        'AISC 360 & 341 seismic connection design',
+        'IDEA StatiCa FEA stress-strain joint checks',
+        'Sealed calculation books for city permit approval'
+      ],
     },
     {
       num: '02',
       title: 'On-time delivery',
-      desc: 'Disciplined milestone tracking and dual-shift execution keep fabrication schedules on track.'
+      desc: 'Disciplined milestone tracking and dual-shift execution keep fabrication and field erection schedules on track.',
+      metric: 'Zero Production Delays',
+      accentColor: '#F47106', // Logo Orange
+      tag: 'Fast-Track',
+      iconName: 'clock',
+      points: [
+        'Multi-stage phased lot deliveries',
+        'Real-time model progression tracking',
+        'Fabrication milestone adherence'
+      ],
     },
     {
       num: '03',
       title: 'Transparent collaboration',
-      desc: 'Direct, regular communication with senior detailing leads — questions answered, not deferred.'
+      desc: 'Direct, regular communication with senior detailing project leads — engineering questions answered, not deferred.',
+      metric: 'Direct Lead Access',
+      accentColor: '#28A44A', // Logo Green
+      tag: 'Direct Sync',
+      iconName: 'network',
+      points: [
+        'Single point of contact project lead',
+        'Rapid RFI resolution within 24 hours',
+        'Direct 3D web model viewer reviews'
+      ],
     },
     {
       num: '04',
-      title: 'Cost-efficient solutions',
-      desc: 'Optimised member layouts and advance bill of materials to keep procurement accurate and lean.'
+      title: 'Zero-Rework 3-Tier QA/QC',
+      desc: 'Multi-stage internal auditing from automated Tekla C# clash scripts to senior fabrication checker review ensures 0% shop floor rework.',
+      metric: '0% Shop Rework',
+      accentColor: '#1270F9', // Logo Blue
+      tag: 'Certified Quality',
+      iconName: 'trending',
+      points: [
+        'Automated Tekla C# clash detection scripts',
+        'Independent senior checker peer review',
+        'Direct CNC (DSTV/NC1) machine file verification'
+      ],
     },
     {
       num: '05',
       title: 'Round-the-clock support',
-      desc: 'Dual-shift operations provide overlapping coverage with client working days worldwide.'
+      desc: 'Dual-shift engineering teams provide overlapping coverage with client working days across North America and Europe.',
+      metric: '24/7 Global Overlap',
+      accentColor: '#F47106', // Logo Orange
+      tag: 'Dual-Shift',
+      iconName: 'headset',
+      points: [
+        'EST, CST & PST overlapping hours',
+        'Overnight turnaround on urgent revisions',
+        'Continuous 24-hour engineering cycle'
+      ],
     },
     {
       num: '06',
       title: 'Scalable team structure',
-      desc: 'Flexible resourcing that adapts quickly to project phases, revisions and urgent deadlines.'
-    }
+      desc: 'Flexible resourcing that adapts quickly to complex project phases, revision rounds, and aggressive milestones.',
+      metric: 'Dynamic Pods',
+      accentColor: '#28A44A', // Logo Green
+      tag: 'Agile Scale',
+      iconName: 'users',
+      points: [
+        'Dedicated senior Tekla modelers pod',
+        'Instant ramp-up for large tonnages',
+        'Strict 3-tier internal QA/QC checking'
+      ],
+    },
   ];
 
   const testimonials = [
@@ -175,7 +312,45 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
               </button>
             </div>
           </div>
+        </div>
 
+        {/* Edge-to-Edge Continuous Scrolling Ticker (Designed Exactly Like Image 2) */}
+        <div className="w-full mt-12 bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-3.5 sm:py-4 overflow-hidden marquee-wrap">
+          <div className="animate-marquee-ltr flex items-center gap-10 whitespace-nowrap">
+            {[
+              { label: 'AISC Licensed Partner', color: '#1270F9' },
+              { label: 'PE/SE Stamped Connections', color: '#28A44A' },
+              { label: '3-Tier QA/QC (0% Rework)', color: '#1270F9' },
+              { label: 'Tekla Certified', color: '#F47106' },
+              { label: '1200+ Delivered Projects', color: '#1270F9' },
+              { label: 'AISC Licensed Partner', color: '#1270F9' },
+              { label: 'PE/SE Stamped Connections', color: '#28A44A' },
+              { label: '3-Tier QA/QC (0% Rework)', color: '#1270F9' },
+              { label: 'Tekla Certified', color: '#F47106' },
+              { label: '1200+ Delivered Projects', color: '#1270F9' },
+              { label: 'AISC Licensed Partner', color: '#1270F9' },
+              { label: 'PE/SE Stamped Connections', color: '#28A44A' },
+              { label: '3-Tier QA/QC (0% Rework)', color: '#1270F9' },
+              { label: 'Tekla Certified', color: '#F47106' },
+              { label: '1200+ Delivered Projects', color: '#1270F9' },
+              { label: 'AISC Licensed Partner', color: '#1270F9' },
+              { label: 'PE/SE Stamped Connections', color: '#28A44A' },
+              { label: '3-Tier QA/QC (0% Rework)', color: '#1270F9' },
+              { label: 'Tekla Certified', color: '#F47106' },
+              { label: '1200+ Delivered Projects', color: '#1270F9' },
+            ].map((item, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono font-semibold text-slate-200 tracking-wider uppercase whitespace-nowrap shrink-0"
+              >
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                <span>{item.label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="shell">
           {/* 4 Key Numerical Stats with Generous Size */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-6xl mx-auto mt-16 text-center">
             <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
@@ -183,8 +358,8 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
               <span className="label block mt-3 text-slate-800 font-bold text-sm sm:text-base">Years of experience</span>
             </div>
 
-            <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#e8250e] shadow-sm hover:border-[#e8250e] transition-all">
-              <span className="display-md block text-[#e8250e] font-bold text-4xl sm:text-5xl">1200+</span>
+            <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
+              <span className="display-md block text-[#f47106] font-bold text-4xl sm:text-5xl">1200+</span>
               <span className="label block mt-3 text-slate-800 font-bold text-sm sm:text-base">Projects delivered</span>
             </div>
 
@@ -193,67 +368,126 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
               <span className="label block mt-3 text-slate-800 font-bold text-sm sm:text-base">Countries served</span>
             </div>
 
-            <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#e8250e] shadow-sm hover:border-[#e8250e] transition-all">
-              <span className="display-md block text-[#e8250e] font-bold text-4xl sm:text-5xl">30+</span>
+            <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
+              <span className="display-md block text-[#f47106] font-bold text-4xl sm:text-5xl">30+</span>
               <span className="label block mt-3 text-slate-800 font-bold text-sm sm:text-base">Long-term clients</span>
+            </div>
+          </div>
+
+          {/* Engineering Integrity & Certified Quality Assurance Highlights */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto mt-10">
+            {/* Pillar 1: Licensed Connection Design & PE/SE Stamping */}
+            <div className="p-7 sm:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#1270F9] shadow-sm hover:border-[#1270F9] transition-all flex flex-col justify-between text-left">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold px-3 py-1 rounded-md bg-[#1270F9]/10 text-[#1270F9] border border-[#1270F9]/20 flex items-center gap-1.5">
+                    <Award className="w-3.5 h-3.5" />
+                    <span>ENGINEERED CONNECTIONS</span>
+                  </span>
+                  <span className="chip text-[#1270F9] border-[#1270F9]/30 text-xs font-bold">AISC 360 &amp; 341</span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-900 leading-tight">
+                  Licensed Connection Design &amp; PE/SE Stamping<span className="text-[#1270F9]">.</span>
+                </h3>
+
+                <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  Structural safety begins at the joints. Our licensed structural engineering team performs rigorous finite element analysis (FEA) and limit-state verification using <strong className="text-slate-900 font-semibold">IDEA StatiCa</strong> and <strong className="text-slate-900 font-semibold">ADSC</strong>, delivering complete sealed calculation packages approved across 50 US States and Canadian Provinces.
+                </p>
+
+                <div className="pt-2 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-800">
+                  <div className="flex items-center gap-2.5 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-[#1270F9] shrink-0" />
+                    <span>Moment, shear, vertical chevron bracing &amp; truss node design</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-[#1270F9] shrink-0" />
+                    <span>AISC 341 high-seismic moment frames &amp; heavy industrial base plates</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-[#1270F9] shrink-0" />
+                    <span>Stamped calculation books ready for direct city authority permit filing</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+                <span className="font-mono text-xs font-bold text-slate-600">Verification Engines</span>
+                <span className="font-mono text-xs font-bold text-[#1270F9]">IDEA StatiCa · ADSC · RAM</span>
+              </div>
+            </div>
+
+            {/* Pillar 2: 3-Tier Zero-Rework Quality Assurance (QA/QC) */}
+            <div className="p-7 sm:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#28A44A] shadow-sm hover:border-[#28A44A] transition-all flex flex-col justify-between text-left">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold px-3 py-1 rounded-md bg-[#28A44A]/10 text-[#28A44A] border border-[#28A44A]/20 flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>CERTIFIED ACCURACY</span>
+                  </span>
+                  <span className="chip text-[#28A44A] border-[#28A44A]/30 text-xs font-bold">Zero Shop Rework</span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-900 leading-tight">
+                  3-Tier Zero-Rework Quality Assurance (QA/QC)<span className="text-[#28A44A]">.</span>
+                </h3>
+
+                <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  We believe no steel drawing should ever leave our office without passing through triple-layer verification. Combining custom automated Tekla Open API checking macros with seasoned peer reviews, our protocol guarantees flawless shop assembly and field fit-up.
+                </p>
+
+                <div className="pt-2 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-800">
+                  <div className="flex items-center gap-2.5 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-[#28A44A] shrink-0" />
+                    <span><strong>Tier 1: Automated Model Audit</strong> — C# clash detection &amp; clearance verification</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-[#28A44A] shrink-0" />
+                    <span><strong>Tier 2: Senior Peer Review</strong> — Shop fit-up, edge distances &amp; weld sizes</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-[#28A44A] shrink-0" />
+                    <span><strong>Tier 3: PE &amp; PM Final Sign-Off</strong> — Contract adherence &amp; CNC DSTV validation</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+                <span className="font-mono text-xs font-bold text-slate-600">Quality Track Record</span>
+                <span className="font-mono text-xs font-bold text-[#28A44A]">0% Shop Floor Rework</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. What We Detail (6 Services) */}
-      <section className="section border-b border-[#929da7]/30 bg-transparent">
-        <div className="shell space-y-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 max-w-7xl mx-auto">
+      {/* 3. What We Detail (6 Services) - Interactive Framer Card Deck */}
+      <section className="pt-8 pb-10 sm:pt-10 sm:pb-12 border-b border-[#929da7]/30 bg-transparent scroll-mt-28">
+        <div className="shell space-y-5 sm:space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 max-w-7xl mx-auto">
             <div>
-              <p className="eyebrow mb-3">
+              <p className="eyebrow mb-2">
                 What We Detail
               </p>
-              <h2 className="display-lg text-slate-900">
+              <h2 className="font-display font-extrabold text-slate-900 text-2xl sm:text-3xl md:text-[34px] leading-tight">
                 Structural and miscellaneous steel, across every sector<span className="text-[#0099ff]">.</span>
               </h2>
             </div>
+
             <button
               onClick={() => onNavigateTab('services')}
-              className="link-line text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#e8250e] whitespace-nowrap self-start sm:self-auto"
+              className="btn btn-accent px-6 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-bold shadow-md hover:scale-105 transition-all whitespace-nowrap self-start sm:self-auto inline-flex items-center gap-2.5"
             >
               <span>All Services</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-7xl mx-auto">
-            {services.map((srv, idx) => (
-              <div
-                key={idx}
-                className={`rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 p-8 sm:p-10 shadow-sm hover:border-[#0099ff] transition-all flex flex-col justify-between border-t-4 ${
-                  idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#e8250e]'
-                }`}
-              >
-                <div>
-                  <span className={`font-mono text-sm sm:text-base font-bold block mb-4 ${
-                    idx % 2 === 0 ? 'text-[#0099ff]' : 'text-[#e8250e]'
-                  }`}>
-                    {srv.num}
-                  </span>
-                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
-                    {srv.title}
-                  </h3>
-                  <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
-                    {srv.desc}
-                  </p>
-                </div>
-
-                <button
-                  onClick={onOpenEnquire}
-                  className="mt-8 pt-5 border-t border-[#929da7]/25 text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#e8250e] flex items-center justify-between transition-colors uppercase tracking-wider"
-                >
-                  <span>Discuss a project</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            ))}
-          </div>
+          {/* Overlapping Fanned Card Deck with Single Centered Action Button Below */}
+          <FramerCardDeck
+            items={serviceDeckItems}
+            onAction={() => onOpenEnquire()}
+          />
         </div>
       </section>
 
@@ -291,7 +525,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             </div>
 
             {/* Our Mission Card */}
-            <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#e8250e] shadow-sm overflow-hidden flex flex-col hover:border-[#e8250e] transition-all">
+            <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm overflow-hidden flex flex-col hover:border-[#f47106] transition-all">
               <div className="relative w-full h-56 sm:h-64 bg-slate-900 overflow-hidden">
                 <img
                   src="/mission-fabrication.jpg"
@@ -301,7 +535,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-5 left-5">
-                  <span className="font-mono text-sm font-bold px-4 py-1.5 rounded-full bg-slate-900/90 text-[#e8250e] border border-white/20">
+                  <span className="font-mono text-sm font-bold px-4 py-1.5 rounded-full bg-slate-900/90 text-[#f47106] border border-white/20">
                     02
                   </span>
                 </div>
@@ -310,7 +544,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
               <div className="p-8 sm:p-10 space-y-4 flex-grow flex flex-col justify-between">
                 <div>
                   <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
-                    Our Mission<span className="text-[#e8250e]">.</span>
+                    Our Mission<span className="text-[#f47106]">.</span>
                   </h3>
                   <p className="font-serif text-xl sm:text-2xl italic text-slate-800 leading-relaxed">
                     “To deliver unparalleled professional service and exceptional quality. 3 Axial stands for trust and precision, empowering clients through reliable 3D detailing solutions.”
@@ -322,40 +556,20 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         </div>
       </section>
 
-      {/* 5. Why 3 Axial? (6 Core Commitments) */}
-      <section className="section border-b border-[#929da7]/30 bg-transparent">
-        <div className="shell space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <p className="label text-[#e8250e] font-bold text-sm">
+      {/* 5. Why 3 Axial? (6 Core Commitments) - Interactive 3D Depth Focus Carousel */}
+      <section className="scroll-mt-32 pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-[#929da7]/30 bg-transparent overflow-hidden">
+        <div className="shell space-y-6 sm:space-y-8">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <p className="eyebrow text-[#f47106]">
               Why 3 Axial
             </p>
-            <h2 className="display-lg text-slate-900">
-              Six reasons fabricators choose to partner with us<span className="text-[#e8250e]">.</span>
+            <h2 className="font-display font-extrabold text-slate-900 text-2xl sm:text-3xl md:text-[34px] leading-tight">
+              Six reasons fabricators choose to partner with us<span className="text-[#f47106]">.</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
-            {whyReasons.map((item, idx) => (
-              <div
-                key={idx}
-                className={`rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 p-7 sm:p-9 shadow-sm hover:border-[#0099ff] transition-all space-y-3.5 border-t-2 ${
-                  idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#e8250e]'
-                }`}
-              >
-                <span className={`font-mono text-sm font-bold px-3 py-1 rounded-lg inline-block ${
-                  idx % 2 === 0 ? 'text-[#0099ff] bg-[#0099ff]/10' : 'text-[#e8250e] bg-[#e8250e]/10'
-                }`}>
-                  {item.num}
-                </span>
-                <h4 className="text-xl font-display font-bold text-slate-900">
-                  {item.title}
-                </h4>
-                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+          {/* Interactive Depth-Focus Carousel with Center Full-Sharp Focus & Progressive Blur */}
+          <FocusReasonsDeck items={whyReasons} />
         </div>
       </section>
 
@@ -366,7 +580,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             {/* Left Title & Eyebrow */}
             <div className="lg:max-w-md w-full space-y-4">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-[3px] bg-[#e8250e]" />
+                <span className="w-8 h-[3px] bg-[#f47106]" />
                 <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] font-bold text-emerald-800">
                   LICENSED SOFTWARE
                 </span>
@@ -379,40 +593,52 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
             {/* Right Software Logos Box with Dividers */}
             <div className="w-full lg:flex-1 bg-white border border-[#929da7]/40 rounded-3xl p-6 sm:p-8 shadow-sm">
-              <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#929da7]/25 items-center">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[#929da7]/25 items-center">
                 {/* Tekla */}
-                <div className="flex items-center justify-center p-5 h-28 hover:opacity-90 transition-opacity">
+                <div className="flex items-center justify-center p-4 h-24 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-tekla.png"
                     alt="Tekla Structures"
-                    className="max-h-14 w-auto object-contain"
+                    className="max-h-12 w-auto object-contain"
                   />
                 </div>
 
                 {/* SDS2 */}
-                <div className="flex items-center justify-center p-5 h-28 hover:opacity-90 transition-opacity">
+                <div className="flex items-center justify-center p-4 h-24 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-sds2.png"
                     alt="SDS2 by ALLPLAN"
-                    className="max-h-13 w-auto object-contain"
+                    className="max-h-11 w-auto object-contain"
                   />
                 </div>
 
+                {/* IDEA StatiCa */}
+                <div className="flex flex-col items-center justify-center p-4 h-24 text-center hover:opacity-90 transition-opacity">
+                  <span className="font-display font-extrabold text-slate-900 text-base sm:text-lg tracking-tight">IDEA StatiCa</span>
+                  <span className="text-[10px] font-mono text-emerald-800 uppercase font-bold tracking-wider">3D Joint FEA</span>
+                </div>
+
+                {/* ADSC */}
+                <div className="flex flex-col items-center justify-center p-4 h-24 text-center hover:opacity-90 transition-opacity">
+                  <span className="font-display font-extrabold text-[#1270F9] text-lg sm:text-xl tracking-tight">ADSC</span>
+                  <span className="text-[10px] font-mono text-slate-500 uppercase font-bold tracking-wider">Advance Design</span>
+                </div>
+
                 {/* Bluebeam */}
-                <div className="flex items-center justify-center p-5 h-28 hover:opacity-90 transition-opacity">
+                <div className="flex items-center justify-center p-4 h-24 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-bluebeam.png"
                     alt="Bluebeam Revu"
-                    className="max-h-14 w-auto object-contain"
+                    className="max-h-12 w-auto object-contain"
                   />
                 </div>
 
                 {/* AutoCAD */}
-                <div className="flex items-center justify-center p-5 h-28 hover:opacity-90 transition-opacity">
+                <div className="flex items-center justify-center p-4 h-24 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-autocad.png"
                     alt="Autodesk AutoCAD"
-                    className="max-h-13 w-auto object-contain"
+                    className="max-h-11 w-auto object-contain"
                   />
                 </div>
               </div>
@@ -421,29 +647,11 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         </div>
       </section>
 
-      {/* 7. Global Delivery (Interactive Globe) */}
-      <section className="section border-b border-[#929da7]/30 bg-transparent">
-        <div className="shell space-y-8">
-          <div className="text-center max-w-4xl mx-auto space-y-4">
-            <p className="eyebrow">
-              Global Delivery
-            </p>
-            <h2 className="display-lg text-slate-900">
-              Aligned with your working day<span className="text-[#0099ff]">.</span>
-            </h2>
-            <p className="text-slate-700 text-base sm:text-lg md:text-xl leading-relaxed">
-              Our dual-shift engineering teams overlap with office hours across North America, Europe and Australia — so questions are answered and revisions turned around while your team is online.
-            </p>
-          </div>
-
-          <div className="py-6">
-            <InteractiveGlobe />
-          </div>
-        </div>
-      </section>
+      {/* 7. Global Delivery */}
+      <GlobalDeliveryMap />
 
       {/* 8. Client Perspectives (Testimonials) */}
-      <section className="section border-b border-[#929da7]/30 bg-[#fdfdfe]/35">
+      <section className="section border-b border-[#929da7]/30 bg-[#fdfdfe]/35 scroll-mt-28">
         <div className="shell space-y-10">
           <div className="text-center space-y-3">
             <p className="eyebrow">
@@ -454,7 +662,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-6xl mx-auto pt-6">
             {testimonials.map((t, idx) => (
               <div
                 key={idx}
@@ -504,7 +712,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   href="tel:+16506956923"
                   className="flex items-center gap-4 text-base sm:text-lg font-mono font-bold text-slate-850 hover:text-[#0099ff] transition-colors"
                 >
-                  <Phone className="w-5 h-5 text-[#e8250e]" />
+                  <Phone className="w-5 h-5 text-[#f47106]" />
                   <span>+1 (650) 695-6923</span>
                 </a>
 
@@ -555,14 +763,14 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   href="https://maps.app.goo.gl/QZQ683EXPvxZHiecA"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-[#e8250e] transition-all shadow-xs border-l-4 border-l-[#e8250e]"
+                  className="group flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-[#f47106] transition-all shadow-xs border-l-4 border-l-[#f47106]"
                   title="Open Austin USA Branch in Google Maps"
                 >
-                  <MapPin className="w-5 h-5 text-[#e8250e] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#f47106] shrink-0 mt-0.5" />
                   <div className="text-xs sm:text-sm text-slate-700">
-                    <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-[#e8250e] transition-colors">
+                    <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-[#f47106] transition-colors">
                       <span>USA Branch (Austin, Texas)</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#e8250e]" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#f47106]" />
                     </div>
                     <p className="text-slate-600 text-xs mt-0.5 leading-relaxed font-normal">
                       5900 BALCONES DR STE 100, AUSTIN, TX 78731

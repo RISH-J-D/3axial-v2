@@ -91,7 +91,7 @@ export const ProjectsGallery: React.FC = () => {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.3 }}
               className={`group rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 shadow-xs overflow-hidden flex flex-col justify-between cursor-pointer hover:border-[#0099ff] transition-all border-t-4 ${
-                idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#e8250e]'
+                idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
               }`}
               onClick={() => setActiveLightbox(proj)}
             >
@@ -131,10 +131,10 @@ export const ProjectsGallery: React.FC = () => {
                   </h3>
                   
                   <div className="flex items-center justify-between text-xs pt-4 border-t border-[#929da7]/20">
-                    <span className="text-white font-mono font-medium bg-[#e8250e] px-3 py-0.5 rounded-full shadow-xs text-[11px]">
+                    <span className="text-white font-mono font-medium bg-[#f47106] px-3 py-0.5 rounded-full shadow-xs text-[11px]">
                       {proj.tonnage || 'Standard Build'}
                     </span>
-                    <span className="link-line text-xs font-mono font-medium text-[#0099ff] group-hover:text-[#e8250e]">
+                    <span className="link-line text-xs font-mono font-medium text-[#0099ff] group-hover:text-[#f47106]">
                       <span>Details</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
@@ -191,7 +191,7 @@ export const ProjectsGallery: React.FC = () => {
               <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-6">
                 <div>
                   <span className="label text-slate-400 block">Structural Tonnage</span>
-                  <span className="font-mono font-semibold text-[#e8250e] text-sm">{activeLightbox.tonnage}</span>
+                  <span className="font-mono font-semibold text-[#f47106] text-sm">{activeLightbox.tonnage}</span>
                 </div>
                 <div>
                   <span className="label text-slate-400 block">Compliance Standard</span>
