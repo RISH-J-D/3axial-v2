@@ -61,7 +61,7 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-size: 16px;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
   }
 
@@ -73,7 +73,7 @@
     line-height: 1.7;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     min-width: 320px;
   }
