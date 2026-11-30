@@ -1,6 +1,6 @@
-import React, { useState, useRef } from 'react';
-import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
-import { ArrowUpRight, Globe2, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Globe2, CheckCircle2 } from 'lucide-react';
 
 interface StickySpiralStandardsProps {
   onOpenEnquire: () => void;
@@ -18,8 +18,14 @@ interface StandardItem {
 }
 
 export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ onOpenEnquire }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(1); // Default to AISC 341-16 or AISC 360-16
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(activeIndex);
+  activeIndexRef.current = activeIndex;
+
+  const spiralStageRef = useRef<HTMLDivElement>(null);
+  const lastWheelTime = useRef<number>(0);
+  const lastSwitchTime = useRef<number>(0);
+  const touchStartY = useRef<number | null>(null);
 
   const standards: StandardItem[] = [
     {
@@ -74,20 +80,109 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
     }
   ];
 
-  // Natural scroll-driven rotation: as the section moves through the viewport, the spiral rotates smoothly
-  // WITHOUT any wheel-interception or e.preventDefault(), allowing standard fluid window scrolling
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 80%', 'end 20%'],
-  });
+  // Spiral scroll occurs ONLY when the cursor is directly positioned over a spiral card.
+  // When cursor is off the card, page scrolls 100% naturally.
+  // When on the last card, scrolling down scrolls the page.
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      // 1. Check if cursor is directly on a spiral card or inside the 3D card stage
+      const target = e.target as HTMLElement | null;
+      const isOverCard = !!target?.closest?.('[data-spiral-card="true"]') ||
+                         !!target?.closest?.('[data-spiral-stage="true"]');
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (latest >= 0.1 && latest <= 0.9) {
-      const normalized = (latest - 0.1) / 0.8;
-      const step = Math.min(standards.length - 1, Math.max(0, Math.floor(normalized * standards.length)));
-      setActiveIndex(step);
+      // If cursor is not on the card, do not touch the event: page scrolls normally
+      if (!isOverCard) {
+        return;
+      }
+
+      const absX = Math.abs(e.deltaX);
+      const absY = Math.abs(e.deltaY);
+      const delta = absY >= absX ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 1.5) return;
+
+      const now = performance.now();
+      const currentIdx = activeIndexRef.current;
+
+      if (delta > 0) {
+        // Scrolling down:
+        if (currentIdx < standards.length - 1) {
+          // Strictly lock page scroll while cycling through cards
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (now - lastWheelTime.current >= 300 && Math.abs(delta) >= 6) {
+            lastWheelTime.current = now;
+            lastSwitchTime.current = now;
+            setActiveIndex(currentIdx + 1);
+          }
+        } else {
+          // On the last card:
+          // Absorb only the immediate tail (250ms) of the switch to the last card
+          if (now - lastSwitchTime.current < 250) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          // The page scrolls down
+          window.scrollBy({ top: delta, behavior: 'auto' });
+        }
+      } else if (delta < 0) {
+        // Scrolling up:
+        if (currentIdx > 0) {
+          // Strictly lock page scroll while cycling through cards
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (now - lastWheelTime.current >= 300 && Math.abs(delta) >= 6) {
+            lastWheelTime.current = now;
+            lastSwitchTime.current = now;
+            setActiveIndex(currentIdx - 1);
+          }
+        } else {
+          // On the first card:
+          if (now - lastSwitchTime.current < 250) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          // The page scrolls up
+          window.scrollBy({ top: delta, behavior: 'auto' });
+        }
+      }
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    return () => window.removeEventListener('wheel', handleWheel);
+  }, [standards.length]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const target = e.target as HTMLElement | null;
+    if (!target?.closest?.('[data-spiral-card="true"]') && !target?.closest?.('[data-spiral-stage="true"]')) {
+      touchStartY.current = null;
+      return;
     }
-  });
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartY.current === null) return;
+    const deltaY = touchStartY.current - e.changedTouches[0].clientY;
+    const currentIdx = activeIndexRef.current;
+    if (Math.abs(deltaY) > 35) {
+      if (deltaY > 0) {
+        if (currentIdx < standards.length - 1) {
+          setActiveIndex(currentIdx + 1);
+          lastSwitchTime.current = performance.now();
+        }
+      } else {
+        if (currentIdx > 0) {
+          setActiveIndex(currentIdx - 1);
+          lastSwitchTime.current = performance.now();
+        }
+      }
+    }
+    touchStartY.current = null;
+  };
 
   // Calculate 3D coordinate layout relative to the active card
   const getCardTransform = (idx: number) => {
@@ -118,14 +213,13 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
 
   return (
     <section
-      ref={containerRef}
-      className="section bg-transparent overflow-hidden py-10 sm:py-14 select-none"
+      className="section bg-transparent overflow-x-clip overflow-y-visible py-10 sm:py-14 select-none"
     >
       <div className="shell space-y-6">
         
-        {/* Header Block: Completely borderless and seamless per user request */}
-        <div className="bg-[#fdfdfe] rounded-3xl p-6 sm:p-10 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        {/* Header Block: Completely transparent to show backdrop */}
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200/60">
             <div>
               <div className="inline-flex items-center gap-2 mb-2">
                 <span className="w-5 h-[2px] bg-[#0099ff]" />
@@ -150,45 +244,16 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
             </button>
           </div>
 
-          {/* Quick-select Standard Pills Navigation Bar */}
-          <div className="flex items-center justify-center overflow-x-auto pb-1 scrollbar-none">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-slate-100/80 border border-slate-200/80 shadow-xs">
-              {standards.map((std, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={std.id}
-                    onClick={() => setActiveIndex(idx)}
-                    style={{
-                      borderColor: isActive ? std.color : 'transparent',
-                    }}
-                    className={`font-mono text-[11px] sm:text-xs font-bold px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 border whitespace-nowrap ${
-                      isActive
-                        ? 'bg-white text-slate-950 shadow-sm ring-1 ring-black/5'
-                        : 'text-slate-500 hover:text-slate-900 hover:bg-white/60'
-                    }`}
-                  >
-                    <span style={{ color: std.color }}>{std.num}.</span>
-                    <span>{std.code}</span>
-                    {isActive && (
-                      <span
-                        style={{ backgroundColor: std.color }}
-                        className="w-1.5 h-1.5 rounded-full animate-pulse ml-0.5"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* 
-            LIGHT THEMED 3D SPIRAL HELIX STAGE (Border removed per user request)
-            Cards spiral down like a helical staircase in true 3D perspective space.
-            Click any card, pill, or arrow to inspect. Smooth, natural page scroll is never blocked.
+            LIGHT THEMED 3D SPIRAL HELIX STAGE
+            Background is transparent so backdrop image shows through clearly.
+            Spiral scrolling happens ONLY when the cursor is directly on a spiral card.
           */}
           <div
-            className="relative w-full h-[580px] sm:h-[620px] rounded-3xl bg-gradient-to-b from-[#f8fafc]/90 via-[#f1f5f9]/80 to-[#e2e8f0]/60 flex items-center justify-center overflow-hidden p-4"
+            ref={spiralStageRef}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative w-full h-[580px] sm:h-[620px] rounded-3xl bg-transparent flex items-center justify-center overflow-x-clip overflow-y-visible p-4"
             style={{
               perspective: 1200,
               perspectiveOrigin: '50% 50%',
@@ -209,25 +274,9 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
             <span className="absolute bottom-4 left-4 text-[11px] font-mono text-slate-400 select-none">└</span>
             <span className="absolute bottom-4 right-4 text-[11px] font-mono text-slate-400 select-none">┘</span>
 
-            {/* Left/Right Floating Navigation Arrows */}
-            <button
-              onClick={() => setActiveIndex((prev) => (prev > 0 ? prev - 1 : standards.length - 1))}
-              aria-label="Previous standard"
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md shadow-md border border-slate-200/90 flex items-center justify-center text-slate-700 hover:text-slate-950 hover:bg-white transition-all cursor-pointer hover:scale-105 active:scale-95"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <button
-              onClick={() => setActiveIndex((prev) => (prev < standards.length - 1 ? prev + 1 : 0))}
-              aria-label="Next standard"
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md shadow-md border border-slate-200/90 flex items-center justify-center text-slate-700 hover:text-slate-950 hover:bg-white transition-all cursor-pointer hover:scale-105 active:scale-95"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
             {/* 3D Helix Center Stage */}
             <div
+              data-spiral-stage="true"
               style={{
                 transformStyle: 'preserve-3d',
               }}
@@ -240,6 +289,7 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
                 return (
                   <motion.div
                     key={std.id}
+                    data-spiral-card="true"
                     onClick={() => setActiveIndex(idx)}
                     initial={false}
                     animate={{
@@ -287,7 +337,7 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
                         </div>
 
                         <span className="font-mono text-[10.5px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                           <span>{std.status}</span>
                         </span>
                       </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle2, ShieldCheck, Maximize2, X, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck, Maximize2, X, Sparkles } from 'lucide-react';
 
 interface ServicesSectionProps {
   onOpenEnquire: () => void;
@@ -21,9 +21,14 @@ interface ServiceDetail {
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(activeIndex);
+  activeIndexRef.current = activeIndex;
+
   const [previewImage, setPreviewImage] = useState<{ src: string; title: string } | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const cardsContainerRef = useRef<HTMLDivElement>(null);
+  const lastWheelTime = useRef<number>(0);
+  const lastEdgeTime = useRef<number>(0);
+  const touchStartY = useRef<number | null>(null);
 
   const services: ServiceDetail[] = [
     {
@@ -149,46 +154,115 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
     }
   ];
 
-  // Auto-advance cards smoothly every 6 seconds, pausing on hover so user can read comfortably
+  // Scroll cards only when the cursor is directly positioned above the cards container
+  // The page will not scroll at all until the final card is reached and displayed
   useEffect(() => {
-    if (isPaused) return;
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % services.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [isPaused, services.length]);
+    const container = cardsContainerRef.current;
+    if (!container) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      const absX = Math.abs(e.deltaX);
+      const absY = Math.abs(e.deltaY);
+      const delta = absY >= absX ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 1.5) return;
+
+      const now = performance.now();
+      const currentIdx = activeIndexRef.current;
+
+      if (delta > 0) {
+        // Scrolling down:
+        if (currentIdx < services.length - 1) {
+          // ALWAYS lock page completely while stepping through cards
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (now - lastWheelTime.current >= 380 && Math.abs(delta) >= 8) {
+            lastWheelTime.current = now;
+            const nextIdx = currentIdx + 1;
+            setActiveIndex(nextIdx);
+            if (nextIdx === services.length - 1) {
+              lastEdgeTime.current = now;
+            }
+          }
+        } else {
+          // On the last card:
+          // Absorb residual wheel momentum from switching to the last card (cooldown 500ms)
+          if (now - lastEdgeTime.current < 500) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          // After showing the last card, normal page scroll proceeds down
+          window.scrollBy({ top: delta, behavior: 'auto' });
+        }
+      } else if (delta < 0) {
+        // Scrolling up:
+        if (currentIdx > 0) {
+          // ALWAYS lock page completely while stepping through cards
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (now - lastWheelTime.current >= 380 && Math.abs(delta) >= 8) {
+            lastWheelTime.current = now;
+            const prevIdx = currentIdx - 1;
+            setActiveIndex(prevIdx);
+            if (prevIdx === 0) {
+              lastEdgeTime.current = now;
+            }
+          }
+        } else {
+          // On the first card:
+          if (now - lastEdgeTime.current < 500) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          // Normal page scroll proceeds up
+          window.scrollBy({ top: delta, behavior: 'auto' });
+        }
+      }
+    };
+
+    container.addEventListener('wheel', handleWheel, { passive: false });
+    return () => container.removeEventListener('wheel', handleWheel);
+  }, [services.length]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartY.current === null) return;
+    const deltaY = touchStartY.current - e.changedTouches[0].clientY;
+    const currentIdx = activeIndexRef.current;
+    if (Math.abs(deltaY) > 35) {
+      if (deltaY > 0) {
+        if (currentIdx < services.length - 1) {
+          setActiveIndex((prev) => Math.min(services.length - 1, prev + 1));
+        }
+      } else {
+        if (currentIdx > 0) {
+          setActiveIndex((prev) => Math.max(0, prev - 1));
+        }
+      }
+    }
+    touchStartY.current = null;
+  };
 
   return (
     <>
       <section
-        ref={sectionRef}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        className="section pt-3 pb-8 bg-transparent relative select-none"
+        className="section pt-8 sm:pt-12 pb-12 sm:pb-16 bg-transparent relative select-none"
       >
-        <div className="shell space-y-5 sm:space-y-6">
+        <div className="shell">
           
-          {/* Section Header */}
-          <div className="text-center max-w-4xl mx-auto space-y-1.5 px-4">
-            <div className="inline-flex items-center gap-2">
-              <span className="w-6 h-[2px] bg-[#f47106]" />
-              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] font-extrabold text-[#f47106]">
-                Engineering Capabilities
-              </span>
-              <span className="w-6 h-[2px] bg-[#f47106]" />
-            </div>
-
-            <h2 className="text-slate-900 text-2xl sm:text-3xl font-display font-bold leading-tight tracking-tight">
-              Comprehensive Steel Detailing<span className="text-[#0099ff]">.</span>
-            </h2>
-
-            <p className="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
-              From 3D pre-bid tender estimations and Advance Bill of Materials (ABM) to PE stamped connection designs and fabrication shop packages.
-            </p>
-          </div>
-
           {/* Stacking Cards Stage with Architectural Blueprint Styling */}
-          <div className="relative w-full max-w-[1160px] mx-auto h-[510px] sm:h-[530px] flex items-center justify-center">
+          <div
+            ref={cardsContainerRef}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative w-full max-w-[1160px] mx-auto h-[510px] sm:h-[530px] flex items-center justify-center"
+          >
             {services.map((srv, idx) => {
               const isPast = idx < activeIndex;
               const isCurrent = idx === activeIndex;
@@ -263,17 +337,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                           }}
                           className="relative w-full h-full max-h-[435px] rounded-2xl bg-gradient-to-br from-slate-50 via-slate-50/80 to-slate-100/90 border border-slate-200/90 flex items-center justify-center p-3 overflow-hidden group cursor-pointer shadow-xs hover:border-[#1270F9] transition-all"
                         >
-                          {/* Inner Technical Frame Corners */}
-                          <div className="absolute top-2 left-2 flex items-center gap-1.5 z-10">
-                            <span
-                              style={{ backgroundColor: srv.color }}
-                              className="w-1.5 h-1.5 rounded-full animate-ping"
-                            />
-                            <span className="font-mono text-[9.5px] uppercase tracking-widest font-bold text-slate-600 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded border border-slate-200/80 shadow-xs">
-                              Tekla 3D Drawing
-                            </span>
-                          </div>
-
                           {/* Drawing Image: 100% Uncropped */}
                           <img
                             src={srv.image}
@@ -308,35 +371,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                         }}
                         className="lg:col-span-7 flex flex-col justify-between h-full space-y-2.5"
                       >
-                        {/* Top Meta Bar */}
+                        {/* Title & Subtitle */}
                         <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span
-                              style={{
-                                color: srv.color,
-                                backgroundColor: `${srv.color}14`,
-                                borderColor: `${srv.color}35`,
-                              }}
-                              className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md border flex items-center gap-1.5"
-                            >
-                              <span>{srv.num}</span>
-                              <span className="opacity-40">// 06</span>
-                            </span>
-
-                            <span
-                              style={{ color: srv.color }}
-                              className="font-mono text-xs uppercase tracking-widest font-extrabold px-2.5 py-0.5 rounded-md bg-slate-100/90 border border-slate-200"
-                            >
-                              {srv.tag}
-                            </span>
-
-                            <span className="font-mono text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1.5 ml-auto">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                              <span>Zero-Clash Tolerance</span>
-                            </span>
-                          </div>
-
-                          {/* Title & Subtitle */}
                           <div>
                             <h3 className="font-display font-extrabold text-slate-900 text-xl sm:text-2xl leading-tight tracking-tight flex items-center gap-2">
                               <span>{srv.title}</span>
@@ -388,7 +424,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                         </div>
 
                         {/* CTA Button Row */}
-                        <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <div className="pt-2 border-t border-slate-100 flex items-center">
                           <button
                             onClick={onOpenEnquire}
                             style={{ backgroundColor: srv.color }}
@@ -397,10 +433,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                             <span>Request Scope Quote</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </button>
-
-                          <span className="text-[11px] font-mono text-slate-400 uppercase tracking-widest hidden sm:inline">
-                            Full 3D Tekla Package
-                          </span>
                         </div>
                       </motion.div>
 
@@ -409,46 +441,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                 </motion.div>
               );
             })}
-          </div>
-
-          {/* Bottom Card Navigation & Indicator Pill Bar (Matching requested aesthetic) */}
-          <div className="flex items-center justify-center pt-2 select-none">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs">
-              <button
-                onClick={() => setActiveIndex((prev) => (prev > 0 ? prev - 1 : services.length - 1))}
-                aria-label="Previous capability"
-                className="w-7 h-7 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              <div className="flex items-center gap-1">
-                {services.map((srv, idx) => {
-                  const isActive = idx === activeIndex;
-                  return (
-                    <button
-                      key={srv.num}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`font-mono text-xs font-bold px-2.5 py-1 rounded-full transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-slate-900 text-white shadow-xs'
-                          : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
-                      }`}
-                    >
-                      {srv.num}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                onClick={() => setActiveIndex((prev) => (prev < services.length - 1 ? prev + 1 : 0))}
-                aria-label="Next capability"
-                className="w-7 h-7 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
           </div>
 
         </div>

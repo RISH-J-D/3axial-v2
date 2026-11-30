@@ -42,9 +42,20 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         </div>
 
         {/* Page Title */}
-        <h1 className="display-md text-slate-900 font-bold">
-          {title}<span className="text-[#0099ff]">.</span>
-        </h1>
+        {(() => {
+          const hasDoubleExclamation = title.endsWith('!!');
+          const cleanTitle = hasDoubleExclamation
+            ? title.slice(0, -2)
+            : title.endsWith('.')
+            ? title.slice(0, -1)
+            : title;
+          const punctuation = hasDoubleExclamation ? '!!' : '.';
+          return (
+            <h1 className="display-md text-slate-900 font-bold">
+              {cleanTitle}<span className="text-[#0099ff]">{punctuation}</span>
+            </h1>
+          );
+        })()}
 
         {/* Subtitle */}
         {subtitle && (
