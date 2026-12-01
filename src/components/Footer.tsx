@@ -52,27 +52,27 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
           
           {/* Col 1 & 2: Brand & Credentials (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-5">
               <img
-                src="https://www.3axialsteeldetail.com/wp-content/uploads/2025/06/3axial-logo.png"
+                src="/footer-3axial.png"
                 alt="3Axial Logo"
                 loading="lazy"
                 decoding="async"
-                className="h-10 w-auto bg-white p-1.5 rounded-xl shadow-sm"
+                className="h-12 sm:h-14 w-auto object-contain"
               />
               <img
-                src="/aisc-badge.png"
+                src="/footer-aisc.png"
                 alt="AISC Member"
                 loading="lazy"
                 decoding="async"
-                className="h-10 w-auto bg-white p-1 rounded-xl shadow-sm"
+                className="h-12 sm:h-14 w-auto object-contain"
               />
               <img
-                src="/nisd-badge.png"
+                src="/footer-nisd.png"
                 alt="NISD Member"
                 loading="lazy"
                 decoding="async"
-                className="h-10 w-auto bg-white p-1 rounded-xl shadow-sm"
+                className="h-12 sm:h-14 w-auto object-contain"
               />
             </div>
             

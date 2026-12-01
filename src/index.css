@@ -286,14 +286,14 @@
 .animate-marquee-ltr {
   display: flex;
   width: max-content;
-  animation: marquee-ltr 32s linear infinite;
+  animation: marquee-ltr 60s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-rtl {
   display: flex;
   width: max-content;
-  animation: marquee-rtl 32s linear infinite;
+  animation: marquee-rtl 60s linear infinite;
   will-change: transform;
 }
 

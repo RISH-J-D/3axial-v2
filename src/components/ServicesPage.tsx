@@ -60,18 +60,18 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             <div className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-8 sm:p-12 shadow-sm space-y-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#929da7]/25">
                 <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs uppercase tracking-widest font-bold text-[#28A44A] px-2.5 py-0.5 rounded bg-[#28A44A]/10 border border-[#28A44A]/25">
+                  <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                    <span className="font-mono text-xs sm:text-[13px] uppercase tracking-widest font-bold text-[#28A44A] px-3 py-1 rounded bg-[#28A44A]/10 border border-[#28A44A]/25">
                       Quality Control Architecture
                     </span>
-                    <span className="font-mono text-xs uppercase tracking-widest font-bold text-[#1270F9] px-2.5 py-0.5 rounded bg-[#1270F9]/10 border border-[#1270F9]/25">
+                    <span className="font-mono text-xs sm:text-[13px] uppercase tracking-widest font-bold text-[#1270F9] px-3 py-1 rounded bg-[#1270F9]/10 border border-[#1270F9]/25">
                       PE / SE Stamped
                     </span>
                   </div>
-                  <h2 className="display-sm text-slate-900">
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 leading-tight tracking-tight">
                     Our 3-Tier Zero-Rework Quality Assurance Protocol<span className="text-[#28A44A]">.</span>
                   </h2>
-                  <p className="text-slate-600 text-sm mt-2 max-w-3xl">
+                  <p className="text-slate-600 text-base sm:text-lg mt-2.5 max-w-3xl leading-relaxed">
                     Every structural assembly drawing and calculation book undergoes rigorous three-stage independent auditing before issuance to guarantee 100% shop floor fit-up.
                   </p>
                 </div>
@@ -90,27 +90,27 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <div
                     key={idx}
                     style={{ borderTopColor: t.color }}
-                    className="p-6 rounded-2xl bg-white border border-slate-200 border-t-4 shadow-xs flex flex-col justify-between text-left space-y-4"
+                    className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 border-t-4 shadow-xs flex flex-col justify-between text-left space-y-5"
                   >
-                    <div className="space-y-3">
+                    <div className="space-y-3.5">
                       <div className="flex items-center justify-between">
                         <span
                           style={{ color: t.color, backgroundColor: `${t.color}15`, borderColor: `${t.color}30` }}
-                          className="font-mono text-xs font-bold px-2.5 py-0.5 rounded border"
+                          className="font-mono text-xs sm:text-sm font-bold px-3 py-1 rounded border"
                         >
                           {t.tier}
                         </span>
-                        <ShieldCheck style={{ color: t.color }} className="w-4 h-4" />
+                        <ShieldCheck style={{ color: t.color }} className="w-5 h-5" />
                       </div>
-                      <h3 className="font-display font-bold text-slate-900 text-lg leading-snug">
+                      <h3 className="font-display font-bold text-slate-900 text-xl sm:text-[22px] leading-snug">
                         {t.title}
                       </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                         {t.desc}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono font-semibold">
+                    <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-[13px] font-mono font-semibold">
                       <span className="text-slate-400">Standard</span>
                       <span style={{ color: t.color }}>{t.highlight}</span>
                     </div>

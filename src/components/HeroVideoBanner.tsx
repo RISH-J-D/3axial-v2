@@ -140,11 +140,11 @@ export const HeroVideoBanner: React.FC<HeroVideoBannerProps> = ({ onOpenEnquire,
       </div>
 
       {/* Marquee Standards / Software Ticker Docked at Bottom */}
-      <div className="relative z-20 w-full shrink-0 bg-slate-950/95 backdrop-blur-md border-t border-[#929da7]/30 py-3.5 sm:py-4 overflow-hidden marquee-wrap">
-        <div className="animate-marquee-ltr gap-10 items-center">
-          {[...STANDARDS_TICKER, ...STANDARDS_TICKER, ...STANDARDS_TICKER, ...STANDARDS_TICKER].map((item, idx) => (
-            <span key={idx} className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono font-semibold text-slate-200 tracking-wider uppercase whitespace-nowrap">
-              <span className="w-2 h-2 rounded-full bg-[#0099ff] shrink-0" />
+      <div className="relative z-20 w-full shrink-0 bg-slate-950/95 backdrop-blur-md border-t border-[#929da7]/30 py-4 overflow-hidden marquee-wrap">
+        <div className="animate-marquee-ltr gap-12 pr-12 items-center">
+          {[...STANDARDS_TICKER, ...STANDARDS_TICKER].map((item, idx) => (
+            <span key={idx} className="inline-flex items-center gap-3.5 text-base sm:text-lg font-mono font-semibold text-slate-200 tracking-wider uppercase whitespace-nowrap">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0099ff] shrink-0" />
               {item}
             </span>
           ))}

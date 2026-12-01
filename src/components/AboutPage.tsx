@@ -229,14 +229,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         {/* 4. EDGE-TO-EDGE CONTINUOUS SCROLLING TICKER (STICKY BOTTOM) */}
         {/* Stays on screen from page top through Sector Showcase, then docks at end */}
         {/* ============================================================== */}
-        <div className="sticky bottom-0 z-40 w-full bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-3.5 sm:py-4 overflow-hidden marquee-wrap shadow-2xl">
-          <div className="animate-marquee-ltr flex items-center gap-10 whitespace-nowrap">
-            {[...scrollingBadges, ...scrollingBadges, ...scrollingBadges, ...scrollingBadges, ...scrollingBadges].map((item, idx) => (
+        <div className="sticky bottom-0 z-40 w-full bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-4 overflow-hidden marquee-wrap shadow-2xl">
+          <div className="animate-marquee-ltr flex items-center gap-12 pr-12 whitespace-nowrap">
+            {[...scrollingBadges, ...scrollingBadges, ...scrollingBadges, ...scrollingBadges].map((item, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono font-semibold text-slate-200 tracking-wider uppercase whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-3.5 text-base sm:text-lg font-mono font-semibold text-slate-200 tracking-wider uppercase whitespace-nowrap shrink-0"
               >
-                <span className="w-2 h-2 rounded-full shrink-0 animate-pulse" style={{ backgroundColor: item.color }} />
+                <span className="w-2.5 h-2.5 rounded-full shrink-0 animate-pulse" style={{ backgroundColor: item.color }} />
                 <span>{item.label}</span>
               </span>
             ))}
@@ -254,12 +254,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
           {/* Core Pillars / Technology Benchmark */}
           <div className="bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] rounded-3xl p-7 sm:p-10 shadow-sm space-y-8">
-            <div className="text-center max-w-xl mx-auto space-y-2">
-              <p className="label text-[#f47106] font-semibold">Technology Benchmark</p>
-              <h2 className="display-sm text-slate-900">
+            <div className="text-center max-w-2xl mx-auto space-y-3">
+              <p className="label text-xs sm:text-sm text-[#f47106] font-bold">Technology Benchmark</p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 leading-tight tracking-tight">
                 Why Fabricators Partner with <span className="text-[#0099ff]">3 Axial</span><span className="dot">.</span>
               </h2>
-              <p className="text-slate-600 text-sm">
+              <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
                 Our technology stack and quality protocols set the standard for modern structural steel detailing.
               </p>
             </div>
@@ -268,16 +268,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               {coreValues.map((v, idx) => (
                 <div
                   key={idx}
-                  className={`p-6 sm:p-7 bg-slate-50/70 border border-[#929da7]/30 rounded-3xl flex items-start gap-4 hover:bg-white hover:border-[#0099ff] transition-all border-l-4 ${idx % 2 === 0 ? 'border-l-[#0099ff]' : 'border-l-[#f47106]'
+                  className={`p-6 sm:p-8 bg-slate-50/70 border border-[#929da7]/30 rounded-3xl flex items-start gap-4 sm:gap-5 hover:bg-white hover:border-[#0099ff] transition-all border-l-4 ${idx % 2 === 0 ? 'border-l-[#0099ff]' : 'border-l-[#f47106]'
                     }`}
                 >
-                  <span className={`font-mono text-sm font-semibold flex-shrink-0 pt-0.5 px-2 py-0.5 rounded-md ${idx % 2 === 0 ? 'text-[#0099ff] bg-[#0099ff]/10' : 'text-[#f47106] bg-[#f47106]/10'
+                  <span className={`font-mono text-base sm:text-lg font-bold flex-shrink-0 pt-0.5 px-2.5 py-1 rounded-md ${idx % 2 === 0 ? 'text-[#0099ff] bg-[#0099ff]/10' : 'text-[#f47106] bg-[#f47106]/10'
                     }`}>
                     {`0${idx + 1}.`}
                   </span>
-                  <div className="space-y-1">
-                    <h3 className="font-display font-medium text-base text-slate-900">{v.title}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{v.desc}</p>
+                  <div className="space-y-2">
+                    <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">{v.title}</h3>
+                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{v.desc}</p>
                   </div>
                 </div>
               ))}

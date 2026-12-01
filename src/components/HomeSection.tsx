@@ -276,7 +276,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       />
 
       {/* 2. About 3 Axial Overview */}
-      <section className="section border-b border-[#929da7]/30 bg-[#fdfdfe]/40 backdrop-blur-[1px]">
+      <section className="pt-12 sm:pt-16 md:pt-20 pb-0 bg-[#fdfdfe]/40 backdrop-blur-[1px]">
         <div className="shell">
           <div className="max-w-5xl mx-auto text-center space-y-8">
             <p className="eyebrow">
@@ -315,8 +315,8 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         </div>
 
         {/* Edge-to-Edge Continuous Scrolling Ticker (Designed Exactly Like Image 2) */}
-        <div className="w-full mt-12 bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-3.5 sm:py-4 overflow-hidden marquee-wrap">
-          <div className="animate-marquee-ltr flex items-center gap-10 whitespace-nowrap">
+        <div className="w-full mt-12 bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-4 overflow-hidden marquee-wrap">
+          <div className="animate-marquee-ltr flex items-center gap-12 pr-12 whitespace-nowrap">
             {[
               { label: 'AISC Licensed Partner', color: '#1270F9' },
               { label: 'PE/SE Stamped Connections', color: '#28A44A' },
@@ -341,18 +341,86 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             ].map((item, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono font-semibold text-slate-200 tracking-wider uppercase whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-3.5 text-base sm:text-lg font-mono font-semibold text-slate-200 tracking-wider uppercase whitespace-nowrap shrink-0"
               >
-                <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
                 <span>{item.label}</span>
               </span>
             ))}
           </div>
         </div>
+      </section>
 
+      {/* 3. Strategic Vision & Mission (Right below About 3 Axial & above Stats/Highlights) */}
+      <section className="section border-b border-[#929da7]/30 bg-[#fdfdfe]/30">
+        <div className="shell">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+            {/* Our Vision Card */}
+            <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm overflow-hidden flex flex-col hover:border-[#0099ff] transition-all">
+              <div className="relative w-full h-56 sm:h-64 bg-slate-900 overflow-hidden">
+                <img
+                  src="/vision-3d.png"
+                  alt="3 Axial Detailing 3D Structural Blueprint Vision"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute top-5 left-5">
+                  <span className="font-mono text-sm font-bold px-4 py-1.5 rounded-full bg-slate-900/90 text-[#0099ff] border border-white/20">
+                    01
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-8 sm:p-10 space-y-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
+                    Our Vision<span className="text-[#0099ff]">.</span>
+                  </h3>
+                  <p className="font-sans text-lg sm:text-xl text-slate-800 leading-relaxed font-normal">
+                    “To be the most trusted and reliable engineering partner, known for precision, commitment and timely delivery — built on strong client relationships and continuous innovation.”
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Our Mission Card */}
+            <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm overflow-hidden flex flex-col hover:border-[#f47106] transition-all">
+              <div className="relative w-full h-56 sm:h-64 bg-slate-900 overflow-hidden">
+                <img
+                  src="/mission-fabrication.jpg"
+                  alt="3 Axial Detailing Engineers & Fabrication Plant Mission"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute top-5 left-5">
+                  <span className="font-mono text-sm font-bold px-4 py-1.5 rounded-full bg-slate-900/90 text-[#f47106] border border-white/20">
+                    02
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-8 sm:p-10 space-y-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
+                    Our Mission<span className="text-[#f47106]">.</span>
+                  </h3>
+                  <p className="font-sans text-lg sm:text-xl text-slate-800 leading-relaxed font-normal">
+                    “To deliver unparalleled professional service and exceptional quality. 3 Axial stands for trust and precision, empowering clients through reliable 3D detailing solutions.”
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Key Stats & Engineering Integrity Highlights */}
+      <section className="section border-b border-[#929da7]/30 bg-[#fdfdfe]/40 backdrop-blur-[1px]">
         <div className="shell">
           {/* 4 Key Numerical Stats with Generous Size */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-6xl mx-auto mt-16 text-center">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-6xl mx-auto text-center">
             <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
               <span className="display-md block text-[#0099ff] font-bold text-4xl sm:text-5xl">9+</span>
               <span className="label block mt-3 text-slate-800 font-bold text-sm sm:text-base">Years of experience</span>
@@ -461,10 +529,10 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         </div>
       </section>
 
-      {/* 3. What We Detail (6 Services) - Interactive Framer Card Deck */}
+      {/* 5. What We Detail (5 Services) - Single-Line Interactive Hover-Flip Cards */}
       <section className="pt-8 pb-10 sm:pt-10 sm:pb-12 border-b border-[#929da7]/30 bg-transparent scroll-mt-28">
-        <div className="shell space-y-5 sm:space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 max-w-7xl mx-auto">
+        <div className="mx-auto w-full max-w-[104rem] px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 max-w-[100rem] mx-auto">
             <div>
               <p className="eyebrow mb-2">
                 What We Detail
@@ -483,76 +551,11 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             </button>
           </div>
 
-          {/* Overlapping Fanned Card Deck with Single Centered Action Button Below */}
+          {/* Single-Line Evenly Distributed 3D Hover-Flip Cards with Single Centered Action Button Below */}
           <FramerCardDeck
             items={serviceDeckItems}
             onAction={() => onOpenEnquire()}
           />
-        </div>
-      </section>
-
-      {/* 4. Strategic Vision & Mission */}
-      <section className="section border-b border-[#929da7]/30 bg-[#fdfdfe]/30">
-        <div className="shell">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
-            {/* Our Vision Card */}
-            <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm overflow-hidden flex flex-col hover:border-[#0099ff] transition-all">
-              <div className="relative w-full h-56 sm:h-64 bg-slate-900 overflow-hidden">
-                <img
-                  src="/vision-3d.png"
-                  alt="3 Axial Detailing 3D Structural Blueprint Vision"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute top-5 left-5">
-                  <span className="font-mono text-sm font-bold px-4 py-1.5 rounded-full bg-slate-900/90 text-[#0099ff] border border-white/20">
-                    01
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-8 sm:p-10 space-y-4 flex-grow flex flex-col justify-between">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
-                    Our Vision<span className="text-[#0099ff]">.</span>
-                  </h3>
-                  <p className="font-serif text-xl sm:text-2xl italic text-slate-800 leading-relaxed">
-                    “To be the most trusted and reliable engineering partner, known for precision, commitment and timely delivery — built on strong client relationships and continuous innovation.”
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Our Mission Card */}
-            <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm overflow-hidden flex flex-col hover:border-[#f47106] transition-all">
-              <div className="relative w-full h-56 sm:h-64 bg-slate-900 overflow-hidden">
-                <img
-                  src="/mission-fabrication.jpg"
-                  alt="3 Axial Detailing Engineers & Fabrication Plant Mission"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute top-5 left-5">
-                  <span className="font-mono text-sm font-bold px-4 py-1.5 rounded-full bg-slate-900/90 text-[#f47106] border border-white/20">
-                    02
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-8 sm:p-10 space-y-4 flex-grow flex flex-col justify-between">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
-                    Our Mission<span className="text-[#f47106]">.</span>
-                  </h3>
-                  <p className="font-serif text-xl sm:text-2xl italic text-slate-800 leading-relaxed">
-                    “To deliver unparalleled professional service and exceptional quality. 3 Axial stands for trust and precision, empowering clients through reliable 3D detailing solutions.”
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -593,52 +596,40 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
             {/* Right Software Logos Box with Dividers */}
             <div className="w-full lg:flex-1 bg-white border border-[#929da7]/40 rounded-3xl p-6 sm:p-8 shadow-sm">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[#929da7]/25 items-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#929da7]/25 items-center">
                 {/* Tekla */}
-                <div className="flex items-center justify-center p-4 h-24 hover:opacity-90 transition-opacity">
+                <div className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-tekla.png"
                     alt="Tekla Structures"
-                    className="max-h-12 w-auto object-contain"
+                    className="max-h-16 sm:max-h-20 max-w-full w-auto object-contain"
                   />
                 </div>
 
                 {/* SDS2 */}
-                <div className="flex items-center justify-center p-4 h-24 hover:opacity-90 transition-opacity">
+                <div className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-sds2.png"
                     alt="SDS2 by ALLPLAN"
-                    className="max-h-11 w-auto object-contain"
+                    className="max-h-16 sm:max-h-20 max-w-full w-auto object-contain"
                   />
                 </div>
 
-                {/* IDEA StatiCa */}
-                <div className="flex flex-col items-center justify-center p-4 h-24 text-center hover:opacity-90 transition-opacity">
-                  <span className="font-display font-extrabold text-slate-900 text-base sm:text-lg tracking-tight">IDEA StatiCa</span>
-                  <span className="text-[10px] font-mono text-emerald-800 uppercase font-bold tracking-wider">3D Joint FEA</span>
-                </div>
-
-                {/* ADSC */}
-                <div className="flex flex-col items-center justify-center p-4 h-24 text-center hover:opacity-90 transition-opacity">
-                  <span className="font-display font-extrabold text-[#1270F9] text-lg sm:text-xl tracking-tight">ADSC</span>
-                  <span className="text-[10px] font-mono text-slate-500 uppercase font-bold tracking-wider">Advance Design</span>
-                </div>
-
                 {/* Bluebeam */}
-                <div className="flex items-center justify-center p-4 h-24 hover:opacity-90 transition-opacity">
+                <div className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-bluebeam.png"
                     alt="Bluebeam Revu"
-                    className="max-h-12 w-auto object-contain"
+                    className="max-h-16 sm:max-h-20 max-w-full w-auto object-contain"
                   />
                 </div>
 
                 {/* AutoCAD */}
-                <div className="flex items-center justify-center p-4 h-24 hover:opacity-90 transition-opacity">
+                <div className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-autocad.png"
                     alt="Autodesk AutoCAD"
-                    className="max-h-11 w-auto object-contain"
+                    className="max-h-16 sm:max-h-20 max-w-full w-auto object-contain"
                   />
                 </div>
               </div>
@@ -668,7 +659,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                 key={idx}
                 className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 p-8 sm:p-12 flex flex-col justify-between shadow-sm hover:border-[#0099ff] transition-all border-t-4 border-t-[#0099ff]"
               >
-                <p className="font-serif text-xl sm:text-2xl text-slate-800 italic leading-relaxed mb-8">
+                <p className="font-sans text-lg sm:text-xl text-slate-800 leading-relaxed font-normal mb-8">
                   “{t.quote}”
                 </p>
 

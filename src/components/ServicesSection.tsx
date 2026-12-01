@@ -255,54 +255,56 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
         className="section pt-8 sm:pt-12 pb-12 sm:pb-16 bg-transparent relative select-none"
       >
         <div className="shell">
-          
+
           {/* Stacking Cards Stage with Architectural Blueprint Styling */}
           <div
             ref={cardsContainerRef}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative w-full max-w-[1160px] mx-auto h-[510px] sm:h-[530px] flex items-center justify-center"
+            className="relative w-full max-w-[1160px] mx-auto pt-14 sm:pt-16 h-[575px] sm:h-[595px] flex items-center justify-center"
           >
-            {services.map((srv, idx) => {
-              const isPast = idx < activeIndex;
-              const isCurrent = idx === activeIndex;
-              const depth = idx - activeIndex;
+            <div className="relative w-full h-full">
+              {services.map((srv, idx) => {
+                const isPast = idx < activeIndex;
+                const isCurrent = idx === activeIndex;
+                const depth = idx - activeIndex;
+                const isVisibleStack = !isPast && depth <= 3;
 
-              return (
-                <motion.div
-                  key={srv.num}
-                  initial={false}
-                  animate={{
-                    // When past: lifts UP with subtle rotation
-                    // When current: in focus at center
-                    // When future: resting underneath in deck
-                    y: isPast ? -640 : isCurrent ? 0 : Math.min(32, depth * 12),
-                    scale: isPast ? 0.98 : isCurrent ? 1 : Math.max(0.88, 1 - depth * 0.03),
-                    rotate: isPast ? (idx % 2 === 0 ? -3 : 3) : 0,
-                    opacity: isPast ? 0 : isCurrent ? 1 : Math.max(0.3, 1 - depth * 0.22),
-                  }}
-                  transition={{
-                    duration: 0.55,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  style={{
-                    zIndex: isPast ? 0 : services.length - idx,
-                    pointerEvents: isCurrent ? 'auto' : depth > 0 && depth <= 3 ? 'auto' : 'none',
-                    cursor: depth > 0 && depth <= 3 ? 'pointer' : 'default',
-                  }}
-                  onClick={depth > 0 && depth <= 3 ? () => setActiveIndex(idx) : undefined}
-                  className="absolute inset-0 w-full h-full flex items-center justify-center"
-                >
-                  {/* Creative Card Shell with Ambient Color Glow and Technical Crosshairs */}
-                  <div
-                    style={{
-                      borderTopColor: srv.color,
-                      boxShadow: isCurrent
-                        ? `0 -8px 30px -6px ${srv.color}20, 0 25px 60px -12px rgba(15,23,42,0.18)`
-                        : '0 10px 30px -10px rgba(15,23,42,0.10)',
+                return (
+                  <motion.div
+                    key={srv.num}
+                    initial={false}
+                    animate={{
+                      // Current card sits at front (y=0, scale=1).
+                      // Upcoming cards in the stack peep cleanly above the top edge (-18px per card).
+                      // Past cards peel forward and fade out smoothly.
+                      y: isPast ? 60 : isCurrent ? 0 : -Math.min(depth, 3) * 18,
+                      scale: isPast ? 1.02 : isCurrent ? 1 : 1 - Math.min(depth, 3) * 0.025,
+                      opacity: isPast ? 0 : isVisibleStack ? (depth === 0 ? 1 : depth === 1 ? 0.98 : depth === 2 ? 0.92 : 0.85) : 0,
                     }}
-                    className="relative w-full max-w-[1160px] h-full rounded-[28px] sm:rounded-[36px] bg-white border border-slate-200/90 border-t-[5px] p-5 sm:p-7 lg:p-8 flex flex-col justify-between overflow-hidden"
+                    transition={{
+                      duration: 0.5,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    style={{
+                      transformOrigin: 'center top',
+                      zIndex: isPast ? 40 + idx : 30 - depth,
+                      pointerEvents: isCurrent ? 'auto' : depth > 0 && depth <= 3 ? 'auto' : 'none',
+                      cursor: depth > 0 && depth <= 3 ? 'pointer' : 'default',
+                    }}
+                    onClick={depth > 0 && depth <= 3 ? () => setActiveIndex(idx) : undefined}
+                    className="absolute inset-0 w-full h-full flex items-center justify-center"
                   >
+                    {/* Creative Card Shell with Ambient Color Glow and Technical Crosshairs */}
+                    <div
+                      style={{
+                        borderTopColor: srv.color,
+                        boxShadow: isCurrent
+                          ? `0 -8px 30px -6px ${srv.color}20, 0 25px 60px -12px rgba(15,23,42,0.18)`
+                          : '0 -4px 16px -2px rgba(15,23,42,0.10), 0 12px 28px -8px rgba(15,23,42,0.12)',
+                      }}
+                      className="relative w-full max-w-[1160px] h-full rounded-[28px] sm:rounded-[36px] bg-white border border-slate-300/80 border-t-[5px] p-5 sm:p-7 lg:p-8 flex flex-col justify-between overflow-hidden"
+                    >
                     {/* Architectural Blueprint Grid Pattern Watermark */}
                     <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:16px_16px]" />
 
@@ -313,7 +315,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                     <span className="absolute bottom-3 right-3 text-[10px] font-mono text-slate-300 select-none">┘</span>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch h-full relative z-10">
-                      
+
                       {/* 
                         LEFT COLUMN: 100% Uncropped Drawing Image (5 cols)
                         MORPH ANIMATION: Exits with a soft scale + blur dissipation AFTER the content
@@ -441,6 +443,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                 </motion.div>
               );
             })}
+            </div>
           </div>
 
         </div>
