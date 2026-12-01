@@ -29,9 +29,9 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
 
   return (
     <div className="w-full overflow-visible flex flex-col items-center justify-center select-none">
-      {/* Evenly Distributed Single-Line Desktop Grid of 3D Hover-Flip Cards */}
+      {/* Evenly Distributed Responsive Grid (1 col mobile, 2 tablet, 3 small laptop, 5 single-line desktop) */}
       <div
-        className="w-full max-w-[100rem] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-4 py-4"
+        className="w-full max-w-[100rem] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 xl:gap-4 py-4 items-stretch"
         style={{ perspective: 1400 }}
       >
         {items.map((item) => {
@@ -64,12 +64,13 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
               tabIndex={0}
               role="button"
               aria-label={`${item.title} - Hover or focus to flip card and view full details`}
-              className="relative w-full h-[435px] sm:h-[445px] lg:h-[485px] xl:h-[470px] cursor-pointer outline-none"
+              className="relative w-full h-full cursor-pointer outline-none"
               style={{ perspective: 1400 }}
             >
               <motion.div
                 style={{
                   transformStyle: 'preserve-3d',
+                  display: 'grid',
                 }}
                 animate={{
                   y: isFlipped ? -6 : 0,
@@ -92,7 +93,7 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
                     backfaceVisibility: 'hidden',
                     WebkitBackfaceVisibility: 'hidden',
                   }}
-                  className="absolute inset-0 w-full h-full p-5 lg:p-4 xl:p-5 rounded-[22px] bg-white border border-slate-200 border-t-[5px] flex flex-col justify-between shadow-xs overflow-hidden text-left"
+                  className="[grid-area:1/1] w-full h-full p-5 xl:p-5 rounded-[22px] bg-white border border-slate-200 border-t-[5px] flex flex-col justify-between shadow-xs text-left"
                 >
                   {/* Top: Number, Tag, Title & Larger Content */}
                   <div className="space-y-3 relative z-10">
@@ -121,22 +122,23 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
                       )}
                     </div>
 
-                    <h3 className="font-display font-extrabold text-slate-900 text-xl lg:text-[18px] xl:text-[21px] leading-[1.2] tracking-tight">
+                    <h3 className="font-display font-extrabold text-slate-900 text-xl xl:text-[21px] leading-[1.2] tracking-tight">
                       {item.title}
                     </h3>
 
-                    <p className="text-slate-700 text-[15px] lg:text-[13.5px] xl:text-[15px] leading-relaxed font-normal">
+                    <p className="text-slate-700 text-[15px] leading-relaxed font-normal">
                       {item.desc}
                     </p>
                   </div>
 
                   {/* Bottom: Hover to flip prompt */}
-                  <div className="relative z-10 pt-3 border-t border-slate-100 flex items-center justify-between gap-1">
+                  <div className="relative z-10 pt-3 mt-4 border-t border-slate-100 flex items-center justify-between gap-1">
                     <span
                       style={{ color: item.accentColor }}
                       className="text-xs font-mono font-bold inline-flex items-center gap-1"
                     >
-                      <span>Hover to flip</span>
+                      <span className="hidden sm:inline">Hover to flip</span>
+                      <span className="sm:hidden">Tap to flip</span>
                       <RotateCcw className="w-3 h-3 shrink-0" />
                     </span>
                     <span className="text-[10px] uppercase font-mono tracking-wider font-semibold text-slate-400 shrink-0">
@@ -153,7 +155,7 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
                     WebkitBackfaceVisibility: 'hidden',
                     transform: 'rotateY(180deg)',
                   }}
-                  className="absolute inset-0 w-full h-full p-5 lg:p-4 xl:p-5 rounded-[22px] bg-white border border-slate-200 border-t-[5px] flex flex-col justify-between shadow-xs overflow-hidden text-left"
+                  className="[grid-area:1/1] w-full h-full p-5 xl:p-5 rounded-[22px] bg-white border border-slate-200 border-t-[5px] flex flex-col justify-between shadow-xs text-left"
                 >
                   {/* Top Content Wrapper (Header + Scope + Tools, zero scrollbars) */}
                   <div className="space-y-2.5">

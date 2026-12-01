@@ -56,7 +56,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
         <div className="relative z-10 flex flex-col items-center justify-center max-w-xl w-full text-center">
 
           {/* Pure HTML / SVG Logo Stage */}
-          <div className="relative w-[380px] sm:w-[450px] h-[190px] sm:h-[210px] flex items-center justify-center mb-4">
+          <div className="relative w-full max-w-[360px] sm:max-w-[450px] aspect-[450/195] flex items-center justify-center mb-4">
 
             <svg viewBox="0 0 450 190" className="w-full h-full overflow-visible select-none">
 

@@ -78,7 +78,7 @@ export function App() {
       </div>
 
       {/* 4. Page-to-Page View Switching */}
-      <main className="flex-grow pt-[116px] sm:pt-[128px]">
+      <main className="flex-grow pt-[98px] sm:pt-[116px] md:pt-[124px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}

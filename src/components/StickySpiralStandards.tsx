@@ -26,6 +26,19 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
   const lastWheelTime = useRef<number>(0);
   const lastSwitchTime = useRef<number>(0);
   const touchStartY = useRef<number | null>(null);
+  const [stageWidth, setStageWidth] = useState(1100);
+
+  useEffect(() => {
+    const el = spiralStageRef.current;
+    if (!el) return;
+    const updateWidth = () => {
+      setStageWidth(el.getBoundingClientRect().width || window.innerWidth);
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const standards: StandardItem[] = [
     {
@@ -184,30 +197,44 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
     touchStartY.current = null;
   };
 
-  // Calculate 3D coordinate layout relative to the active card
+  // Calculate responsive 3D coordinate layout relative to the active card & viewport width
   const getCardTransform = (idx: number) => {
     const offset = idx - activeIndex;
+    const isMobile = stageWidth < 640;
+    const scaleX = Math.min(1, Math.max(0.45, stageWidth / 1080));
+    const scaleY = isMobile ? 0.45 : Math.min(1, Math.max(0.7, stageWidth / 1000));
+
+    if (isMobile) {
+      if (offset === 0) {
+        return { x: 0, y: 0, z: 40, rotY: 0, opacity: 1, scale: 1, zIndex: 30 };
+      } else if (offset === -1) {
+        return { x: -24, y: -42, z: -120, rotY: 10, opacity: 0.55, scale: 0.93, zIndex: 20 };
+      } else if (offset === 1) {
+        return { x: 24, y: 42, z: -120, rotY: -10, opacity: 0.55, scale: 0.93, zIndex: 20 };
+      }
+      return { x: offset * 30, y: offset * 50, z: -260, rotY: offset > 0 ? -18 : 18, opacity: 0, scale: 0.85, zIndex: 5 };
+    }
 
     if (offset === 0) {
       // In center spotlight: flat facing camera, forward depth
       return { x: 0, y: 0, z: 70, rotY: 0, opacity: 1, scale: 1, zIndex: 30 };
     } else if (offset === -1) {
       // One step behind to top-left
-      return { x: -350, y: -130, z: -170, rotY: 26, opacity: 0.85, scale: 0.94, zIndex: 20 };
+      return { x: -350 * scaleX, y: -130 * scaleY, z: -170, rotY: 26, opacity: 0.85, scale: 0.94, zIndex: 20 };
     } else if (offset === -2) {
       // Two steps behind to top-left
-      return { x: -580, y: -240, z: -380, rotY: 52, opacity: 0.45, scale: 0.88, zIndex: 10 };
+      return { x: -580 * scaleX, y: -240 * scaleY, z: -380, rotY: 52, opacity: stageWidth < 820 ? 0 : 0.45, scale: 0.88, zIndex: 10 };
     } else if (offset < -2) {
-      return { x: -750, y: -340, z: -600, rotY: 72, opacity: 0.15, scale: 0.80, zIndex: 5 };
+      return { x: -750 * scaleX, y: -340 * scaleY, z: -600, rotY: 72, opacity: stageWidth < 960 ? 0 : 0.15, scale: 0.80, zIndex: 5 };
     } else if (offset === 1) {
       // One step ahead to bottom-right
-      return { x: 350, y: 130, z: -170, rotY: -26, opacity: 0.85, scale: 0.94, zIndex: 20 };
+      return { x: 350 * scaleX, y: 130 * scaleY, z: -170, rotY: -26, opacity: 0.85, scale: 0.94, zIndex: 20 };
     } else if (offset === 2) {
       // Two steps ahead to bottom-right
-      return { x: 500, y: 260, z: -380, rotY: -52, opacity: 0.45, scale: 0.88, zIndex: 10 };
+      return { x: 500 * scaleX, y: 260 * scaleY, z: -380, rotY: -52, opacity: stageWidth < 820 ? 0 : 0.45, scale: 0.88, zIndex: 10 };
     } else {
       // Deep helix step
-      return { x: 580, y: 380, z: -600, rotY: -72, opacity: 0.15, scale: 0.80, zIndex: 5 };
+      return { x: 580 * scaleX, y: 380 * scaleY, z: -600, rotY: -72, opacity: stageWidth < 960 ? 0 : 0.15, scale: 0.80, zIndex: 5 };
     }
   };
 
@@ -310,7 +337,7 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
                       borderTopColor: std.color,
                       zIndex: transform.zIndex,
                     }}
-                    className={`absolute w-[330px] sm:w-[410px] p-6 sm:p-7 rounded-2xl bg-white border-t-[4px] border-slate-200/80 transition-shadow duration-300 cursor-pointer flex flex-col justify-between text-left select-none ${
+                    className={`absolute w-[calc(100%-1rem)] max-w-[345px] sm:max-w-[410px] p-5 sm:p-7 rounded-2xl bg-white border-t-[4px] border-slate-200/80 transition-shadow duration-300 cursor-pointer flex flex-col justify-between text-left select-none ${
                       isSpotlight
                         ? 'shadow-[0_20px_50px_-10px_rgba(15,23,42,0.18),0_0_20px_rgba(18,112,249,0.15)] ring-2 ring-[#0099ff]/40'
                         : 'shadow-md hover:shadow-lg'
@@ -374,6 +401,22 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
                 );
               })}
             </div>
+          </div>
+
+          {/* Mobile touch indicator dots */}
+          <div className="flex md:hidden items-center justify-center gap-2 pt-2">
+            {standards.map((std, idx) => (
+              <button
+                key={std.id}
+                type="button"
+                aria-label={`Select ${std.code}`}
+                onClick={() => setActiveIndex(idx)}
+                style={{ backgroundColor: activeIndex === idx ? std.color : undefined }}
+                className={`h-2 rounded-full transition-all ${
+                  activeIndex === idx ? 'w-7' : 'w-2 bg-slate-300'
+                }`}
+              />
+            ))}
           </div>
 
         </div>

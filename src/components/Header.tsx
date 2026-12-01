@@ -153,11 +153,11 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="xl:hidden fixed top-[110px] left-0 right-0 bg-[#fdfdfe] border-b border-[#929da7]/35 shadow-2xl z-40 p-6 max-h-[calc(100vh-110px)] overflow-y-auto"
+            className="xl:hidden absolute top-full left-0 right-0 bg-[#fdfdfe] border-b border-[#929da7]/35 shadow-2xl z-40 p-5 sm:p-6 max-h-[calc(100dvh-96px)] overflow-y-auto"
           >
             <div className="flex flex-col gap-2">
               {navItems.map(item => {

@@ -46,12 +46,12 @@ export const GlobalDeliveryMap: React.FC = () => {
   }, []);
 
   return (
-    <section className="section overflow-hidden bg-surface lg:flex lg:h-[calc(100svh-76px)] lg:min-h-[640px] lg:flex-col lg:py-10">
+    <section className="section overflow-hidden bg-surface lg:flex lg:h-[calc(100svh-124px)] lg:min-h-[620px] lg:flex-col lg:py-10">
       <div className="container-x">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:gap-10 lg:grid-cols-12">
           <motion.div {...reveal} className="lg:col-span-5">
             <span className="eyebrow">Global Delivery</span>
-            <h2 className="h-section mt-6 lg:mt-4 lg:text-[44px]">Aligned with your <em className="text-brand">working day.</em></h2>
+            <h2 className="h-section mt-4 lg:text-[44px]">Aligned with your <em className="text-brand">working day.</em></h2>
           </motion.div>
           <motion.p {...reveal} className="lead lg:col-span-6 lg:col-start-7 lg:pt-8">
             Our dual-shift engineering teams overlap with office hours across North America, Europe and
@@ -60,9 +60,9 @@ export const GlobalDeliveryMap: React.FC = () => {
         </div>
       </div>
 
-      <div ref={mapRef} className="mt-10 overflow-x-auto overflow-y-hidden lg:mt-4 lg:min-h-0 lg:flex-1 lg:overflow-hidden">
-        {/* Fixed height on small screens (scrolls sideways); fills the rest of the viewport on large ones */}
-        <div className="relative h-[520px] min-w-[1000px] sm:h-[clamp(520px,44vw,860px)] lg:h-full lg:min-w-0">
+      <div ref={mapRef} className="mt-8 overflow-x-auto overflow-y-hidden lg:mt-4 lg:min-h-0 lg:flex-1 lg:overflow-hidden">
+        {/* Horizontal pan on small screens; fills viewport cleanly on desktop */}
+        <div className="relative h-[430px] min-w-[680px] sm:h-[clamp(480px,44vw,820px)] sm:min-w-[820px] lg:h-full lg:min-w-0">
           {load ? (
             <ErrorBoundary fallback={<div className="h-full flex items-center justify-center text-slate-400 font-mono text-sm">3D Global Delivery Map Loading...</div>}>
               <Suspense fallback={null}>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle2, ShieldCheck, Maximize2, X, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck, Maximize2, X, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ServicesSectionProps {
   onOpenEnquire: () => void;
@@ -249,6 +249,143 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
     touchStartY.current = null;
   };
 
+  const renderCardInner = (srv: ServiceDetail, isCurrent: boolean, isPast: boolean) => (
+    <div
+      style={{
+        borderTopColor: srv.color,
+        boxShadow: isCurrent
+          ? `0 -8px 30px -6px ${srv.color}20, 0 25px 60px -12px rgba(15,23,42,0.18)`
+          : '0 -4px 16px -2px rgba(15,23,42,0.10), 0 12px 28px -8px rgba(15,23,42,0.12)',
+      }}
+      className="relative w-full max-w-[1160px] h-full rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] bg-white border border-slate-300/80 border-t-[5px] p-5 sm:p-7 lg:p-8 flex flex-col justify-between overflow-hidden"
+    >
+      {/* Architectural Blueprint Grid Pattern Watermark */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:16px_16px]" />
+
+      {/* Corner Technical Registration Crosshairs */}
+      <span className="absolute top-3 left-3 text-[10px] font-mono text-slate-300 select-none">┌</span>
+      <span className="absolute top-3 right-3 text-[10px] font-mono text-slate-300 select-none">┐</span>
+      <span className="absolute bottom-3 left-3 text-[10px] font-mono text-slate-300 select-none">└</span>
+      <span className="absolute bottom-3 right-3 text-[10px] font-mono text-slate-300 select-none">┘</span>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch h-full relative z-10">
+        {/* LEFT COLUMN: 100% Uncropped Drawing Image (5 cols) */}
+        <div className="lg:col-span-5 flex flex-col justify-center lg:h-full">
+          <motion.div
+            animate={{
+              opacity: isPast ? 0 : isCurrent ? 1 : 0.6,
+              scale: isPast ? 0.92 : isCurrent ? 1 : 0.96,
+              y: isPast ? -45 : isCurrent ? 0 : 15,
+              filter: isPast ? 'blur(10px)' : isCurrent ? 'blur(0px)' : 'blur(2px)',
+            }}
+            transition={{
+              duration: 0.65,
+              delay: isPast ? 0.08 : 0.12,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              setPreviewImage({ src: srv.image, title: srv.title });
+            }}
+            className="relative w-full h-[220px] sm:h-[280px] lg:h-full lg:max-h-[435px] rounded-2xl bg-gradient-to-br from-slate-50 via-slate-50/80 to-slate-100/90 border border-slate-200/90 flex items-center justify-center p-3 overflow-hidden group cursor-pointer shadow-xs hover:border-[#1270F9] transition-all"
+          >
+            <img
+              src={srv.image}
+              alt={srv.title}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-contain rounded-xl transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+
+            <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0">
+              <span className="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-md bg-slate-900/90 text-white backdrop-blur-md shadow-lg inline-flex items-center gap-1.5">
+                <Maximize2 className="w-3 h-3 text-[#0099ff]" />
+                <span>Inspect Drawing</span>
+              </span>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* RIGHT COLUMN: Content, Standards, Deliverables & Scope CTA (7 cols) */}
+        <motion.div
+          animate={{
+            opacity: isPast ? 0 : isCurrent ? 1 : 0.65,
+            y: isPast ? -30 : isCurrent ? 0 : 10,
+          }}
+          transition={{
+            duration: 0.4,
+            ease: 'easeOut',
+          }}
+          className="lg:col-span-7 flex flex-col justify-between lg:h-full space-y-3 lg:space-y-2.5"
+        >
+          {/* Title & Subtitle */}
+          <div className="space-y-1">
+            <div>
+              <h3 className="font-display font-extrabold text-slate-900 text-xl sm:text-2xl leading-tight tracking-tight flex items-center gap-2">
+                <span>{srv.title}</span>
+                <span style={{ color: srv.color }} className="text-xl">.</span>
+              </h3>
+              <p className="font-mono text-[11px] text-slate-500 uppercase tracking-wider font-semibold">
+                {srv.headline}
+              </p>
+            </div>
+          </div>
+
+          {/* Paragraphs */}
+          <div className="space-y-1.5 text-slate-700 text-xs sm:text-[13px] leading-relaxed">
+            {srv.paragraphs.map((p, pIdx) => (
+              <p key={pIdx}>
+                {p}
+              </p>
+            ))}
+          </div>
+
+          {/* Governing Code Standard */}
+          <div className="p-2.5 lg:p-2 rounded-xl bg-slate-50/90 border border-slate-200/80 flex items-center gap-2.5 shadow-2xs">
+            <ShieldCheck style={{ color: srv.color }} className="w-4 h-4 shrink-0" />
+            <div className="text-[11px] font-mono leading-tight">
+              <span className="text-slate-400 uppercase tracking-wider text-[10px] mr-1.5">Standard:</span>
+              <strong className="text-slate-900 font-bold">{srv.compliance}</strong>
+            </div>
+          </div>
+
+          {/* Deliverables Checklist */}
+          <div className="space-y-1">
+            <div className="flex items-center gap-1.5">
+              <Sparkles style={{ color: srv.color }} className="w-3 h-3" />
+              <p className="font-mono text-[10.5px] uppercase tracking-wider font-extrabold text-slate-500">
+                Deliverables &amp; Quality Checks:
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[11.5px] text-slate-800 font-medium">
+              {srv.deliverables.map((item, dIdx) => (
+                <div key={dIdx} className="flex items-start gap-1.5">
+                  <CheckCircle2
+                    style={{ color: srv.color }}
+                    className="w-3.5 h-3.5 shrink-0 mt-0.5"
+                  />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* CTA Button Row */}
+          <div className="pt-2 border-t border-slate-100 flex items-center">
+            <button
+              onClick={onOpenEnquire}
+              style={{ backgroundColor: srv.color }}
+              className="btn text-white px-5 py-2.5 lg:py-2 text-xs font-bold shadow-md hover:brightness-110 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer rounded-xl"
+            >
+              <span>Request Scope Quote</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+
   return (
     <>
       <section
@@ -256,12 +393,45 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
       >
         <div className="shell">
 
-          {/* Stacking Cards Stage with Architectural Blueprint Styling */}
+          {/* Mobile & Tablet (< lg): Full-height unclipped interactive card + step navigation */}
+          <div
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="lg:hidden w-full max-w-[760px] mx-auto space-y-5"
+          >
+            {renderCardInner(services[activeIndex], true, false)}
+
+            <div className="flex items-center justify-between gap-3 px-1">
+              <button
+                type="button"
+                onClick={() => setActiveIndex((prev) => (prev > 0 ? prev - 1 : services.length - 1))}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold text-slate-700 shadow-xs active:scale-95"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span>Previous</span>
+              </button>
+
+              <span className="font-mono text-xs font-bold text-slate-600 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-2xs">
+                {services[activeIndex].num} / 0{services.length}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => setActiveIndex((prev) => (prev < services.length - 1 ? prev + 1 : 0))}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold text-slate-700 shadow-xs active:scale-95"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop (lg+): Top-Peeping Stacking Cards Stage */}
           <div
             ref={cardsContainerRef}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative w-full max-w-[1160px] mx-auto pt-14 sm:pt-16 h-[575px] sm:h-[595px] flex items-center justify-center"
+            className="hidden lg:flex relative w-full max-w-[1160px] mx-auto pt-14 h-[620px] xl:h-[595px] items-center justify-center"
           >
             <div className="relative w-full h-full">
               {services.map((srv, idx) => {
@@ -295,154 +465,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                     onClick={depth > 0 && depth <= 3 ? () => setActiveIndex(idx) : undefined}
                     className="absolute inset-0 w-full h-full flex items-center justify-center"
                   >
-                    {/* Creative Card Shell with Ambient Color Glow and Technical Crosshairs */}
-                    <div
-                      style={{
-                        borderTopColor: srv.color,
-                        boxShadow: isCurrent
-                          ? `0 -8px 30px -6px ${srv.color}20, 0 25px 60px -12px rgba(15,23,42,0.18)`
-                          : '0 -4px 16px -2px rgba(15,23,42,0.10), 0 12px 28px -8px rgba(15,23,42,0.12)',
-                      }}
-                      className="relative w-full max-w-[1160px] h-full rounded-[28px] sm:rounded-[36px] bg-white border border-slate-300/80 border-t-[5px] p-5 sm:p-7 lg:p-8 flex flex-col justify-between overflow-hidden"
-                    >
-                    {/* Architectural Blueprint Grid Pattern Watermark */}
-                    <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:16px_16px]" />
-
-                    {/* Corner Technical Registration Crosshairs */}
-                    <span className="absolute top-3 left-3 text-[10px] font-mono text-slate-300 select-none">┌</span>
-                    <span className="absolute top-3 right-3 text-[10px] font-mono text-slate-300 select-none">┐</span>
-                    <span className="absolute bottom-3 left-3 text-[10px] font-mono text-slate-300 select-none">└</span>
-                    <span className="absolute bottom-3 right-3 text-[10px] font-mono text-slate-300 select-none">┘</span>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch h-full relative z-10">
-
-                      {/* 
-                        LEFT COLUMN: 100% Uncropped Drawing Image (5 cols)
-                        MORPH ANIMATION: Exits with a soft scale + blur dissipation AFTER the content
-                      */}
-                      <div className="lg:col-span-5 flex flex-col justify-center h-full">
-                        <motion.div
-                          animate={{
-                            opacity: isPast ? 0 : isCurrent ? 1 : 0.6,
-                            scale: isPast ? 0.92 : isCurrent ? 1 : 0.96,
-                            y: isPast ? -45 : isCurrent ? 0 : 15,
-                            filter: isPast ? 'blur(10px)' : isCurrent ? 'blur(0px)' : 'blur(2px)',
-                          }}
-                          transition={{
-                            duration: 0.65,
-                            delay: isPast ? 0.08 : 0.12,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setPreviewImage({ src: srv.image, title: srv.title });
-                          }}
-                          className="relative w-full h-full max-h-[435px] rounded-2xl bg-gradient-to-br from-slate-50 via-slate-50/80 to-slate-100/90 border border-slate-200/90 flex items-center justify-center p-3 overflow-hidden group cursor-pointer shadow-xs hover:border-[#1270F9] transition-all"
-                        >
-                          {/* Drawing Image: 100% Uncropped */}
-                          <img
-                            src={srv.image}
-                            alt={srv.title}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-contain rounded-xl transition-transform duration-500 group-hover:scale-[1.03]"
-                          />
-
-                          {/* Hover Inspect Pill */}
-                          <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0">
-                            <span className="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-md bg-slate-900/90 text-white backdrop-blur-md shadow-lg inline-flex items-center gap-1.5">
-                              <Maximize2 className="w-3 h-3 text-[#0099ff]" />
-                              <span>Inspect Drawing</span>
-                            </span>
-                          </div>
-                        </motion.div>
-                      </div>
-
-                      {/* 
-                        RIGHT COLUMN: Content, Standards, Deliverables & Scope CTA (7 cols)
-                        CONTENT ANIMATION: Exits immediately so image softly morphs out right after
-                      */}
-                      <motion.div
-                        animate={{
-                          opacity: isPast ? 0 : isCurrent ? 1 : 0.65,
-                          y: isPast ? -30 : isCurrent ? 0 : 10,
-                        }}
-                        transition={{
-                          duration: 0.4,
-                          ease: 'easeOut',
-                        }}
-                        className="lg:col-span-7 flex flex-col justify-between h-full space-y-2.5"
-                      >
-                        {/* Title & Subtitle */}
-                        <div className="space-y-1">
-                          <div>
-                            <h3 className="font-display font-extrabold text-slate-900 text-xl sm:text-2xl leading-tight tracking-tight flex items-center gap-2">
-                              <span>{srv.title}</span>
-                              <span style={{ color: srv.color }} className="text-xl">.</span>
-                            </h3>
-                            <p className="font-mono text-[11px] text-slate-500 uppercase tracking-wider font-semibold">
-                              {srv.headline}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Paragraphs */}
-                        <div className="space-y-1.5 text-slate-700 text-xs sm:text-[13px] leading-relaxed">
-                          {srv.paragraphs.map((p, pIdx) => (
-                            <p key={pIdx}>
-                              {p}
-                            </p>
-                          ))}
-                        </div>
-
-                        {/* Governing Code Standard */}
-                        <div className="p-2 rounded-xl bg-slate-50/90 border border-slate-200/80 flex items-center gap-2.5 shadow-2xs">
-                          <ShieldCheck style={{ color: srv.color }} className="w-4 h-4 shrink-0" />
-                          <div className="text-[11px] font-mono leading-tight">
-                            <span className="text-slate-400 uppercase tracking-wider text-[10px] mr-1.5">Standard:</span>
-                            <strong className="text-slate-900 font-bold">{srv.compliance}</strong>
-                          </div>
-                        </div>
-
-                        {/* Deliverables Checklist */}
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-1.5">
-                            <Sparkles style={{ color: srv.color }} className="w-3 h-3" />
-                            <p className="font-mono text-[10.5px] uppercase tracking-wider font-extrabold text-slate-500">
-                              Deliverables &amp; Quality Checks:
-                            </p>
-                          </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[11.5px] text-slate-800 font-medium">
-                            {srv.deliverables.map((item, dIdx) => (
-                              <div key={dIdx} className="flex items-start gap-1.5">
-                                <CheckCircle2
-                                  style={{ color: srv.color }}
-                                  className="w-3.5 h-3.5 shrink-0 mt-0.5"
-                                />
-                                <span className="line-clamp-1">{item}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* CTA Button Row */}
-                        <div className="pt-2 border-t border-slate-100 flex items-center">
-                          <button
-                            onClick={onOpenEnquire}
-                            style={{ backgroundColor: srv.color }}
-                            className="btn text-white px-5 py-2 text-xs font-bold shadow-md hover:brightness-110 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer rounded-xl"
-                          >
-                            <span>Request Scope Quote</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </motion.div>
-
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+                    {renderCardInner(srv, isCurrent, isPast)}
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
 

@@ -25,7 +25,7 @@ const STANDARDS_TICKER = [
 
 export const HeroVideoBanner: React.FC<HeroVideoBannerProps> = ({ onOpenEnquire, onExploreProjects }) => {
   return (
-    <div className="relative w-full h-[calc(100dvh-116px)] sm:h-[calc(100dvh-128px)] min-h-[640px] overflow-hidden flex flex-col justify-between border-b border-[#929da7]/30 bg-slate-950">
+    <div className="relative w-full min-h-[calc(100svh-98px)] sm:min-h-[calc(100svh-124px)] overflow-x-clip flex flex-col justify-between border-b border-[#929da7]/30 bg-slate-950">
       {/* Autoplay Background Video */}
       <video
         autoPlay
@@ -43,23 +43,23 @@ export const HeroVideoBanner: React.FC<HeroVideoBannerProps> = ({ onOpenEnquire,
       <div className="absolute inset-0 bg-slate-950/80 z-10 pointer-events-none" />
 
       {/* Hero Content Container - Vertically Centered with Generous Spacing */}
-      <div className="relative z-20 max-w-5xl w-full mx-auto px-6 sm:px-8 text-center flex-grow flex flex-col items-center justify-center py-6 sm:py-8">
+      <div className="relative z-20 max-w-5xl w-full mx-auto px-4 sm:px-8 text-center flex-grow flex flex-col items-center justify-center py-6 sm:py-8">
         
         {/* Prominent Quality & Connection Design Trust Pill */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.05 }}
-          className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-300 text-[11px] sm:text-xs font-mono font-bold tracking-wide shadow-lg mb-3 sm:mb-5"
+          className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-300 text-[11px] sm:text-xs font-mono font-bold tracking-wide shadow-lg mb-4 sm:mb-5"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse hidden sm:inline-block" />
           <span className="flex items-center gap-1.5">
-            <Award className="w-3.5 h-3.5 text-emerald-400 inline" />
+            <Award className="w-3.5 h-3.5 text-emerald-400 inline shrink-0" />
             <span>PE/SE Stamped Connection Design</span>
           </span>
-          <span className="text-slate-500">·</span>
+          <span className="text-slate-500 hidden sm:inline">·</span>
           <span className="flex items-center gap-1.5 text-blue-300">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#0099ff] inline" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0099ff] inline shrink-0" />
             <span>3-Tier Zero-Rework QA/QC</span>
           </span>
         </motion.div>
@@ -69,7 +69,7 @@ export const HeroVideoBanner: React.FC<HeroVideoBannerProps> = ({ onOpenEnquire,
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.32, 0.72, 0, 1] }}
-          className="display-xl text-white mb-3 sm:mb-5 drop-shadow-xl text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.1] break-words"
+          className="display-xl text-white mb-3 sm:mb-5 drop-shadow-xl text-[2rem] sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.1] break-words"
         >
           Precision steel detailing,<br />
           <span className="text-[#0099ff]">engineered for fabrication</span>

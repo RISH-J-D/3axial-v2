@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -17,6 +17,21 @@ interface SectorCarouselProps {
 export const SectorCarousel: React.FC<SectorCarouselProps> = ({ items }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [stageWidth, setStageWidth] = useState(1180);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const updateWidth = () => {
+      setStageWidth(el.getBoundingClientRect().width || window.innerWidth);
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Auto-scrolling interval: advances every 3.8s, pauses on user hover
   useEffect(() => {
@@ -48,8 +63,27 @@ export const SectorCarousel: React.FC<SectorCarouselProps> = ({ items }) => {
     return diff;
   };
 
-  // 3D Coverflow positioning matching reference image
+  // Responsive 3D Coverflow positioning
   const getPose = (diff: number) => {
+    const isMobile = stageWidth < 640;
+    const spread = Math.min(1, Math.max(0.48, stageWidth / 1180));
+
+    if (isMobile) {
+      if (diff === 0) {
+        return { x: 0, y: 0, z: 0, scale: 1, rotateY: 0, opacity: 1, zIndex: 50, filter: 'none' };
+      }
+      return {
+        x: diff * Math.min(240, stageWidth * 0.7),
+        y: 12,
+        z: -60,
+        scale: 0.88,
+        rotateY: diff > 0 ? -15 : 15,
+        opacity: 0,
+        zIndex: 20,
+        filter: 'blur(4px)',
+      };
+    }
+
     switch (diff) {
       case 0:
         return {
@@ -64,7 +98,7 @@ export const SectorCarousel: React.FC<SectorCarouselProps> = ({ items }) => {
         };
       case -1:
         return {
-          x: -300,
+          x: -300 * spread,
           y: 12,
           z: -50,
           scale: 0.88,
@@ -75,7 +109,7 @@ export const SectorCarousel: React.FC<SectorCarouselProps> = ({ items }) => {
         };
       case 1:
         return {
-          x: 300,
+          x: 300 * spread,
           y: 12,
           z: -50,
           scale: 0.88,
@@ -86,29 +120,29 @@ export const SectorCarousel: React.FC<SectorCarouselProps> = ({ items }) => {
         };
       case -2:
         return {
-          x: -540,
+          x: -540 * spread,
           y: 26,
           z: -120,
           scale: 0.76,
           rotateY: 34,
-          opacity: 0.42,
+          opacity: stageWidth < 880 ? 0 : 0.42,
           zIndex: 30,
           filter: 'blur(6.5px)',
         };
       case 2:
         return {
-          x: 540,
+          x: 540 * spread,
           y: 26,
           z: -120,
           scale: 0.76,
           rotateY: -34,
-          opacity: 0.42,
+          opacity: stageWidth < 880 ? 0 : 0.42,
           zIndex: 30,
           filter: 'blur(6.5px)',
         };
       default:
         return {
-          x: diff > 0 ? 720 : -720,
+          x: (diff > 0 ? 720 : -720) * spread,
           y: 40,
           z: -200,
           scale: 0.65,
@@ -124,11 +158,27 @@ export const SectorCarousel: React.FC<SectorCarouselProps> = ({ items }) => {
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartX.current === null) return;
+        const deltaX = touchStartX.current - e.changedTouches[0].clientX;
+        if (Math.abs(deltaX) > 40) {
+          if (deltaX > 0) {
+            setActiveIndex((prev) => (prev < items.length - 1 ? prev + 1 : 0));
+          } else {
+            setActiveIndex((prev) => (prev > 0 ? prev - 1 : items.length - 1));
+          }
+        }
+        touchStartX.current = null;
+      }}
       className="relative w-full overflow-hidden py-4 flex flex-col items-center select-none"
     >
       {/* 3D Stage */}
       <div
-        className="relative w-full max-w-[1240px] h-[480px] sm:h-[510px] flex items-center justify-center overflow-visible"
+        ref={stageRef}
+        className="relative w-full max-w-[1240px] h-[430px] sm:h-[480px] md:h-[510px] flex items-center justify-center overflow-visible"
         style={{ perspective: 1400 }}
       >
         {items.map((item, idx) => {
@@ -161,7 +211,7 @@ export const SectorCarousel: React.FC<SectorCarouselProps> = ({ items }) => {
                 WebkitFilter: isCenter ? 'none' : pose.filter,
                 transformStyle: isCenter ? 'flat' : 'preserve-3d',
               }}
-              className={`absolute w-[295px] sm:w-[335px] md:w-[360px] h-[440px] sm:h-[470px] rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between text-left transition-shadow ${
+              className={`absolute w-[calc(100%-2rem)] max-w-[335px] md:max-w-[360px] h-[405px] sm:h-[450px] md:h-[470px] rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between text-left transition-shadow ${
                 isCenter
                   ? 'shadow-[0_24px_50px_-10px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.15)] ring-1 ring-white/20'
                   : 'shadow-lg hover:opacity-90'

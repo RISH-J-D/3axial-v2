@@ -129,11 +129,11 @@ export const SampleDrawingsSection: React.FC = () => {
       {/* Lightbox Drawing Sheet Modal */}
       <AnimatePresence>
         {activeDrawing && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md">
-            <div className="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 border border-slate-200 shadow-2xl relative">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md overflow-y-auto">
+            <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[92dvh] overflow-y-auto p-5 sm:p-8 border border-slate-200 shadow-2xl relative">
               <button
                 onClick={() => setActiveDrawing(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
+                className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -146,7 +146,7 @@ export const SampleDrawingsSection: React.FC = () => {
                 />
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h3 className="font-display font-medium text-xl text-slate-900">{activeDrawing.title}</h3>
                   <span className="label text-[#0099ff] mt-1 block">AISC / CISC Fabrication Ready Format</span>

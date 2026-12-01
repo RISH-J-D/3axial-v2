@@ -81,7 +81,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onShowToast }) =
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <span className="label text-slate-500 font-mono">Full-Time · {job.location}</span>
                 <button
                   onClick={() => setSelectedJob(job)}
@@ -98,8 +98,8 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onShowToast }) =
         {/* Application Modal */}
         <AnimatePresence>
           {selectedJob && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md">
-              <div className="bg-white rounded-3xl max-w-lg w-full p-8 border border-slate-200 shadow-2xl relative">
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md overflow-y-auto">
+              <div className="bg-white rounded-3xl max-w-lg w-full max-h-[92dvh] overflow-y-auto p-6 sm:p-8 border border-slate-200 shadow-2xl relative">
                 <button
                   onClick={() => setSelectedJob(null)}
                   className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
@@ -117,7 +117,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onShowToast }) =
                     <input type="text" required placeholder="John Doe" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#0099ff] focus:bg-white" />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="label block mb-1 text-slate-600">Email *</label>
                       <input type="email" required placeholder="john@example.com" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#0099ff] focus:bg-white" />

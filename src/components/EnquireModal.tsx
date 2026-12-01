@@ -23,8 +23,8 @@ export const EnquireModal: React.FC<EnquireModalProps> = ({ isOpen, onClose, onS
   };
 
   return (
-    <div className="fixed inset-0 z-[100] bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fadeIn">
+    <div className="fixed inset-0 z-[100] bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white rounded-3xl max-w-lg w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
         <div className="p-6 sm:p-7 bg-slate-50/80 flex items-center justify-between border-b border-slate-100">
           <div>
             <span className="eyebrow block mb-1">Direct Engineering Desk</span>

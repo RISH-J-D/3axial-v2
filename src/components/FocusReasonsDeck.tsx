@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   ShieldCheck,
@@ -31,6 +31,21 @@ interface FocusReasonsDeckProps {
 export const FocusReasonsDeck: React.FC<FocusReasonsDeckProps> = ({ items }) => {
   const [activeIndex, setActiveIndex] = useState(2); // Start in middle (Reason 03)
   const [isHovered, setIsHovered] = useState(false);
+  const [stageWidth, setStageWidth] = useState(1200);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const updateWidth = () => {
+      setStageWidth(el.getBoundingClientRect().width || window.innerWidth);
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Auto-scrolling interval: advances every 3.8s, pauses on user hover
   useEffect(() => {
@@ -82,12 +97,41 @@ export const FocusReasonsDeck: React.FC<FocusReasonsDeckProps> = ({ items }) => 
     return diff;
   };
 
-  // Semi-Circle Arc Geometry:
-  // Center card (diff = 0) is at the apex: (x = 0, y = 0, rotateZ = 0)
-  // Distance 1: (x = ±270, y = 54, rotateZ = ±10°, rotateY = ∓18°)
-  // Distance 2: (x = ±510, y = 160, rotateZ = ±22°, rotateY = ∓30°)
-  // Distance 3: (x = ±700, y = 280, rotateZ = ±32°, rotateY = ∓40°)
+  // Responsive Semi-Circle Arc Geometry scaled smoothly to current viewport/stage width
   const getArcPose = (diff: number) => {
+    const isMobile = stageWidth < 640;
+    const spread = Math.min(1, Math.max(0.5, stageWidth / 1180));
+
+    if (isMobile) {
+      if (diff === 0) {
+        return { x: 0, y: 0, z: 0, rotateZ: 0, rotateY: 0, scale: 1, opacity: 1, zIndex: 50, filter: 'none' };
+      }
+      if (diff === -1 || diff === 1) {
+        return {
+          x: diff * Math.min(260, stageWidth * 0.72),
+          y: 12,
+          z: -40,
+          rotateZ: diff * 6,
+          rotateY: diff * -12,
+          scale: 0.88,
+          opacity: 0,
+          zIndex: 40,
+          filter: 'blur(3px)',
+        };
+      }
+      return {
+        x: diff > 0 ? 320 : -320,
+        y: 24,
+        z: -80,
+        rotateZ: 0,
+        rotateY: 0,
+        scale: 0.8,
+        opacity: 0,
+        zIndex: 20,
+        filter: 'blur(6px)',
+      };
+    }
+
     switch (diff) {
       case 0:
         return {
@@ -103,10 +147,10 @@ export const FocusReasonsDeck: React.FC<FocusReasonsDeckProps> = ({ items }) => 
         };
       case -1:
         return {
-          x: -270,
-          y: 54,
+          x: -270 * spread,
+          y: 54 * spread,
           z: -40,
-          rotateZ: -10,
+          rotateZ: -10 * spread,
           rotateY: 18,
           scale: 0.92,
           opacity: 0.85,
@@ -115,10 +159,10 @@ export const FocusReasonsDeck: React.FC<FocusReasonsDeckProps> = ({ items }) => 
         };
       case 1:
         return {
-          x: 270,
-          y: 54,
+          x: 270 * spread,
+          y: 54 * spread,
           z: -40,
-          rotateZ: 10,
+          rotateZ: 10 * spread,
           rotateY: -18,
           scale: 0.92,
           opacity: 0.85,
@@ -127,37 +171,37 @@ export const FocusReasonsDeck: React.FC<FocusReasonsDeckProps> = ({ items }) => 
         };
       case -2:
         return {
-          x: -510,
-          y: 160,
+          x: -510 * spread,
+          y: 160 * spread,
           z: -110,
-          rotateZ: -22,
+          rotateZ: -22 * spread,
           rotateY: 30,
           scale: 0.82,
-          opacity: 0.45,
+          opacity: stageWidth < 900 ? 0 : 0.45,
           zIndex: 30,
           filter: 'blur(6.5px)',
         };
       case 2:
         return {
-          x: 510,
-          y: 160,
+          x: 510 * spread,
+          y: 160 * spread,
           z: -110,
-          rotateZ: 22,
+          rotateZ: 22 * spread,
           rotateY: -30,
           scale: 0.82,
-          opacity: 0.45,
+          opacity: stageWidth < 900 ? 0 : 0.45,
           zIndex: 30,
           filter: 'blur(6.5px)',
         };
       default: // diff === 3 or -3 (outermost rear)
         return {
-          x: diff > 0 ? 700 : -700,
-          y: 280,
+          x: (diff > 0 ? 700 : -700) * spread,
+          y: 280 * spread,
           z: -200,
-          rotateZ: diff > 0 ? 32 : -32,
+          rotateZ: (diff > 0 ? 32 : -32) * spread,
           rotateY: diff > 0 ? -40 : 40,
           scale: 0.72,
-          opacity: 0.15,
+          opacity: stageWidth < 1024 ? 0 : 0.15,
           zIndex: 20,
           filter: 'blur(9px)',
         };
@@ -168,11 +212,27 @@ export const FocusReasonsDeck: React.FC<FocusReasonsDeckProps> = ({ items }) => 
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartX.current === null) return;
+        const deltaX = touchStartX.current - e.changedTouches[0].clientX;
+        if (Math.abs(deltaX) > 40) {
+          if (deltaX > 0) {
+            setActiveIndex((prev) => (prev < items.length - 1 ? prev + 1 : 0));
+          } else {
+            setActiveIndex((prev) => (prev > 0 ? prev - 1 : items.length - 1));
+          }
+        }
+        touchStartX.current = null;
+      }}
       className="relative w-full overflow-hidden py-4 flex flex-col items-center select-none"
     >
       {/* 3D Semi-Circle Curved Stage */}
       <div
-        className="relative w-full max-w-[1320px] h-[520px] sm:h-[540px] flex items-center justify-center overflow-visible"
+        ref={stageRef}
+        className="relative w-full max-w-[1320px] h-[440px] sm:h-[520px] md:h-[540px] flex items-center justify-center overflow-visible"
         style={{ perspective: 1500 }}
       >
         {/* Visual Semi-Circle Orbit Guide Arc */}
@@ -234,7 +294,7 @@ export const FocusReasonsDeck: React.FC<FocusReasonsDeckProps> = ({ items }) => 
                 MozOsxFontSmoothing: 'grayscale',
                 textRendering: 'optimizeLegibility',
               }}
-              className={`absolute w-[305px] sm:w-[330px] md:w-[345px] h-[400px] p-5 sm:p-6 rounded-[24px] bg-white border border-slate-200 border-t-[5px] cursor-pointer flex flex-col justify-between text-left ${
+              className={`absolute w-[calc(100%-1.5rem)] max-w-[330px] sm:max-w-[345px] min-h-[385px] sm:h-[400px] p-5 sm:p-6 rounded-[24px] bg-white border border-slate-200 border-t-[5px] cursor-pointer flex flex-col justify-between text-left ${
                 isCenter
                   ? 'shadow-[0_24px_50px_-10px_rgba(15,23,42,0.22),0_0_0_1px_rgba(15,23,42,0.08)] ring-1 ring-black/5'
                   : 'shadow-md hover:opacity-90'

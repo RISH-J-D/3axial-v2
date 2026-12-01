@@ -39,6 +39,20 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
   const deckStageRef = useRef<HTMLDivElement>(null);
   const lastScrollTime = useRef<number>(0);
   const touchStartY = useRef<number | null>(null);
+  const [stageWidth, setStageWidth] = useState(1100);
+
+  useEffect(() => {
+    const el = deckStageRef.current;
+    if (!el) return;
+    const updateWidth = () => {
+      const w = el.getBoundingClientRect().width;
+      if (w > 0) setStageWidth(w);
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const projects: ProjectItem[] = [
     {
@@ -395,6 +409,154 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     return () => window.removeEventListener('keydown', handleSheetKeyDown);
   }, [unfoldedProject]);
 
+  const renderProjectCardBody = (proj: ProjectItem, idx: number, isCurrent: boolean) => (
+    <div
+      style={{
+        background: proj.cardColor,
+        borderTopColor: proj.accentColor,
+        color: proj.textColor,
+        boxShadow: isCurrent
+          ? `0 25px 60px -15px rgba(15, 23, 42, 0.22), 0 4px 12px -2px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)`
+          : `0 10px 30px -8px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7)`,
+      }}
+      className="relative lg:min-h-[485px] rounded-2xl sm:rounded-3xl border border-slate-300/80 p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center overflow-hidden"
+    >
+      {/* Subtle Architectural Blueprint Grid Watermark */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:20px_20px]" />
+
+      {/* Corner Technical Crosshairs */}
+      <span className="absolute top-3 left-3 text-[10px] font-mono opacity-30 select-none">┌</span>
+      <span className="absolute top-3 right-3 text-[10px] font-mono opacity-30 select-none">┐</span>
+      <span className="absolute bottom-3 left-3 text-[10px] font-mono opacity-30 select-none">└</span>
+      <span className="absolute bottom-3 right-3 text-[10px] font-mono opacity-30 select-none">┘</span>
+
+      {/* LEFT COLUMN: Project Information & Engineering Specs (7 cols) */}
+      <div className="lg:col-span-7 flex flex-col justify-between h-full space-y-3.5 relative z-10">
+        <div className="space-y-2.5">
+          {/* Tags & Badges Row */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              style={{
+                color: proj.textColor,
+                backgroundColor: 'rgba(255, 255, 255, 0.65)',
+              }}
+              className="font-mono text-xs uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-md border border-black/5 shadow-2xs"
+            >
+              {proj.sector}
+            </span>
+
+            <span className="font-mono text-[11px] font-semibold text-emerald-800 bg-white/70 border border-emerald-300/80 px-2 py-0.5 rounded-md flex items-center gap-1.5 sm:ml-auto">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Zero-Clash Tekla</span>
+            </span>
+          </div>
+
+          {/* Title */}
+          <div>
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight leading-tight">
+              {proj.title}
+            </h3>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-medium text-slate-600 mt-1">
+              <MapPin className="w-3.5 h-3.5 text-slate-400" />
+              <span>{proj.location}</span>
+              <span>•</span>
+              <span style={{ color: proj.accentColor }} className="font-bold">{proj.tonnage}</span>
+            </div>
+          </div>
+
+          {/* Description */}
+          <p className="text-slate-700 text-xs sm:text-[13px] leading-relaxed max-w-xl">
+            {proj.description}
+          </p>
+        </div>
+
+        {/* Technical Specifications Strip */}
+        <div className="bg-white/75 backdrop-blur-xs rounded-xl p-2.5 border border-black/5 space-y-1.5 shadow-2xs">
+          <div className="flex items-center gap-2">
+            <ShieldCheck style={{ color: proj.accentColor }} className="w-4 h-4 shrink-0" />
+            <div className="text-[11px] font-mono leading-tight">
+              <span className="text-slate-400 uppercase tracking-wider text-[9.5px] mr-1.5">Governing Standard:</span>
+              <strong className="text-slate-900 font-bold">{proj.standard}</strong>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <FileText style={{ color: proj.accentColor }} className="w-4 h-4 shrink-0" />
+            <div className="text-[11px] font-mono leading-tight text-slate-700">
+              <span className="text-slate-400 uppercase tracking-wider text-[9.5px] mr-1.5">Deliverables:</span>
+              <span className="font-medium text-slate-900">{proj.deliverables}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Action Buttons Row */}
+        <div className="pt-2 border-t border-black/5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setUnfoldedProject({ project: proj, sheetIndex: 0 });
+              }}
+              className="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-white text-slate-900 border border-slate-300/80 shadow-xs hover:bg-slate-50 transition-all inline-flex items-center gap-2 cursor-pointer hover:border-slate-400 hover:scale-105 active:scale-95"
+            >
+              <Maximize2 className="w-3.5 h-3.5 text-slate-600" />
+              <span>View Project Drawings</span>
+            </button>
+
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenEnquire();
+              }}
+              style={{ backgroundColor: proj.accentColor }}
+              className="px-4 py-2 rounded-xl text-xs font-mono font-bold text-white shadow-md hover:brightness-110 active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Request Scope Quote</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <span className="text-[11px] font-mono text-slate-500 font-semibold hidden sm:inline">
+            AISC Quality Stamped
+          </span>
+        </div>
+      </div>
+
+      {/* RIGHT COLUMN: 100% Uncropped Deliverable Drawing (5 cols) */}
+      <div className="lg:col-span-5 h-full flex flex-col justify-center relative z-10">
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            setUnfoldedProject({ project: proj, sheetIndex: 0 });
+          }}
+          className="relative w-full h-[220px] sm:h-[290px] lg:h-[350px] rounded-2xl bg-white/90 border border-slate-300/80 p-2.5 sm:p-3 overflow-hidden shadow-xs hover:border-slate-500 group cursor-pointer transition-all"
+        >
+          <div className="absolute top-3 left-3 z-10 flex items-center">
+            <span className="font-mono text-[9.5px] uppercase tracking-wider font-extrabold text-slate-700 bg-white/95 px-2 py-0.5 rounded shadow-2xs border border-slate-200">
+              Tekla 3D Drawing
+            </span>
+          </div>
+
+          <div className="w-full h-full flex items-center justify-center rounded-xl bg-slate-50/50 overflow-hidden">
+            <img
+              src={proj.previewImage}
+              alt={proj.title}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              className="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+
+          <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0 z-10">
+            <span className="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-lg bg-slate-900/90 text-white backdrop-blur-md shadow-lg inline-flex items-center gap-1.5">
+              <Maximize2 className="w-3 h-3 text-[#0099ff]" />
+              <span>View Project Drawings</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
       <div
@@ -402,11 +564,77 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
         className="w-full max-w-[1160px] mx-auto px-4 sm:px-6 select-none relative"
       >
         <div className="w-full flex flex-col items-center">
-          
-          {/* Stacking Card Deck Stage with generous top gap for folder tabs */}
+
+          {/* Mobile & Tablet (< lg): Clean natural-height active folder card + navigation */}
+          <div className="lg:hidden w-full pt-8 space-y-5">
+            {(() => {
+              const proj = projects[activeIndex];
+              return (
+                <article className="relative w-full pt-10 box-border">
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      width: '200px',
+                      maxWidth: 'calc(100% - 16px)',
+                      height: '44px',
+                      borderRadius: '16px 16px 0 0',
+                      background: proj.cardColor,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '0 16px',
+                      boxSizing: 'border-box',
+                      boxShadow: '0 -2px 10px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                      borderTop: `2px solid ${proj.accentColor}`,
+                      borderLeft: '1px solid rgba(148, 163, 184, 0.4)',
+                      borderRight: '1px solid rgba(148, 163, 184, 0.4)',
+                      color: proj.textColor,
+                    }}
+                    className="font-mono text-xs font-extrabold tracking-tight select-none cursor-pointer"
+                    onClick={() => setUnfoldedProject({ project: proj, sheetIndex: 0 })}
+                  >
+                    <span className="truncate">{proj.shortTitle.toUpperCase()}</span>
+                    <span
+                      style={{ backgroundColor: proj.accentColor }}
+                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                    />
+                  </div>
+                  {renderProjectCardBody(proj, activeIndex, true)}
+                </article>
+              );
+            })()}
+
+            <div className="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setActiveIndex((prev) => (prev > 0 ? prev - 1 : totalCards - 1))}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold text-slate-700 shadow-xs active:scale-95"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span>Previous</span>
+              </button>
+
+              <span className="font-mono text-xs font-bold text-slate-600 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-2xs">
+                {projects[activeIndex].num} / 0{totalCards}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => setActiveIndex((prev) => (prev < totalCards - 1 ? prev + 1 : 0))}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold text-slate-700 shadow-xs active:scale-95"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop (lg+): Stacking Card Deck Stage with responsive staggered folder tabs */}
           <div
             ref={deckStageRef}
-            className="relative w-full h-[530px] sm:h-[550px] lg:h-[570px] pt-20 sm:pt-24 flex items-center justify-center"
+            className="hidden lg:flex relative w-full h-[570px] pt-24 items-center justify-center"
           >
             {projects.map((proj, idx) => {
               const isCurrent = idx === activeIndex;
@@ -415,16 +643,16 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
               const depth = activeIndex - idx;
 
               // Framer Scroll Stack Physics:
-              // Past cards stack upwards with subtle vertical step and realistic perspective scaling
-              // Current card sits at 0, scale 1
-              // Future cards rest below
               const translateY = isPast ? -Math.min(depth, 4) * 12 : isCurrent ? 0 : 760;
               const scale = isPast ? 1 - Math.min(depth, 4) * 0.018 : isCurrent ? 1 : 0.985;
               const opacity = isFuture ? 0 : 1;
               const zIndex = isCurrent ? 30 : isPast ? 20 - depth : 10;
 
-              // Folder tab left position
-              const tabLeftOffset = Math.min(idx * 115, 720);
+              // Proportional folder tab offset guaranteed to fit stageWidth
+              const tabWidth = 210;
+              const maxOffset = Math.max(0, stageWidth - tabWidth - 12);
+              const tabStep = projects.length > 1 ? Math.min(115, maxOffset / (projects.length - 1)) : 0;
+              const tabLeftOffset = Math.min(idx * tabStep, maxOffset);
 
               return (
                 <motion.div
@@ -454,14 +682,13 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                   onClick={isPast ? () => setActiveIndex(idx) : undefined}
                 >
                   <article className="relative w-full min-h-[510px] pt-10 box-border">
-                    
-                    {/* Top Folder Tab Header (Exact Framer Design with Staggered Tabs) */}
+                    {/* Top Folder Tab Header */}
                     <div
                       style={{
                         position: 'absolute',
                         top: 0,
                         left: `${tabLeftOffset}px`,
-                        width: '210px',
+                        width: `${tabWidth}px`,
                         height: '44px',
                         borderRadius: '16px 16px 0 0',
                         background: proj.cardColor,
@@ -493,161 +720,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                       />
                     </div>
 
-                    {/* Card Body: Technical Specifications & Uncropped Tekla Drawing */}
-                    <div
-                      style={{
-                        background: proj.cardColor,
-                        borderTopColor: proj.accentColor,
-                        color: proj.textColor,
-                        boxShadow: isCurrent
-                          ? `0 25px 60px -15px rgba(15, 23, 42, 0.22), 0 4px 12px -2px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)`
-                          : `0 10px 30px -8px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7)`,
-                      }}
-                      className="relative min-h-[465px] sm:min-h-[485px] rounded-2xl sm:rounded-3xl border border-slate-300/80 p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center overflow-hidden"
-                    >
-                      {/* Subtle Architectural Blueprint Grid Watermark */}
-                      <div className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:20px_20px]" />
-                      
-                      {/* Corner Technical Crosshairs */}
-                      <span className="absolute top-3 left-3 text-[10px] font-mono opacity-30 select-none">┌</span>
-                      <span className="absolute top-3 right-3 text-[10px] font-mono opacity-30 select-none">┐</span>
-                      <span className="absolute bottom-3 left-3 text-[10px] font-mono opacity-30 select-none">└</span>
-                      <span className="absolute bottom-3 right-3 text-[10px] font-mono opacity-30 select-none">┘</span>
-
-                      {/* 
-                        LEFT COLUMN: Project Information & Engineering Specs (7 cols)
-                      */}
-                      <div className="lg:col-span-7 flex flex-col justify-between h-full space-y-3.5 relative z-10">
-                        <div className="space-y-2.5">
-                          
-                          {/* Tags & Badges Row */}
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span
-                              style={{
-                                color: proj.textColor,
-                                backgroundColor: 'rgba(255, 255, 255, 0.65)',
-                              }}
-                              className="font-mono text-xs uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-md border border-black/5 shadow-2xs"
-                            >
-                              {proj.sector}
-                            </span>
-
-                            <span className="font-mono text-[11px] font-semibold text-emerald-800 bg-white/70 border border-emerald-300/80 px-2 py-0.5 rounded-md flex items-center gap-1.5 ml-auto">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                              <span>Zero-Clash Tekla</span>
-                            </span>
-                          </div>
-
-                          {/* Title */}
-                          <div>
-                            <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight leading-tight">
-                              {proj.title}
-                            </h3>
-                            <div className="flex items-center gap-2 text-xs font-mono font-medium text-slate-600 mt-1">
-                              <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                              <span>{proj.location}</span>
-                              <span>•</span>
-                              <span style={{ color: proj.accentColor }} className="font-bold">{proj.tonnage}</span>
-                            </div>
-                          </div>
-
-                          {/* Description */}
-                          <p className="text-slate-700 text-xs sm:text-[13px] leading-relaxed max-w-xl">
-                            {proj.description}
-                          </p>
-                        </div>
-
-                        {/* Technical Specifications Strip */}
-                        <div className="bg-white/75 backdrop-blur-xs rounded-xl p-2.5 border border-black/5 space-y-1.5 shadow-2xs">
-                          <div className="flex items-center gap-2">
-                            <ShieldCheck style={{ color: proj.accentColor }} className="w-4 h-4 shrink-0" />
-                            <div className="text-[11px] font-mono leading-tight">
-                              <span className="text-slate-400 uppercase tracking-wider text-[9.5px] mr-1.5">Governing Standard:</span>
-                              <strong className="text-slate-900 font-bold">{proj.standard}</strong>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <FileText style={{ color: proj.accentColor }} className="w-4 h-4 shrink-0" />
-                            <div className="text-[11px] font-mono leading-tight text-slate-700">
-                              <span className="text-slate-400 uppercase tracking-wider text-[9.5px] mr-1.5">Deliverables:</span>
-                              <span className="font-medium text-slate-900">{proj.deliverables}</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Action Buttons Row */}
-                        <div className="pt-2 border-t border-black/5 flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex items-center gap-2.5">
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setUnfoldedProject({ project: proj, sheetIndex: 0 });
-                              }}
-                              className="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-white text-slate-900 border border-slate-300/80 shadow-xs hover:bg-slate-50 transition-all inline-flex items-center gap-2 cursor-pointer hover:border-slate-400 hover:scale-105 active:scale-95"
-                            >
-                              <Maximize2 className="w-3.5 h-3.5 text-slate-600" />
-                              <span>View Project Drawings</span>
-                            </button>
-
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenEnquire();
-                              }}
-                              style={{ backgroundColor: proj.accentColor }}
-                              className="px-4 py-2 rounded-xl text-xs font-mono font-bold text-white shadow-md hover:brightness-110 active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer"
-                            >
-                              <span>Request Scope Quote</span>
-                              <ArrowUpRight className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-
-                          <span className="text-[11px] font-mono text-slate-500 font-semibold hidden sm:inline">
-                            AISC Quality Stamped
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* 
-                        RIGHT COLUMN: 100% Uncropped Deliverable Drawing (5 cols)
-                      */}
-                      <div className="lg:col-span-5 h-full flex flex-col justify-center relative z-10">
-                        <div
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setUnfoldedProject({ project: proj, sheetIndex: 0 });
-                          }}
-                          className="relative w-full h-[270px] sm:h-[310px] lg:h-[350px] rounded-2xl bg-white/90 border border-slate-300/80 p-2.5 sm:p-3 overflow-hidden shadow-xs hover:border-slate-500 group cursor-pointer transition-all"
-                        >
-                          {/* Inner Label Pill */}
-                          <div className="absolute top-3 left-3 z-10 flex items-center">
-                            <span className="font-mono text-[9.5px] uppercase tracking-wider font-extrabold text-slate-700 bg-white/95 px-2 py-0.5 rounded shadow-2xs border border-slate-200">
-                              Tekla 3D Drawing
-                            </span>
-                          </div>
-
-                          {/* Project Drawing Image: 100% Uncropped */}
-                          <div className="w-full h-full flex items-center justify-center rounded-xl bg-slate-50/50 overflow-hidden">
-                            <img
-                              src={proj.previewImage}
-                              alt={proj.title}
-                              loading={idx === 0 ? 'eager' : 'lazy'}
-                              decoding="async"
-                              className="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.03]"
-                            />
-                          </div>
-
-                          {/* Hover Inspect Overlay */}
-                          <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0 z-10">
-                            <span className="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-lg bg-slate-900/90 text-white backdrop-blur-md shadow-lg inline-flex items-center gap-1.5">
-                              <Maximize2 className="w-3 h-3 text-[#0099ff]" />
-                              <span>View Project Drawings</span>
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                    </div>
+                    {renderProjectCardBody(proj, idx, isCurrent)}
                   </article>
                 </motion.div>
               );
@@ -721,7 +794,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center py-4 relative z-10 overflow-y-auto max-h-[calc(90vh-140px)]">
                 {/* LEFT / MAIN COLUMN: High-Res Drawing Sheet Display with Navigation Arrows (7 cols) */}
                 <div className="lg:col-span-7 flex flex-col space-y-3">
-                  <div className="relative w-full h-[360px] sm:h-[420px] rounded-2xl bg-white/95 border border-black/10 p-3 sm:p-4 shadow-sm flex items-center justify-center overflow-hidden group">
+                  <div className="relative w-full h-[240px] sm:h-[360px] md:h-[420px] rounded-2xl bg-white/95 border border-black/10 p-3 sm:p-4 shadow-sm flex items-center justify-center overflow-hidden group">
                     <img
                       src={unfoldedProject.project.sheets[unfoldedProject.sheetIndex]}
                       alt={unfoldedProject.project.title}
