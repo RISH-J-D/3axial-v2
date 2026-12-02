@@ -155,14 +155,23 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
             </div>
 
             {/* Bangalore HQ Address */}
-            <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08] transition-all">
+            <a
+              href="https://maps.app.goo.gl/iiVEUYgx1TT73sG36"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#0099ff] transition-all"
+              title="Open Bengaluru HQ in Google Maps"
+            >
               <div className="space-y-1">
-                <span className="text-xs font-mono font-bold text-[#0099ff] block">GLOBAL HQ (Bengaluru)</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-mono font-bold text-[#0099ff]">GLOBAL HQ (Bengaluru)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0099ff] transition-colors" />
+                </div>
                 <p className="text-xs text-slate-300 leading-relaxed font-normal">
                   17B, 3rd floor, Tech Mahindra Road, Opp. Tata Power Gate No. 01, Electronic City Phase 2, Bengaluru, Karnataka - 560100, India
                 </p>
               </div>
-            </div>
+            </a>
 
             {/* Coimbatore Branch Address */}
             <a

@@ -180,20 +180,34 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
           {/* Right Column: Direct Contact Info, Google Maps Locations & Brochure */}
           <div className="lg:col-span-5 space-y-6">
             
-            {/* Global Headquarters (Bangalore) Card */}
-            <div className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs border-l-4 border-l-[#0099ff]">
-              <div className="mb-2">
-                <span className="label text-[#0099ff] font-bold block text-[11px]">Global Headquarters</span>
-                <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg mt-0.5">
-                  3Axial Steel Detailing Services Pvt Ltd
-                </h4>
+            {/* Global Headquarters (Bangalore) Card with Google Maps Link */}
+            <a
+              href="https://maps.app.goo.gl/iiVEUYgx1TT73sG36"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block bg-[#fdfdfe] border border-[#929da7]/35 hover:border-[#0099ff] rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-md transition-all border-l-4 border-l-[#0099ff]"
+              title="Open Bengaluru HQ on Google Maps"
+            >
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <div>
+                  <span className="label text-[#0099ff] font-bold block text-[11px]">Global Headquarters</span>
+                  <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-[#0099ff] transition-colors mt-0.5">
+                    3Axial Steel Detailing Services Pvt Ltd
+                  </h4>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#0099ff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
                 17B, 3rd floor, Tech Mahindra Road,<br />
                 Opp. Tata Power Gate No. 01, Electronic City Phase 2,<br />
                 Bengaluru, Karnataka - 560100, India
               </p>
-            </div>
+
+              <div className="mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-[#0099ff]">
+                <span>View on Google Maps</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </div>
+            </a>
 
             {/* Coimbatore Branch Office Card with Google Maps Link */}
             <a

@@ -701,15 +701,24 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
               {/* Global HQ and Branch Offices */}
               <div className="space-y-3 pt-2">
-                {/* Global HQ (Bengaluru) */}
-                <div className="p-3.5 rounded-2xl bg-white border border-[#929da7]/35 shadow-xs border-l-4 border-l-[#0099ff]">
+                {/* Global HQ (Bengaluru) (Clickable Map Link) */}
+                <a
+                  href="https://maps.app.goo.gl/iiVEUYgx1TT73sG36"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-[#0099ff] transition-all shadow-xs border-l-4 border-l-[#0099ff]"
+                  title="Open Bengaluru HQ in Google Maps"
+                >
                   <div className="text-xs sm:text-sm text-slate-700">
-                    <span className="font-mono font-bold text-slate-900 block">Global HQ (Bengaluru)</span>
+                    <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-[#0099ff] transition-colors">
+                      <span>Global HQ (Bengaluru)</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#0099ff]" />
+                    </div>
                     <p className="text-slate-600 text-xs mt-0.5 leading-relaxed font-normal">
                       17B, 3rd floor, Tech Mahindra Road, Opp. Tata Power Gate No. 01, Electronic City Phase 2, Bengaluru, Karnataka - 560100
                     </p>
                   </div>
-                </div>
+                </a>
 
                 {/* Coimbatore Branch (Clickable Map Link) */}
                 <a
