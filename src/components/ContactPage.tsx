@@ -22,9 +22,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         onNavigateHome={onNavigateHome}
       />
 
-      <div className="py-4 sm:py-6">
-        <ContactQuoteSection onShowToast={onShowToast} />
-      </div>
+      <ContactQuoteSection onShowToast={onShowToast} />
     </Backdrop>
   );
 };

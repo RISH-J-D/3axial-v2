@@ -24,8 +24,8 @@ export const DrawingsPage: React.FC<DrawingsPageProps> = ({
         <SampleDrawingsSection />
 
         {/* Quality Standard Note */}
-        <div className="shell mt-16">
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-12 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs text-slate-600">
+        <div className="shell mt-8 sm:mt-10">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-10 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-xs text-slate-600">
             <div className="space-y-2">
               <strong className="text-slate-900 block font-display font-medium text-base">3-Tier Quality Control</strong>
               <p className="leading-relaxed">All shop drawing sheets are audited by Senior Checker, Project Manager, and PE Engineer before issuance to ensure zero shop floor rework.</p>

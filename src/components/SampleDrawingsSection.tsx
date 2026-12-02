@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { Download, X, Check, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight } from 'lucide-react';
 import type { SampleDrawing } from '../types';
 import { SAMPLE_DRAWINGS } from '../data/siteData';
 
@@ -14,6 +14,14 @@ export const SampleDrawingsSection: React.FC = () => {
   );
 
   const handleDownloadBrochure = () => {
+    const link = document.createElement('a');
+    link.href = 'https://www.3axialsteeldetail.com/wp-content/uploads/2025/07/3axial-Elements.jpg';
+    link.download = '3Axial-Sample-Drawings-Package.jpg';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
     setDownloaded(true);
     setTimeout(() => setDownloaded(false), 3000);
   };
@@ -36,7 +44,7 @@ export const SampleDrawingsSection: React.FC = () => {
       {/* Category Controls & Download Brochure Button */}
       <div className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-4 sm:p-5 shadow-xs mb-10">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             {[
               { id: 'all', label: 'All Samples' },
               { id: 'shop', label: 'Shop Drawings' },
@@ -63,14 +71,11 @@ export const SampleDrawingsSection: React.FC = () => {
             className="btn btn-accent flex-shrink-0"
           >
             {downloaded ? (
-              <>
-                <Check className="w-4 h-4 text-white" />
-                <span>Package Downloaded!</span>
-              </>
+              <span>Package Downloaded!</span>
             ) : (
               <>
-                <Download className="w-3.5 h-3.5 text-white" />
                 <span>Download Sample Package (PDF)</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-white" />
               </>
             )}
           </button>
@@ -103,7 +108,7 @@ export const SampleDrawingsSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-7">
+              <div className="p-5 sm:p-7">
                 <span className="label text-[#0099ff] block mb-1">
                   Tekla Deliverable Sheet
                 </span>

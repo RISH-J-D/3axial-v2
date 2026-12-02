@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Globe2, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { stepCardOnWheel } from '../utils/cardWheelNav';
 
 interface StickySpiralStandardsProps {
   onOpenEnquire: () => void;
@@ -22,9 +23,10 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
   const activeIndexRef = useRef(activeIndex);
   activeIndexRef.current = activeIndex;
 
+  const [isHovered, setIsHovered] = useState(false);
   const spiralStageRef = useRef<HTMLDivElement>(null);
   const lastWheelTime = useRef<number>(0);
-  const lastSwitchTime = useRef<number>(0);
+  const lastEdgeTime = useRef<number>(0);
   const touchStartY = useRef<number | null>(null);
   const [stageWidth, setStageWidth] = useState(1100);
 
@@ -32,7 +34,7 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
     const el = spiralStageRef.current;
     if (!el) return;
     const updateWidth = () => {
-      setStageWidth(el.getBoundingClientRect().width || window.innerWidth);
+      setStageWidth(el.getBoundingClientRect().width || document.documentElement.clientWidth);
     };
     updateWidth();
     const ro = new ResizeObserver(updateWidth);
@@ -93,75 +95,35 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
     }
   ];
 
+  // Smooth auto-scrolling every 3 seconds when user is not hovering or controlling cards
+  useEffect(() => {
+    if (isHovered) return;
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev < standards.length - 1 ? prev + 1 : 0));
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [standards.length, isHovered]);
+
   // Spiral scroll occurs ONLY when the cursor is directly positioned over a spiral card.
   // When cursor is off the card, page scrolls 100% naturally.
-  // When on the last card, scrolling down scrolls the page.
+  // When on the last card, scrolling down releases cleanly to native page scroll without glitching.
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
-      // 1. Check if cursor is directly on a spiral card or inside the 3D card stage
       const target = e.target as HTMLElement | null;
       const isOverCard = !!target?.closest?.('[data-spiral-card="true"]') ||
                          !!target?.closest?.('[data-spiral-stage="true"]');
 
-      // If cursor is not on the card, do not touch the event: page scrolls normally
       if (!isOverCard) {
         return;
       }
 
-      const absX = Math.abs(e.deltaX);
-      const absY = Math.abs(e.deltaY);
-      const delta = absY >= absX ? e.deltaY : e.deltaX;
-      if (Math.abs(delta) < 1.5) return;
-
-      const now = performance.now();
-      const currentIdx = activeIndexRef.current;
-
-      if (delta > 0) {
-        // Scrolling down:
-        if (currentIdx < standards.length - 1) {
-          // Strictly lock page scroll while cycling through cards
-          e.preventDefault();
-          e.stopPropagation();
-
-          if (now - lastWheelTime.current >= 300 && Math.abs(delta) >= 6) {
-            lastWheelTime.current = now;
-            lastSwitchTime.current = now;
-            setActiveIndex(currentIdx + 1);
-          }
-        } else {
-          // On the last card:
-          // Absorb only the immediate tail (250ms) of the switch to the last card
-          if (now - lastSwitchTime.current < 250) {
-            e.preventDefault();
-            e.stopPropagation();
-            return;
-          }
-          // The page scrolls down
-          window.scrollBy({ top: delta, behavior: 'auto' });
-        }
-      } else if (delta < 0) {
-        // Scrolling up:
-        if (currentIdx > 0) {
-          // Strictly lock page scroll while cycling through cards
-          e.preventDefault();
-          e.stopPropagation();
-
-          if (now - lastWheelTime.current >= 300 && Math.abs(delta) >= 6) {
-            lastWheelTime.current = now;
-            lastSwitchTime.current = now;
-            setActiveIndex(currentIdx - 1);
-          }
-        } else {
-          // On the first card:
-          if (now - lastSwitchTime.current < 250) {
-            e.preventDefault();
-            e.stopPropagation();
-            return;
-          }
-          // The page scrolls up
-          window.scrollBy({ top: delta, behavior: 'auto' });
-        }
-      }
+      stepCardOnWheel(e, {
+        currentIdx: activeIndexRef.current,
+        maxIdx: standards.length - 1,
+        lastWheelTime,
+        lastEdgeTime,
+        onStep: setActiveIndex,
+      });
     };
 
     window.addEventListener('wheel', handleWheel, { passive: false });
@@ -174,10 +136,12 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
       touchStartY.current = null;
       return;
     }
+    setIsHovered(true);
     touchStartY.current = e.touches[0].clientY;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
+    setIsHovered(false);
     if (touchStartY.current === null) return;
     const deltaY = touchStartY.current - e.changedTouches[0].clientY;
     const currentIdx = activeIndexRef.current;
@@ -185,12 +149,12 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
       if (deltaY > 0) {
         if (currentIdx < standards.length - 1) {
           setActiveIndex(currentIdx + 1);
-          lastSwitchTime.current = performance.now();
+          lastEdgeTime.current = performance.now();
         }
       } else {
         if (currentIdx > 0) {
           setActiveIndex(currentIdx - 1);
-          lastSwitchTime.current = performance.now();
+          lastEdgeTime.current = performance.now();
         }
       }
     }
@@ -201,8 +165,8 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
   const getCardTransform = (idx: number) => {
     const offset = idx - activeIndex;
     const isMobile = stageWidth < 640;
-    const scaleX = Math.min(1, Math.max(0.45, stageWidth / 1080));
-    const scaleY = isMobile ? 0.45 : Math.min(1, Math.max(0.7, stageWidth / 1000));
+    const scaleX = Math.min(1.25, Math.max(0.45, stageWidth / 1080));
+    const scaleY = isMobile ? 0.45 : Math.min(1.15, Math.max(0.7, stageWidth / 1000));
 
     if (isMobile) {
       if (offset === 0) {
@@ -220,18 +184,18 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
       return { x: 0, y: 0, z: 70, rotY: 0, opacity: 1, scale: 1, zIndex: 30 };
     } else if (offset === -1) {
       // One step behind to top-left
-      return { x: -350 * scaleX, y: -130 * scaleY, z: -170, rotY: 26, opacity: 0.85, scale: 0.94, zIndex: 20 };
+      return { x: -375 * scaleX, y: -135 * scaleY, z: -170, rotY: 26, opacity: 0.85, scale: 0.94, zIndex: 20 };
     } else if (offset === -2) {
       // Two steps behind to top-left
-      return { x: -580 * scaleX, y: -240 * scaleY, z: -380, rotY: 52, opacity: stageWidth < 820 ? 0 : 0.45, scale: 0.88, zIndex: 10 };
+      return { x: -610 * scaleX, y: -245 * scaleY, z: -380, rotY: 52, opacity: stageWidth < 820 ? 0 : 0.45, scale: 0.88, zIndex: 10 };
     } else if (offset < -2) {
-      return { x: -750 * scaleX, y: -340 * scaleY, z: -600, rotY: 72, opacity: stageWidth < 960 ? 0 : 0.15, scale: 0.80, zIndex: 5 };
+      return { x: -760 * scaleX, y: -340 * scaleY, z: -600, rotY: 72, opacity: stageWidth < 960 ? 0 : 0.15, scale: 0.80, zIndex: 5 };
     } else if (offset === 1) {
       // One step ahead to bottom-right
-      return { x: 350 * scaleX, y: 130 * scaleY, z: -170, rotY: -26, opacity: 0.85, scale: 0.94, zIndex: 20 };
+      return { x: 375 * scaleX, y: 135 * scaleY, z: -170, rotY: -26, opacity: 0.85, scale: 0.94, zIndex: 20 };
     } else if (offset === 2) {
       // Two steps ahead to bottom-right
-      return { x: 500 * scaleX, y: 260 * scaleY, z: -380, rotY: -52, opacity: stageWidth < 820 ? 0 : 0.45, scale: 0.88, zIndex: 10 };
+      return { x: 540 * scaleX, y: 265 * scaleY, z: -380, rotY: -52, opacity: stageWidth < 820 ? 0 : 0.45, scale: 0.88, zIndex: 10 };
     } else {
       // Deep helix step
       return { x: 580 * scaleX, y: 380 * scaleY, z: -600, rotY: -72, opacity: stageWidth < 960 ? 0 : 0.15, scale: 0.80, zIndex: 5 };
@@ -240,9 +204,9 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
 
   return (
     <section
-      className="section bg-transparent overflow-x-clip overflow-y-visible py-10 sm:py-14 select-none"
+      className="bg-transparent overflow-x-clip overflow-y-visible py-8 sm:py-10 select-none"
     >
-      <div className="shell space-y-6">
+      <div className="shell space-y-4">
         
         {/* Header Block: Completely transparent to show backdrop */}
         <div className="space-y-6">
@@ -257,7 +221,7 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
               <h2 className="display-sm text-slate-900 text-2xl sm:text-3xl lg:text-4xl font-display font-bold leading-tight tracking-tight">
                 Global Structural Code Compliance<span className="text-[#0099ff]">.</span>
               </h2>
-              <p className="text-slate-600 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+              <p className="text-slate-600 text-sm sm:text-base mt-1.5 max-w-2xl leading-relaxed">
                 Every drawing package is modeled and formatted under strict international jurisdiction standards to ensure zero fabrication clash and guaranteed compliance.
               </p>
             </div>
@@ -280,7 +244,7 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
             ref={spiralStageRef}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative w-full h-[580px] sm:h-[620px] rounded-3xl bg-transparent flex items-center justify-center overflow-x-clip overflow-y-visible p-4"
+            className="relative w-full h-[27rem] sm:h-[33.5rem] lg:h-[37rem] rounded-3xl bg-transparent flex items-center justify-center overflow-x-clip overflow-y-visible p-4"
             style={{
               perspective: 1200,
               perspectiveOrigin: '50% 50%',
@@ -304,10 +268,12 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
             {/* 3D Helix Center Stage */}
             <div
               data-spiral-stage="true"
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
               style={{
                 transformStyle: 'preserve-3d',
               }}
-              className="relative w-full max-w-[440px] h-[340px] flex items-center justify-center"
+              className="relative w-full max-w-[33.75rem] h-[23.75rem] sm:h-[26.25rem] flex items-center justify-center"
             >
               {standards.map((std, idx) => {
                 const isSpotlight = activeIndex === idx;
@@ -317,6 +283,8 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
                   <motion.div
                     key={std.id}
                     data-spiral-card="true"
+                    onMouseEnter={() => setIsHovered(true)}
+                    onMouseLeave={() => setIsHovered(false)}
                     onClick={() => setActiveIndex(idx)}
                     initial={false}
                     animate={{
@@ -328,42 +296,30 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
                       scale: transform.scale,
                     }}
                     transition={{
-                      type: 'spring',
-                      stiffness: 240,
-                      damping: 26,
+                      duration: 0.9,
+                      ease: [0.22, 1, 0.36, 1],
                     }}
                     style={{
                       transformStyle: 'preserve-3d',
                       borderTopColor: std.color,
                       zIndex: transform.zIndex,
                     }}
-                    className={`absolute w-[calc(100%-1rem)] max-w-[345px] sm:max-w-[410px] p-5 sm:p-7 rounded-2xl bg-white border-t-[4px] border-slate-200/80 transition-shadow duration-300 cursor-pointer flex flex-col justify-between text-left select-none ${
+                    className={`absolute w-[calc(100%-1rem)] max-w-[22.5rem] sm:max-w-[30.5rem] lg:max-w-[32.5rem] min-h-[18.75rem] sm:min-h-[22rem] p-6 sm:p-8 lg:p-9 rounded-2xl sm:rounded-3xl bg-white border-t-[4px] border-slate-200/80 transition-shadow duration-300 cursor-pointer flex flex-col justify-between text-left select-none ${
                       isSpotlight
                         ? 'shadow-[0_20px_50px_-10px_rgba(15,23,42,0.18),0_0_20px_rgba(18,112,249,0.15)] ring-2 ring-[#0099ff]/40'
                         : 'shadow-md hover:shadow-lg'
                     }`}
                   >
                     {/* Card Top Meta */}
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <div className="space-y-3 sm:space-y-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
                         <div className="flex items-center gap-2">
-                          <span
-                            style={{
-                              color: std.color,
-                              backgroundColor: `${std.color}14`,
-                              borderColor: `${std.color}30`,
-                            }}
-                            className="font-mono text-xs font-bold px-2 py-0.5 rounded border"
-                          >
-                            {std.num}
-                          </span>
-                          <span className="font-mono text-[11px] text-slate-500 font-semibold uppercase tracking-wider flex items-center gap-1">
-                            <Globe2 className="w-3 h-3 text-slate-400" />
+                          <span className="font-mono text-[11px] sm:text-xs text-slate-600 font-semibold uppercase tracking-wider">
                             {std.region}
                           </span>
                         </div>
 
-                        <span className="font-mono text-[10.5px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full flex items-center gap-1.5">
+                        <span className="font-mono text-[11px] sm:text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                           <span>{std.status}</span>
                         </span>
@@ -371,29 +327,29 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
 
                       {/* Code Title (e.g. AISC 360-16) */}
                       <div>
-                        <h3 className="font-display font-extrabold text-slate-900 text-xl sm:text-2xl tracking-tight leading-tight flex items-center gap-2">
+                        <h3 className="font-display font-extrabold text-slate-900 text-2xl sm:text-3xl lg:text-[32px] tracking-tight leading-tight flex items-center gap-2">
                           <span>{std.code}</span>
                           <span style={{ color: std.color }}>•</span>
                         </h3>
-                        <p className="font-mono text-[11px] text-slate-500 uppercase tracking-wider font-semibold">
+                        <p className="font-mono text-xs sm:text-[13px] text-slate-500 uppercase tracking-wider font-semibold mt-0.5">
                           {std.title}
                         </p>
                       </div>
 
                       {/* Description (Exact requested standard definition) */}
-                      <p className="text-slate-700 text-xs sm:text-[13px] leading-relaxed pt-1">
+                      <p className="text-slate-700 text-sm sm:text-base lg:text-[17px] leading-relaxed pt-1">
                         {std.desc}
                       </p>
                     </div>
 
                     {/* Bottom Metadata: Verify Code Scope button is completely REMOVED */}
-                    <div className="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-1 text-[11px] font-mono text-slate-500 font-semibold">
-                        <CheckCircle2 style={{ color: std.color }} className="w-3.5 h-3.5" />
+                    <div className="pt-3.5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-[13px]">
+                      <div className="flex items-center gap-2 font-mono text-slate-500 font-semibold">
+                        <span style={{ backgroundColor: std.color }} className="w-2 h-2 rounded-full shrink-0" />
                         <span>AISC / CISC Certified</span>
                       </div>
 
-                      <span className="font-mono text-[10.5px] text-slate-400 uppercase tracking-widest hidden sm:inline">
+                      <span className="font-mono text-[11px] sm:text-xs text-slate-400 uppercase tracking-widest hidden sm:inline">
                         Full Engineering Book
                       </span>
                     </div>

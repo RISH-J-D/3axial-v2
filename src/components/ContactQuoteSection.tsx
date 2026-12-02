@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Download, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 interface ContactQuoteSectionProps {
   onShowToast: (msg: string) => void;
@@ -62,12 +62,9 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
             </div>
 
             {isSuccess && (
-              <div className="mb-6 p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-3">
-                <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
-                <div>
-                  <h4 className="font-display font-bold text-sm text-slate-900">Inquiry Transmitted Successfully</h4>
-                  <p className="text-xs text-slate-600 mt-0.5">Our senior estimator will contact you within 2 to 4 business hours.</p>
-                </div>
+              <div className="mb-6 p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+                <h4 className="font-display font-bold text-sm text-slate-900">Inquiry Transmitted Successfully</h4>
+                <p className="text-xs text-slate-600 mt-0.5">Our senior estimator will contact you within 2 to 4 business hours.</p>
               </div>
             )}
 
@@ -173,7 +170,7 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
                 ) : (
                   <>
                     <span>Transmit Project Bid Request</span>
-                    <Send className="w-4 h-4 ml-1" />
+                    <ArrowUpRight className="w-4 h-4 ml-1" />
                   </>
                 )}
               </button>
@@ -185,18 +182,13 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
             
             {/* Global Headquarters (Bangalore) Card */}
             <div className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs border-l-4 border-l-[#0099ff]">
-              <div className="flex items-start gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-[#0099ff]/10 text-[#0099ff] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="label text-[#0099ff] font-bold block text-[11px]">Global Headquarters</span>
-                  <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg">
-                    3Axial Steel Detailing Services Pvt Ltd
-                  </h4>
-                </div>
+              <div className="mb-2">
+                <span className="label text-[#0099ff] font-bold block text-[11px]">Global Headquarters</span>
+                <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg mt-0.5">
+                  3Axial Steel Detailing Services Pvt Ltd
+                </h4>
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal pl-12 mt-1">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
                 17B, 3rd floor, Tech Mahindra Road,<br />
                 Opp. Tata Power Gate No. 01, Electronic City Phase 2,<br />
                 Bengaluru, Karnataka - 560100, India
@@ -212,27 +204,22 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
               title="Open Coimbatore Branch on Google Maps"
             >
               <div className="flex items-start justify-between gap-3 mb-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="label text-emerald-600 font-bold block text-[11px]">Branch Office (India)</span>
-                    <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-emerald-600 transition-colors">
-                      Coimbatore Engineering Branch
-                    </h4>
-                  </div>
+                <div>
+                  <span className="label text-emerald-600 font-bold block text-[11px]">Branch Office (India)</span>
+                  <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-emerald-600 transition-colors mt-0.5">
+                    Coimbatore Engineering Branch
+                  </h4>
                 </div>
                 <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal pl-12 mt-2">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
                 Door No 438 A, 1st Floor, Kamarajar Rd,<br />
                 Peelamedu, Lakshmipuram,<br />
                 Coimbatore, Tamil Nadu - 641004, India
               </p>
 
-              <div className="pl-12 mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-600">
+              <div className="mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-600">
                 <span>View on Google Maps</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </div>
@@ -247,26 +234,21 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
               title="Open Austin USA Branch Office on Google Maps"
             >
               <div className="flex items-start justify-between gap-3 mb-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#f47106]/10 text-[#f47106] flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="label text-[#f47106] font-bold block text-[11px]">USA Branch Office</span>
-                    <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-[#f47106] transition-colors">
-                      North American Operations (Austin, TX)
-                    </h4>
-                  </div>
+                <div>
+                  <span className="label text-[#f47106] font-bold block text-[11px]">USA Branch Office</span>
+                  <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-[#f47106] transition-colors mt-0.5">
+                    North American Operations (Austin, TX)
+                  </h4>
                 </div>
                 <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#f47106] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal pl-12 mt-2">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
                 5900 BALCONES DR STE 100,<br />
                 AUSTIN, TX 78731, USA
               </p>
 
-              <div className="pl-12 mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-[#f47106]">
+              <div className="mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-[#f47106]">
                 <span>View on Google Maps</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </div>
@@ -274,30 +256,20 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
 
             {/* Direct Phone & Email */}
             <div className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0099ff]/10 text-[#0099ff] flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-display font-bold text-slate-900 text-sm">Direct Phone</h4>
-                  <a href="tel:+16506956923" className="text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#f47106] transition-colors block mt-0.5">
-                    +1 (650) 695-6923
-                  </a>
-                  <span className="text-xs text-slate-500 font-mono">24/7 dual-shift operations across US & APAC hours</span>
-                </div>
+              <div>
+                <h4 className="font-display font-bold text-slate-900 text-sm">Direct Phone</h4>
+                <a href="tel:+16506956923" className="text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#f47106] transition-colors block mt-0.5">
+                  +1 (650) 695-6923
+                </a>
+                <span className="text-xs text-slate-500 font-mono">24/7 dual-shift operations across US &amp; APAC hours</span>
               </div>
 
-              <div className="flex items-start gap-4 pt-3 border-t border-[#929da7]/20">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-display font-bold text-slate-900 text-sm">Email Enquiries</h4>
-                  <a href="mailto:info@3axialsteeldetail.com" className="text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#f47106] transition-colors block mt-0.5">
-                    info@3axialsteeldetail.com
-                  </a>
-                  <span className="text-xs text-slate-500 font-mono">Drawing files & RFQ submissions</span>
-                </div>
+              <div className="pt-3 border-t border-[#929da7]/20">
+                <h4 className="font-display font-bold text-slate-900 text-sm">Email Enquiries</h4>
+                <a href="mailto:info@3axialsteeldetail.com" className="text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#f47106] transition-colors block mt-0.5">
+                  info@3axialsteeldetail.com
+                </a>
+                <span className="text-xs text-slate-500 font-mono">Drawing files &amp; RFQ submissions</span>
               </div>
             </div>
 
@@ -312,8 +284,8 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
                 onClick={() => onShowToast('Brochure download initiated (3Axial-Corporate-Deck.pdf)')}
                 className="btn btn-ghost w-full justify-center bg-white border border-[#929da7]/35 py-3.5 text-sm font-bold"
               >
-                <Download className="w-4 h-4 text-[#0099ff]" />
                 <span>Download Capability Deck (PDF)</span>
+                <ArrowUpRight className="w-4 h-4 text-[#0099ff]" />
               </button>
             </div>
 

@@ -1,6 +1,10 @@
 import React from 'react';
 
-export const StatsSection: React.FC = () => {
+interface StatsSectionProps {
+  flush?: boolean;
+}
+
+export const StatsSection: React.FC<StatsSectionProps> = ({ flush = false }) => {
   const stats = [
     {
       number: 'PE / SE',
@@ -24,33 +28,39 @@ export const StatsSection: React.FC = () => {
     }
   ];
 
+  const grid = (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {stats.map((item, index) => (
+        <div
+          key={index}
+          className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs hover:border-[#0099ff] transition-all border-t-4 ${
+            index % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
+          }`}
+        >
+          <div className="mb-2">
+            <span className={`display-sm text-3xl font-display font-medium tracking-tight ${
+              index % 2 === 0 ? 'text-[#0099ff]' : 'text-[#f47106]'
+            }`}>
+              {item.number}
+            </span>
+          </div>
+          <h3 className="font-display font-medium text-slate-900 text-base mb-1">
+            {item.label}
+          </h3>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            {item.desc}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+
+  if (flush) return grid;
+
   return (
     <div className="py-8 sm:py-10 border-b border-[#929da7]/35 bg-transparent">
       <div className="shell">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {stats.map((item, index) => (
-            <div
-              key={index}
-              className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs hover:border-[#0099ff] transition-all border-t-4 ${
-                index % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
-              }`}
-            >
-              <div className="mb-2">
-                <span className={`display-sm text-3xl font-display font-medium tracking-tight ${
-                  index % 2 === 0 ? 'text-[#0099ff]' : 'text-[#f47106]'
-                }`}>
-                  {item.number}
-                </span>
-              </div>
-              <h3 className="font-display font-medium text-slate-900 text-base mb-1">
-                {item.label}
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {item.desc}
-              </p>
-            </div>
-          ))}
-        </div>
+        {grid}
       </div>
     </div>
   );

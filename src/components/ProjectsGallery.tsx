@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight } from 'lucide-react';
 import type { Project } from '../types';
 import { PROJECTS_DATA } from '../data/siteData';
 
@@ -67,13 +67,12 @@ export const ProjectsGallery: React.FC = () => {
 
           {/* Search Bar */}
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search project, state, tonnage..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-[#fdfdfe] border border-[#929da7]/40 rounded-full text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0099ff] transition-all"
+              className="w-full px-4 py-2 bg-[#fdfdfe] border border-[#929da7]/40 rounded-full text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0099ff] transition-all"
             />
           </div>
         </div>
@@ -107,11 +106,6 @@ export const ProjectsGallery: React.FC = () => {
                   <div className="absolute top-3 left-3">
                     <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-white bg-slate-900/85 px-3 py-1 rounded-full border border-white/20">
                       {proj.category === 'completed' ? 'Completed' : 'Ongoing'}
-                    </span>
-                  </div>
-                  <div className="absolute top-3 right-3">
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-white bg-slate-900/85 px-2.5 py-1 rounded-full border border-white/20">
-                      {String(idx + 1).padStart(3, '0')}
                     </span>
                   </div>
                 </div>

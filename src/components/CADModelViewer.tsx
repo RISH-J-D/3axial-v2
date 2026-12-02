@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { RotateCw, Layers } from 'lucide-react';
 
 export const CADModelViewer: React.FC = () => {
   const [rotation, setRotation] = useState(15);
@@ -58,7 +57,7 @@ export const CADModelViewer: React.FC = () => {
           <div className="bg-[#fdfdfe] rounded-[calc(2.5rem-0.75rem)] border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-3 shadow-inner">
             
             {/* Main Visual Canvas Area */}
-            <div className="lg:col-span-2 bg-[#fdfdfe] relative min-h-[460px] p-6 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-[#b5c1cb]">
+            <div className="lg:col-span-2 bg-[#fdfdfe] relative min-h-[340px] sm:min-h-[440px] p-4 sm:p-6 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-[#b5c1cb]">
 
               {/* Top Workstation Controls Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
@@ -92,21 +91,19 @@ export const CADModelViewer: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setWireframeMode(!wireframeMode)}
-                    className={`px-3 py-1.5 rounded-xl border text-xs font-heading font-extrabold flex items-center gap-1.5 transition-all shadow-xs ${
+                    className={`px-3 py-1.5 rounded-xl border text-xs font-heading font-extrabold flex items-center transition-all shadow-xs ${
                       wireframeMode ? 'bg-[#0099ff] text-white border-[#0099ff]' : 'bg-[#fdfdfe] text-slate-700 border-[#b5c1cb] hover:bg-slate-100'
                     }`}
                   >
-                    <Layers className="w-3.5 h-3.5" />
                     <span>{wireframeMode ? 'Wireframe Mesh' : 'Solid Render'}</span>
                   </button>
 
                   <button
                     onClick={() => setIsAutoRotate(!isAutoRotate)}
-                    className={`px-3.5 py-1.5 rounded-xl border text-xs font-heading font-extrabold flex items-center gap-1.5 transition-all shadow-xs ${
+                    className={`px-3.5 py-1.5 rounded-xl border text-xs font-heading font-extrabold flex items-center transition-all shadow-xs ${
                       isAutoRotate ? 'bg-[#2E8540] text-white border-green-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                     }`}
                   >
-                    <RotateCw className={`w-3.5 h-3.5 ${isAutoRotate ? 'animate-spin' : ''}`} />
                     <span>{isAutoRotate ? 'Auto Rotate' : 'Rotate Paused'}</span>
                   </button>
                 </div>

@@ -20,11 +20,11 @@ export const TeamPage: React.FC<TeamPageProps> = ({
         onNavigateHome={onNavigateHome}
       />
 
-      <div className="section">
-        <TeamSection />
+      <TeamSection />
 
-        <div className="shell mt-12">
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-12 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="py-8 sm:py-10">
+        <div className="shell">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-2">
               <span className="display-sm text-2xl font-display font-medium text-slate-900 block">120+ In-House Detailers</span>
               <p className="text-xs text-slate-600 leading-relaxed">Tekla certified structural detailers operating in synchronized project pods with dedicated leads.</p>

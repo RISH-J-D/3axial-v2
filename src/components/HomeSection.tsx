@@ -6,16 +6,8 @@ import { GlobalDeliveryMap } from './GlobalDeliveryMap';
 import { FramerCardDeck, type DeckCardItem } from './FramerCardDeck';
 import { FocusReasonsDeck, type ReasonItem } from './FocusReasonsDeck';
 import {
-  CheckCircle2,
   ArrowRight,
   ArrowUpRight,
-  Download,
-  Phone,
-  Mail,
-  User,
-  ShieldCheck,
-  Award,
-  MapPin
 } from 'lucide-react';
 
 interface HomeSectionProps {
@@ -49,6 +41,8 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
     const link = document.createElement('a');
     link.href = 'https://www.3axialsteeldetail.com/wp-content/uploads/2025/07/3axial-Elements.jpg';
     link.download = '3Axial-Steel-Detailing-Brochure.jpg';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -276,9 +270,9 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       />
 
       {/* 2. About 3 Axial Overview */}
-      <section className="pt-12 sm:pt-16 md:pt-20 pb-0 bg-[#fdfdfe]/40 backdrop-blur-[1px]">
+      <section className="pt-8 sm:pt-12 pb-0 bg-[#fdfdfe]/40 backdrop-blur-[1px]">
         <div className="shell">
-          <div className="max-w-5xl mx-auto text-center space-y-8">
+          <div className="max-w-5xl mx-auto text-center space-y-6">
             <p className="eyebrow">
               About 3 Axial
             </p>
@@ -315,7 +309,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         </div>
 
         {/* Edge-to-Edge Continuous Scrolling Ticker (Designed Exactly Like Image 2) */}
-        <div className="w-full mt-12 bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-4 overflow-hidden marquee-wrap">
+        <div className="w-full mt-8 sm:mt-10 bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-4 overflow-hidden marquee-wrap">
           <div className="animate-marquee-ltr flex items-center gap-12 pr-12 whitespace-nowrap">
             {[
               { label: 'AISC Licensed Partner', color: '#1270F9' },
@@ -365,11 +359,6 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   decoding="async"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-5 left-5">
-                  <span className="font-mono text-sm font-bold px-4 py-1.5 rounded-full bg-slate-900/90 text-[#0099ff] border border-white/20">
-                    01
-                  </span>
-                </div>
               </div>
 
               <div className="p-8 sm:p-10 space-y-4 flex-grow flex flex-col justify-between">
@@ -394,11 +383,6 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   decoding="async"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-5 left-5">
-                  <span className="font-mono text-sm font-bold px-4 py-1.5 rounded-full bg-slate-900/90 text-[#f47106] border border-white/20">
-                    02
-                  </span>
-                </div>
               </div>
 
               <div className="p-8 sm:p-10 space-y-4 flex-grow flex flex-col justify-between">
@@ -420,37 +404,36 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       <section className="section border-b border-[#929da7]/30 bg-[#fdfdfe]/40 backdrop-blur-[1px]">
         <div className="shell">
           {/* 4 Key Numerical Stats with Generous Size */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-6xl mx-auto text-center">
-            <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
-              <span className="display-md block text-[#0099ff] font-bold text-4xl sm:text-5xl">9+</span>
-              <span className="label block mt-3 text-slate-800 font-bold text-sm sm:text-base">Years of experience</span>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-8 max-w-6xl mx-auto text-center">
+            <div className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
+              <span className="display-md block text-[#0099ff] font-bold text-3xl sm:text-5xl">9+</span>
+              <span className="label block mt-2 sm:mt-3 text-slate-800 font-bold text-xs sm:text-base">Years of experience</span>
             </div>
 
-            <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
-              <span className="display-md block text-[#f47106] font-bold text-4xl sm:text-5xl">1200+</span>
-              <span className="label block mt-3 text-slate-800 font-bold text-sm sm:text-base">Projects delivered</span>
+            <div className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
+              <span className="display-md block text-[#f47106] font-bold text-3xl sm:text-5xl">1200+</span>
+              <span className="label block mt-2 sm:mt-3 text-slate-800 font-bold text-xs sm:text-base">Projects delivered</span>
             </div>
 
-            <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
-              <span className="display-md block text-[#0099ff] font-bold text-4xl sm:text-5xl">5+</span>
-              <span className="label block mt-3 text-slate-800 font-bold text-sm sm:text-base">Countries served</span>
+            <div className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
+              <span className="display-md block text-[#0099ff] font-bold text-3xl sm:text-5xl">5+</span>
+              <span className="label block mt-2 sm:mt-3 text-slate-800 font-bold text-xs sm:text-base">Countries served</span>
             </div>
 
-            <div className="p-7 sm:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
-              <span className="display-md block text-[#f47106] font-bold text-4xl sm:text-5xl">30+</span>
-              <span className="label block mt-3 text-slate-800 font-bold text-sm sm:text-base">Long-term clients</span>
+            <div className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
+              <span className="display-md block text-[#f47106] font-bold text-3xl sm:text-5xl">30+</span>
+              <span className="label block mt-2 sm:mt-3 text-slate-800 font-bold text-xs sm:text-base">Long-term clients</span>
             </div>
           </div>
 
           {/* Engineering Integrity & Certified Quality Assurance Highlights */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto mt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto mt-8 sm:mt-10">
             {/* Pillar 1: Licensed Connection Design & PE/SE Stamping */}
-            <div className="p-7 sm:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#1270F9] shadow-sm hover:border-[#1270F9] transition-all flex flex-col justify-between text-left">
+            <div className="p-6 sm:p-8 lg:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#1270F9] shadow-sm hover:border-[#1270F9] transition-all flex flex-col justify-between text-left">
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold px-3 py-1 rounded-md bg-[#1270F9]/10 text-[#1270F9] border border-[#1270F9]/20 flex items-center gap-1.5">
-                    <Award className="w-3.5 h-3.5" />
-                    <span>ENGINEERED CONNECTIONS</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold px-3 py-1 rounded-md bg-[#1270F9]/10 text-[#1270F9] border border-[#1270F9]/20">
+                    ENGINEERED CONNECTIONS
                   </span>
                   <span className="chip text-[#1270F9] border-[#1270F9]/30 text-xs font-bold">AISC 360 &amp; 341</span>
                 </div>
@@ -465,33 +448,32 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
                 <div className="pt-2 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-800">
                   <div className="flex items-center gap-2.5 font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#1270F9] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1270F9] shrink-0" />
                     <span>Moment, shear, vertical chevron bracing &amp; truss node design</span>
                   </div>
                   <div className="flex items-center gap-2.5 font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#1270F9] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1270F9] shrink-0" />
                     <span>AISC 341 high-seismic moment frames &amp; heavy industrial base plates</span>
                   </div>
                   <div className="flex items-center gap-2.5 font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#1270F9] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1270F9] shrink-0" />
                     <span>Stamped calculation books ready for direct city authority permit filing</span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-5 mt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs font-bold text-slate-600">Verification Engines</span>
                 <span className="font-mono text-xs font-bold text-[#1270F9]">IDEA StatiCa · ADSC · RAM</span>
               </div>
             </div>
 
             {/* Pillar 2: 3-Tier Zero-Rework Quality Assurance (QA/QC) */}
-            <div className="p-7 sm:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#28A44A] shadow-sm hover:border-[#28A44A] transition-all flex flex-col justify-between text-left">
+            <div className="p-6 sm:p-8 lg:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#28A44A] shadow-sm hover:border-[#28A44A] transition-all flex flex-col justify-between text-left">
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold px-3 py-1 rounded-md bg-[#28A44A]/10 text-[#28A44A] border border-[#28A44A]/20 flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>CERTIFIED ACCURACY</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold px-3 py-1 rounded-md bg-[#28A44A]/10 text-[#28A44A] border border-[#28A44A]/20">
+                    CERTIFIED ACCURACY
                   </span>
                   <span className="chip text-[#28A44A] border-[#28A44A]/30 text-xs font-bold">Zero Shop Rework</span>
                 </div>
@@ -506,21 +488,21 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
                 <div className="pt-2 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-800">
                   <div className="flex items-center gap-2.5 font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#28A44A] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#28A44A] shrink-0" />
                     <span><strong>Tier 1: Automated Model Audit</strong> — C# clash detection &amp; clearance verification</span>
                   </div>
                   <div className="flex items-center gap-2.5 font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#28A44A] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#28A44A] shrink-0" />
                     <span><strong>Tier 2: Senior Peer Review</strong> — Shop fit-up, edge distances &amp; weld sizes</span>
                   </div>
                   <div className="flex items-center gap-2.5 font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#28A44A] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#28A44A] shrink-0" />
                     <span><strong>Tier 3: PE &amp; PM Final Sign-Off</strong> — Contract adherence &amp; CNC DSTV validation</span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-5 mt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs font-bold text-slate-600">Quality Track Record</span>
                 <span className="font-mono text-xs font-bold text-[#28A44A]">0% Shop Floor Rework</span>
               </div>
@@ -560,14 +542,11 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       </section>
 
       {/* 5. Why 3 Axial? (6 Core Commitments) - Interactive 3D Depth Focus Carousel */}
-      <section className="scroll-mt-32 pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-[#929da7]/30 bg-transparent overflow-hidden">
-        <div className="shell space-y-6 sm:space-y-8">
+      <section className="scroll-mt-32 py-8 sm:py-12 border-b border-[#929da7]/30 bg-transparent overflow-hidden">
+        <div className="shell space-y-4 sm:space-y-6">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <p className="eyebrow text-[#f47106]">
-              Why 3 Axial
-            </p>
-            <h2 className="font-display font-extrabold text-slate-900 text-2xl sm:text-3xl md:text-[34px] leading-tight">
-              Six reasons fabricators choose to partner with us<span className="text-[#f47106]">.</span>
+            <h2 className="font-display font-extrabold text-slate-900 text-3xl sm:text-4xl md:text-[40px] leading-tight">
+              Why 3 Axial<span className="text-[#f47106]">.</span>
             </h2>
           </div>
 
@@ -577,7 +556,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       </section>
 
       {/* 6. Licensed Software Section */}
-      <section className="py-16 sm:py-20 border-b border-[#929da7]/30 bg-[#fdfdfe]/40">
+      <section className="py-10 sm:py-12 border-b border-[#929da7]/30 bg-[#fdfdfe]/40">
         <div className="shell">
           <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 sm:gap-14">
             {/* Left Title & Eyebrow */}
@@ -643,8 +622,8 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
       {/* 8. Client Perspectives (Testimonials) */}
       <section className="section border-b border-[#929da7]/30 bg-[#fdfdfe]/35 scroll-mt-28">
-        <div className="shell space-y-10">
-          <div className="text-center space-y-3">
+        <div className="shell space-y-6">
+          <div className="text-center space-y-2.5">
             <p className="eyebrow">
               Client Perspectives
             </p>
@@ -653,11 +632,11 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-6xl mx-auto pt-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto pt-2">
             {testimonials.map((t, idx) => (
               <div
                 key={idx}
-                className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 p-8 sm:p-12 flex flex-col justify-between shadow-sm hover:border-[#0099ff] transition-all border-t-4 border-t-[#0099ff]"
+                className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 p-6 sm:p-8 lg:p-11 flex flex-col justify-between shadow-sm hover:border-[#0099ff] transition-all border-t-4 border-t-[#0099ff]"
               >
                 <p className="font-sans text-lg sm:text-xl text-slate-800 leading-relaxed font-normal mb-8">
                   “{t.quote}”
@@ -683,9 +662,9 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       {/* 9. Enquire Section */}
       <section className="section bg-[#fdfdfe]/45 relative border-b border-[#929da7]/30 overflow-hidden">
         <div className="shell relative z-10">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 items-center">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             {/* Left Info & Brochure Download */}
-            <div className="lg:col-span-6 space-y-8">
+            <div className="lg:col-span-6 space-y-6 sm:space-y-8">
               <p className="eyebrow">
                 Enquire
               </p>
@@ -698,29 +677,32 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                 Submit an inquiry to speak directly with an engineering lead about scope, timelines and estimation.
               </p>
 
-              <div className="space-y-4 pt-2">
-                <a
-                  href="tel:+16506956923"
-                  className="flex items-center gap-4 text-base sm:text-lg font-mono font-bold text-slate-850 hover:text-[#0099ff] transition-colors"
-                >
-                  <Phone className="w-5 h-5 text-[#f47106]" />
-                  <span>+1 (650) 695-6923</span>
-                </a>
+              <div className="space-y-3 pt-2">
+                <div>
+                  <a
+                    href="tel:+16506956923"
+                    className="inline-flex items-center gap-3 text-base sm:text-lg font-mono font-bold text-slate-900 hover:text-[#0099ff] transition-colors"
+                  >
+                    <span className="text-xs uppercase tracking-widest text-[#f47106] font-extrabold">TEL</span>
+                    <span>+1 (650) 695-6923</span>
+                  </a>
+                </div>
 
-                <a
-                  href="mailto:info@3axialsteeldetail.com"
-                  className="flex items-center gap-4 text-base sm:text-lg font-mono font-bold text-slate-850 hover:text-[#0099ff] transition-colors"
-                >
-                  <Mail className="w-5 h-5 text-[#0099ff]" />
-                  <span>info@3axialsteeldetail.com</span>
-                </a>
+                <div>
+                  <a
+                    href="mailto:info@3axialsteeldetail.com"
+                    className="inline-flex items-center gap-3 text-base sm:text-lg font-mono font-bold text-slate-900 hover:text-[#0099ff] transition-colors"
+                  >
+                    <span className="text-xs uppercase tracking-widest text-[#0099ff] font-extrabold">EMAIL</span>
+                    <span>info@3axialsteeldetail.com</span>
+                  </a>
+                </div>
               </div>
 
               {/* Global HQ and Branch Offices */}
               <div className="space-y-3 pt-2">
                 {/* Global HQ (Bengaluru) */}
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-[#929da7]/35 shadow-xs border-l-4 border-l-[#0099ff]">
-                  <MapPin className="w-5 h-5 text-[#0099ff] shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-2xl bg-white border border-[#929da7]/35 shadow-xs border-l-4 border-l-[#0099ff]">
                   <div className="text-xs sm:text-sm text-slate-700">
                     <span className="font-mono font-bold text-slate-900 block">Global HQ (Bengaluru)</span>
                     <p className="text-slate-600 text-xs mt-0.5 leading-relaxed font-normal">
@@ -734,10 +716,9 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   href="https://maps.app.goo.gl/gKHvPtPitJQvQEdZ9?g_st=aw"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-emerald-600 transition-all shadow-xs border-l-4 border-l-emerald-600"
+                  className="group block p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-emerald-600 transition-all shadow-xs border-l-4 border-l-emerald-600"
                   title="Open Coimbatore Branch in Google Maps"
                 >
-                  <MapPin className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div className="text-xs sm:text-sm text-slate-700">
                     <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
                       <span>Branch Office (Coimbatore)</span>
@@ -754,10 +735,9 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   href="https://maps.app.goo.gl/QZQ683EXPvxZHiecA"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-[#f47106] transition-all shadow-xs border-l-4 border-l-[#f47106]"
+                  className="group block p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-[#f47106] transition-all shadow-xs border-l-4 border-l-[#f47106]"
                   title="Open Austin USA Branch in Google Maps"
                 >
-                  <MapPin className="w-5 h-5 text-[#f47106] shrink-0 mt-0.5" />
                   <div className="text-xs sm:text-sm text-slate-700">
                     <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-[#f47106] transition-colors">
                       <span>USA Branch (Austin, Texas)</span>
@@ -775,18 +755,17 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   onClick={handleDownloadBrochure}
                   className="btn btn-ghost px-7 py-4 text-base font-bold"
                 >
-                  <Download className="w-4 h-4 text-[#0099ff]" />
                   <span>Download Company Brochure</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#0099ff]" />
                 </button>
               </div>
             </div>
 
             {/* Right Interactive Form */}
             <div className="lg:col-span-6">
-              <div className="bg-[#fdfdfe] border border-[#929da7]/45 rounded-3xl p-8 sm:p-12 shadow-sm">
+              <div className="bg-[#fdfdfe] border border-[#929da7]/45 rounded-3xl p-6 sm:p-8 lg:p-11 shadow-sm">
                 {formSubmitted ? (
                   <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-8 rounded-2xl text-center space-y-3">
-                    <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
                     <h4 className="font-display font-bold text-xl text-slate-900">Enquiry Received</h4>
                     <p className="text-sm">Thank you. An engineering lead will review your project details shortly.</p>
                   </div>
@@ -794,17 +773,14 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   <form onSubmit={handleFormSubmit} className="space-y-5">
                     <div>
                       <label className="label block mb-2 text-slate-700 font-bold text-xs sm:text-sm">Full Name *</label>
-                      <div className="relative">
-                        <User className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
-                        <input
-                          type="text"
-                          required
-                          placeholder="Full name"
-                          value={formData.name}
-                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full pl-12 pr-4 py-3.5 bg-slate-50/70 border border-[#929da7]/40 rounded-xl text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0099ff] focus:ring-2 focus:ring-[#0099ff]/30 focus:bg-white transition-all"
-                        />
-                      </div>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Full name"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full px-4 py-3.5 bg-slate-50/70 border border-[#929da7]/40 rounded-xl text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0099ff] focus:ring-2 focus:ring-[#0099ff]/30 focus:bg-white transition-all"
+                      />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -858,14 +834,13 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       </section>
 
       {/* 10. Start a Project / Scope Banner */}
-      <section className="py-20 sm:py-24 border-b border-[#929da7]/30 bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 text-white relative overflow-hidden">
+      <section className="py-12 sm:py-16 border-b border-[#929da7]/30 bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 text-white relative overflow-hidden">
         <div 
           aria-hidden="true" 
           className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_50%,rgba(0,153,255,0.22),transparent_70%)] pointer-events-none" 
         />
-        <div className="shell relative z-10 text-center max-w-4xl mx-auto space-y-8">
-          <p className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono font-bold tracking-widest text-[#0099ff] bg-[#0099ff]/15 border border-[#0099ff]/40 shadow-xs">
-            <ShieldCheck className="w-4 h-4 text-[#0099ff]" />
+        <div className="shell relative z-10 text-center max-w-4xl mx-auto space-y-5">
+          <p className="inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono font-bold tracking-widest text-[#0099ff] bg-[#0099ff]/15 border border-[#0099ff]/40 shadow-xs">
             Have drawings ready for estimation?
           </p>
 

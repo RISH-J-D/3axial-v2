@@ -118,8 +118,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         />
 
         {/* Main Content Area: Editorial Narrative, Core Statement & 3D Sector Showcase */}
-        <div className="section pb-8 pt-8 sm:pt-12">
-          <div className="shell space-y-12 sm:space-y-16">
+        <div className="section pb-6 pt-6 sm:pt-8">
+          <div className="shell space-y-8 sm:space-y-10">
 
             {/* ============================================================== */}
             {/* 1. EDITORIAL STORY: WHO WE ARE & WHAT WE DELIVER (NO CARDS) */}
@@ -130,7 +130,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-[2px] bg-[#f47106]" />
                   <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] font-extrabold text-[#f47106]">
-                    01 // Specialised Detailing &amp; Estimation
+                    Specialised Detailing &amp; Estimation
                   </span>
                 </div>
                 <h2 className="display-lg text-slate-900 text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-[1.1] tracking-tight">
@@ -179,15 +179,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             {/* ============================================================== */}
             {/* 2. CORE STATEMENT: ARCHITECTURAL TYPOGRAPHY HERO */}
             {/* ============================================================== */}
-            <div className="relative py-10 sm:py-12 border-y border-[#929da7]/30 text-center">
+            <div className="relative py-7 sm:py-9 border-y border-[#929da7]/30 text-center">
               {/* Ambient Cartesian Crosshairs */}
-              <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
-              <div className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
-              <div className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
-              <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
+              <div className="absolute top-0 left-1 -translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
+              <div className="absolute top-0 right-1 -translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
+              <div className="absolute bottom-0 left-1 translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
+              <div className="absolute bottom-0 right-1 translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
 
-              <div className="max-w-4xl mx-auto space-y-4">
-                <blockquote className="font-display text-2xl sm:text-3.5xl md:text-[36px] text-slate-900 font-bold leading-[1.24] tracking-tight">
+              <div className="max-w-4xl mx-auto space-y-4 px-2">
+                <blockquote className="font-display text-xl sm:text-3xl md:text-[36px] text-slate-900 font-bold leading-[1.24] tracking-tight">
                   “Experience our work firsthand and witness our efficiency in action — we believe every first-time customer is a customer for life.”
                 </blockquote>
 
@@ -206,7 +206,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <div className="flex items-center gap-3">
                     <span className="w-8 h-[2px] bg-[#1270F9]" />
                     <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] font-extrabold text-[#1270F9]">
-                      02 // Proven Sector Capabilities
+                      Proven Sector Capabilities
                     </span>
                   </div>
                   <h3 className="display-md text-slate-900 text-2xl sm:text-4xl font-display font-bold">
@@ -226,10 +226,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </div>
 
         {/* ============================================================== */}
-        {/* 4. EDGE-TO-EDGE CONTINUOUS SCROLLING TICKER (STICKY BOTTOM) */}
-        {/* Stays on screen from page top through Sector Showcase, then docks at end */}
+        {/* 4. EDGE-TO-EDGE CONTINUOUS SCROLLING TICKER (DOCKED) */}
+        {/* Placed cleanly below Sector Showcase without overlapping carousel controls */}
         {/* ============================================================== */}
-        <div className="sticky bottom-0 z-40 w-full bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-4 overflow-hidden marquee-wrap shadow-2xl">
+        <div className="relative z-20 w-full bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-4 overflow-hidden marquee-wrap shadow-lg">
           <div className="animate-marquee-ltr flex items-center gap-12 pr-12 whitespace-nowrap">
             {[...scrollingBadges, ...scrollingBadges, ...scrollingBadges, ...scrollingBadges].map((item, idx) => (
               <span
@@ -247,10 +247,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* ============================================================== */}
       {/* 5. STATS, PILLARS & CONVERSION CTA (OUTSIDE STICKY WRAPPER) */}
       {/* ============================================================== */}
-      <div className="section pt-12 sm:pt-16 pb-16">
-        <div className="shell space-y-12 sm:space-y-16">
+      <div className="section py-8 sm:py-12">
+        <div className="shell space-y-8 sm:space-y-10">
           {/* Stats Bar */}
-          <StatsSection />
+          <StatsSection flush />
 
           {/* Core Pillars / Technology Benchmark */}
           <div className="bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] rounded-3xl p-7 sm:p-10 shadow-sm space-y-8">
@@ -271,10 +271,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   className={`p-6 sm:p-8 bg-slate-50/70 border border-[#929da7]/30 rounded-3xl flex items-start gap-4 sm:gap-5 hover:bg-white hover:border-[#0099ff] transition-all border-l-4 ${idx % 2 === 0 ? 'border-l-[#0099ff]' : 'border-l-[#f47106]'
                     }`}
                 >
-                  <span className={`font-mono text-base sm:text-lg font-bold flex-shrink-0 pt-0.5 px-2.5 py-1 rounded-md ${idx % 2 === 0 ? 'text-[#0099ff] bg-[#0099ff]/10' : 'text-[#f47106] bg-[#f47106]/10'
-                    }`}>
-                    {`0${idx + 1}.`}
-                  </span>
                   <div className="space-y-2">
                     <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">{v.title}</h3>
                     <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{v.desc}</p>

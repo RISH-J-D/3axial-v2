@@ -17,7 +17,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   onNavigateHome
 }) => {
   return (
-    <div className="relative bg-[#f8fafc] border-b border-[#cbd5e1] py-10 sm:py-14 overflow-hidden">
+    <div className="relative bg-[#f8fafc] border-b border-[#cbd5e1] py-7 sm:py-10 overflow-hidden">
       <div className="shell relative z-10">
         {/* Breadcrumb Trail */}
         <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-3">

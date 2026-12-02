@@ -22,9 +22,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
         onNavigateHome={onNavigateHome}
       />
 
-      <div className="section">
-        <CareersSection onShowToast={onShowToast} />
-      </div>
+      <CareersSection onShowToast={onShowToast} />
     </Backdrop>
   );
 };

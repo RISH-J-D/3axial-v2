@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle2, ShieldCheck, Maximize2, X, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { stepCardOnWheel } from '../utils/cardWheelNav';
 
 interface ServicesSectionProps {
   onOpenEnquire: () => void;
@@ -25,6 +26,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
   activeIndexRef.current = activeIndex;
 
   const [previewImage, setPreviewImage] = useState<{ src: string; title: string } | null>(null);
+  const [isHovered, setIsHovered] = useState(false);
   const cardsContainerRef = useRef<HTMLDivElement>(null);
   const lastWheelTime = useRef<number>(0);
   const lastEdgeTime = useRef<number>(0);
@@ -154,73 +156,31 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
     }
   ];
 
+  // Smooth 3-second auto-scrolling until user hovers or opens drawing preview
+  useEffect(() => {
+    if (isHovered || previewImage) return;
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev < services.length - 1 ? prev + 1 : 0));
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [services.length, isHovered, previewImage]);
+
   // Scroll cards only when the cursor is directly positioned above the cards container
-  // The page will not scroll at all until the final card is reached and displayed
+  // Releases cleanly to native browser scroll once the first/last card is reached
   useEffect(() => {
     const container = cardsContainerRef.current;
     if (!container) return;
 
     const handleWheel = (e: WheelEvent) => {
-      const absX = Math.abs(e.deltaX);
-      const absY = Math.abs(e.deltaY);
-      const delta = absY >= absX ? e.deltaY : e.deltaX;
-      if (Math.abs(delta) < 1.5) return;
-
-      const now = performance.now();
-      const currentIdx = activeIndexRef.current;
-
-      if (delta > 0) {
-        // Scrolling down:
-        if (currentIdx < services.length - 1) {
-          // ALWAYS lock page completely while stepping through cards
-          e.preventDefault();
-          e.stopPropagation();
-
-          if (now - lastWheelTime.current >= 380 && Math.abs(delta) >= 8) {
-            lastWheelTime.current = now;
-            const nextIdx = currentIdx + 1;
-            setActiveIndex(nextIdx);
-            if (nextIdx === services.length - 1) {
-              lastEdgeTime.current = now;
-            }
-          }
-        } else {
-          // On the last card:
-          // Absorb residual wheel momentum from switching to the last card (cooldown 500ms)
-          if (now - lastEdgeTime.current < 500) {
-            e.preventDefault();
-            e.stopPropagation();
-            return;
-          }
-          // After showing the last card, normal page scroll proceeds down
-          window.scrollBy({ top: delta, behavior: 'auto' });
-        }
-      } else if (delta < 0) {
-        // Scrolling up:
-        if (currentIdx > 0) {
-          // ALWAYS lock page completely while stepping through cards
-          e.preventDefault();
-          e.stopPropagation();
-
-          if (now - lastWheelTime.current >= 380 && Math.abs(delta) >= 8) {
-            lastWheelTime.current = now;
-            const prevIdx = currentIdx - 1;
-            setActiveIndex(prevIdx);
-            if (prevIdx === 0) {
-              lastEdgeTime.current = now;
-            }
-          }
-        } else {
-          // On the first card:
-          if (now - lastEdgeTime.current < 500) {
-            e.preventDefault();
-            e.stopPropagation();
-            return;
-          }
-          // Normal page scroll proceeds up
-          window.scrollBy({ top: delta, behavior: 'auto' });
-        }
-      }
+      stepCardOnWheel(e, {
+        currentIdx: activeIndexRef.current,
+        maxIdx: services.length - 1,
+        lastWheelTime,
+        lastEdgeTime,
+        onStep: setActiveIndex,
+        stepCooldownMs: 360,
+        edgeSettleMs: 420,
+      });
     };
 
     container.addEventListener('wheel', handleWheel, { passive: false });
@@ -257,7 +217,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
           ? `0 -8px 30px -6px ${srv.color}20, 0 25px 60px -12px rgba(15,23,42,0.18)`
           : '0 -4px 16px -2px rgba(15,23,42,0.10), 0 12px 28px -8px rgba(15,23,42,0.12)',
       }}
-      className="relative w-full max-w-[1160px] h-full rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] bg-white border border-slate-300/80 border-t-[5px] p-5 sm:p-7 lg:p-8 flex flex-col justify-between overflow-hidden"
+      className="relative w-full max-w-[74rem] h-full rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] bg-white border border-slate-300/80 border-t-[5px] p-5 sm:p-7 lg:p-8 flex flex-col justify-between overflow-hidden"
     >
       {/* Architectural Blueprint Grid Pattern Watermark */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:16px_16px]" />
@@ -298,8 +258,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
             />
 
             <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0">
-              <span className="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-md bg-slate-900/90 text-white backdrop-blur-md shadow-lg inline-flex items-center gap-1.5">
-                <Maximize2 className="w-3 h-3 text-[#0099ff]" />
+              <span className="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-md bg-slate-900/90 text-white backdrop-blur-md shadow-lg inline-flex items-center">
                 <span>Inspect Drawing</span>
               </span>
             </div>
@@ -341,8 +300,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
           </div>
 
           {/* Governing Code Standard */}
-          <div className="p-2.5 lg:p-2 rounded-xl bg-slate-50/90 border border-slate-200/80 flex items-center gap-2.5 shadow-2xs">
-            <ShieldCheck style={{ color: srv.color }} className="w-4 h-4 shrink-0" />
+          <div className="p-2.5 lg:p-2 rounded-xl bg-slate-50/90 border border-slate-200/80 shadow-2xs">
             <div className="text-[11px] font-mono leading-tight">
               <span className="text-slate-400 uppercase tracking-wider text-[10px] mr-1.5">Standard:</span>
               <strong className="text-slate-900 font-bold">{srv.compliance}</strong>
@@ -351,18 +309,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
 
           {/* Deliverables Checklist */}
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5">
-              <Sparkles style={{ color: srv.color }} className="w-3 h-3" />
+            <div>
               <p className="font-mono text-[10.5px] uppercase tracking-wider font-extrabold text-slate-500">
                 Deliverables &amp; Quality Checks:
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[11.5px] text-slate-800 font-medium">
               {srv.deliverables.map((item, dIdx) => (
-                <div key={dIdx} className="flex items-start gap-1.5">
-                  <CheckCircle2
-                    style={{ color: srv.color }}
-                    className="w-3.5 h-3.5 shrink-0 mt-0.5"
+                <div key={dIdx} className="flex items-start gap-2">
+                  <span
+                    style={{ backgroundColor: srv.color }}
+                    className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5"
                   />
                   <span>{item}</span>
                 </div>
@@ -389,7 +346,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
   return (
     <>
       <section
-        className="section pt-8 sm:pt-12 pb-12 sm:pb-16 bg-transparent relative select-none"
+        className="pt-6 sm:pt-8 pb-6 sm:pb-8 bg-transparent relative select-none"
       >
         <div className="shell">
 
@@ -411,9 +368,20 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                 <span>Previous</span>
               </button>
 
-              <span className="font-mono text-xs font-bold text-slate-600 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-2xs">
-                {services[activeIndex].num} / 0{services.length}
-              </span>
+              <div className="flex items-center gap-1.5">
+                {services.map((srv, idx) => (
+                  <button
+                    key={srv.title}
+                    type="button"
+                    aria-label={`Select ${srv.title}`}
+                    onClick={() => setActiveIndex(idx)}
+                    style={{ backgroundColor: activeIndex === idx ? srv.color : undefined }}
+                    className={`h-2 rounded-full transition-all ${
+                      activeIndex === idx ? 'w-6' : 'w-2 bg-slate-300'
+                    }`}
+                  />
+                ))}
+              </div>
 
               <button
                 type="button"
@@ -429,9 +397,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
           {/* Desktop (lg+): Top-Peeping Stacking Cards Stage */}
           <div
             ref={cardsContainerRef}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="hidden lg:flex relative w-full max-w-[1160px] mx-auto pt-14 h-[620px] xl:h-[595px] items-center justify-center"
+            className="hidden lg:flex relative w-full max-w-[74rem] mx-auto pt-14 h-[630px] xl:h-[37.5rem] items-center justify-center"
           >
             <div className="relative w-full h-full">
               {services.map((srv, idx) => {
@@ -453,7 +423,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
                       opacity: isPast ? 0 : isVisibleStack ? (depth === 0 ? 1 : depth === 1 ? 0.98 : depth === 2 ? 0.92 : 0.85) : 0,
                     }}
                     transition={{
-                      duration: 0.5,
+                      duration: 0.85,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     style={{
@@ -487,21 +457,21 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl w-full max-h-[90vh] bg-white rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col items-center overflow-hidden"
+              className="relative max-w-5xl w-full max-h-[92dvh] bg-white rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col items-center overflow-hidden"
             >
-              <div className="w-full flex items-center justify-between pb-3 border-b border-slate-200">
-                <h4 className="font-display font-bold text-slate-900 text-lg">
+              <div className="w-full flex items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg truncate">
                   {previewImage.title} — Tekla Deliverable Drawing
                 </h4>
                 <button
                   onClick={() => setPreviewImage(null)}
-                  className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="w-full h-[70vh] flex items-center justify-center p-2 overflow-auto">
+              <div className="w-full max-h-[72dvh] flex items-center justify-center p-2 overflow-auto">
                 <img
                   src={previewImage.src}
                   alt={previewImage.title}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Layers, Sparkles, MapPin, Weight, ArrowUpRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 
 export interface UpcomingProject {
   id: string;
@@ -371,8 +371,6 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
 
   // Responsive container sizing
   const [containerSize, setContainerSize] = useState({ w: 1200, h: 560 });
-  const [activeCenterIndex, setActiveCenterIndex] = useState(0);
-  const lastActiveIndexRef = useRef(0);
 
   // Layout parameters
   const baseCardW = 340;
@@ -385,10 +383,11 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
   const opacityFalloff = 0.65;
   const blurEdge = 4.5;
   const darkening = 0.55;
-  const driftSpeed = 0.04;
+  const driftSpeed = 1 / 3; // Advance smoothly 1 card every 3 seconds
 
-  const scaleRatio = Math.min(1, containerSize.w / 1100, containerSize.h / 540);
-  const scale = clamp(scaleRatio, 0.68, 1);
+  const maxScale = containerSize.w >= 1700 ? 1.28 : containerSize.w >= 1440 ? 1.12 : 1;
+  const scaleRatio = Math.min(maxScale, containerSize.w / 1100, containerSize.h / 540);
+  const scale = clamp(scaleRatio, 0.68, maxScale);
   const cardW = baseCardW * scale;
   const cardH = baseCardH * scale;
   const gap = baseGap * scale;
@@ -414,6 +413,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
 
   // Resize handler
   useEffect(() => {
+    const el = containerRef.current;
     const updateSize = () => {
       if (containerRef.current) {
         const rect = containerRef.current.getBoundingClientRect();
@@ -424,8 +424,13 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
       }
     };
     updateSize();
+    const ro = typeof ResizeObserver !== 'undefined' && el ? new ResizeObserver(updateSize) : null;
+    if (ro && el) ro.observe(el);
     window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateSize);
+    };
   }, []);
 
   // Bring clicked card to center
@@ -457,13 +462,6 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
   // Update card transforms directly via DOM refs (Runs 60-120fps with zero React re-render overhead)
   const updateCardsDOM = useCallback(
     (pos: number) => {
-      // Update top counter only when integer center changes
-      const normCenter = ((Math.round(pos) % itemCount) + itemCount) % itemCount;
-      if (normCenter !== lastActiveIndexRef.current) {
-        lastActiveIndexRef.current = normCenter;
-        setActiveCenterIndex(normCenter);
-      }
-
       for (let i = 0; i < itemCount; i++) {
         const cardEl = cardRefs.current[i];
         if (!cardEl) continue;
@@ -622,7 +620,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
       const absX = Math.abs(e.deltaX);
       const absY = Math.abs(e.deltaY);
 
-      // Horizontal trackpad gesture or Shift+wheel: rotate carousel with smooth slower step
+      // Only intercept horizontal trackpad gestures or Shift+wheel so vertical page scroll never traps
       if (absX > absY || e.shiftKey) {
         e.preventDefault();
         const delta = e.shiftKey ? e.deltaY : e.deltaX;
@@ -638,23 +636,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
           s.aim = Math.round(s.aim === null ? s.pos : s.aim);
           s.lastTouch = performance.now();
         }, 200);
-        return;
       }
-
-      // Vertical wheel: heavily dampened and slower rotation when scrolling over carousel
-      e.preventDefault();
-      const s = stateRef.current;
-      const dampened = clamp(e.deltaY / 1400, -0.35, 0.35);
-      s.aim = (s.aim === null ? s.pos : s.aim) + dampened;
-      s.wheelHold = true;
-      s.lastTouch = performance.now();
-
-      if (wheelTimerRef.current) window.clearTimeout(wheelTimerRef.current);
-      wheelTimerRef.current = window.setTimeout(() => {
-        s.wheelHold = false;
-        s.aim = Math.round(s.aim === null ? s.pos : s.aim);
-        s.lastTouch = performance.now();
-      }, 200);
     };
 
     el.addEventListener('wheel', onWheel, { passive: false });
@@ -665,13 +647,13 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
   }, [cardW, gap]);
 
   return (
-    <div className="w-full relative py-12 select-none overflow-hidden">
+    <div className="w-full relative py-6 sm:py-8 select-none overflow-hidden">
       {/* Section Header */}
-      <div className="shell mb-6">
+      <div className="shell mb-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-slate-200/80">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f47106]/10 text-[#f47106] text-xs font-mono font-bold tracking-wider uppercase mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#f47106]" />
               <span>Upcoming Fabrication &amp; Tender Models</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
@@ -684,13 +666,6 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
 
           {/* Navigation Controls */}
           <div className="flex items-center gap-3 self-start md:self-end">
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 text-xs font-mono font-semibold">
-              <Layers className="w-3.5 h-3.5 text-[#0099ff]" />
-              <span>
-                {activeCenterIndex + 1} / {itemCount}
-              </span>
-            </div>
-
             <button
               onClick={() => step(-1)}
               aria-label="Previous model"
@@ -723,8 +698,9 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
           stateRef.current.hovered = false;
           stateRef.current.lastTouch = performance.now() - 600;
         }}
-        className="relative w-full h-[530px] sm:h-[580px] overflow-hidden cursor-grab active:cursor-grabbing"
+        className="relative w-full overflow-hidden cursor-grab active:cursor-grabbing"
         style={{
+          height: `${Math.max(430, Math.round(cardH + 115 * scale))}px`,
           touchAction: 'pan-y'
         }}
       >
@@ -808,8 +784,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
                   <span>{project.status}</span>
                 </div>
 
-                <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-[#f47106]">
-                  <Weight className="w-3 h-3" />
+                <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-[#f47106]">
                   <span>{project.tons}</span>
                 </div>
               </div>
@@ -825,12 +800,12 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
                 </h3>
 
                 <div className="flex items-center gap-2 text-slate-300 text-xs mt-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#0099ff] flex-shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0099ff] flex-shrink-0" />
                   <span className="font-medium truncate">{project.location}</span>
                 </div>
 
-                {/* Expandable Veil on Hover */}
-                <div className="max-h-0 opacity-0 group-hover:max-h-24 group-hover:opacity-100 transition-all duration-300 ease-out overflow-hidden pt-0 group-hover:pt-2.5">
+                {/* Expandable Veil on Hover or Keyboard/Tap Focus */}
+                <div className="max-h-0 opacity-0 group-hover:max-h-24 group-hover:opacity-100 group-focus-within:max-h-24 group-focus-within:opacity-100 transition-all duration-300 ease-out overflow-hidden pt-0 group-hover:pt-2.5 group-focus-within:pt-2.5">
                   <p className="text-slate-300 text-xs leading-relaxed line-clamp-2">
                     {project.description}
                   </p>

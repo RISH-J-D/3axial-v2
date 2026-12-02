@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Maximize2, X, ArrowUpRight, FileText, ShieldCheck, MapPin, FolderOpen, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { stepCardOnWheel } from '../utils/cardWheelNav';
 
 interface ProjectItem {
   id: string;
@@ -36,8 +37,10 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
   const unfoldedProjectRef = useRef(unfoldedProject);
   unfoldedProjectRef.current = unfoldedProject;
 
+  const [isHovered, setIsHovered] = useState(false);
   const deckStageRef = useRef<HTMLDivElement>(null);
   const lastScrollTime = useRef<number>(0);
+  const lastEdgeTime = useRef<number>(0);
   const touchStartY = useRef<number | null>(null);
   const [stageWidth, setStageWidth] = useState(1100);
 
@@ -58,7 +61,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     {
       id: 'st-tammany',
       num: '01',
-      tabLabel: '01 // ST. TAMMANY',
+      tabLabel: 'ST. TAMMANY',
       shortTitle: 'St. Tammany Fire Station',
       title: 'St. Tammany Fire StationTech',
       sector: 'Municipal & Emergency Services',
@@ -81,7 +84,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     {
       id: 'campbell-bldg',
       num: '02',
-      tabLabel: '02 // CAMPBELL BLDG. B',
+      tabLabel: 'CAMPBELL BLDG. B',
       shortTitle: 'Campbell Bldg. B',
       title: 'The Campbell Bldg.B',
       sector: 'Commercial Office Tower',
@@ -104,7 +107,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     {
       id: 'yukon-retail',
       num: '03',
-      tabLabel: '03 // YUKON 10TH',
+      tabLabel: 'YUKON 10TH',
       shortTitle: 'Yukon 10th Retail',
       title: 'Yukon 10th Retail Store',
       sector: 'Commercial Retail Complex',
@@ -130,7 +133,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     {
       id: 'camden-park',
       num: '04',
-      tabLabel: '04 // CAMDEN PARK',
+      tabLabel: 'CAMDEN PARK',
       shortTitle: 'Camden Park',
       title: 'Camden Park',
       sector: 'Civic & Public Infrastructure',
@@ -154,7 +157,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     {
       id: 'fbc-newcastle',
       num: '05',
-      tabLabel: '05 // FBC NEWCASTLE',
+      tabLabel: 'FBC NEWCASTLE',
       shortTitle: 'FBC Newcastle',
       title: 'First Baptist Church Newcastle',
       sector: 'Institutional & Religious Facility',
@@ -180,7 +183,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     {
       id: 'one-core-health',
       num: '06',
-      tabLabel: '06 // ONE CORE HEALTH',
+      tabLabel: 'ONE CORE HEALTH',
       shortTitle: 'One Core Health',
       title: 'One Core Health Hospital',
       sector: 'Healthcare & Medical Center',
@@ -204,7 +207,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     {
       id: 'river-parishes-cc',
       num: '07',
-      tabLabel: '07 // RIVER PARISHES CC',
+      tabLabel: 'RIVER PARISHES CC',
       shortTitle: 'River Parishes CC',
       title: 'River parishes community college',
       sector: 'Higher Education Campus',
@@ -227,7 +230,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     {
       id: 'bronx-animal-care',
       num: '08',
-      tabLabel: '08 // BRONX ANIMAL CARE',
+      tabLabel: 'BRONX ANIMAL CARE',
       shortTitle: 'Bronx Animal Care',
       title: 'Bronx Animal Care',
       sector: 'Civic & Veterinary Center',
@@ -272,7 +275,17 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     }
   }, [unfoldedProject]);
 
+  // Smooth 3-second auto-scrolling until user hovers or opens unfolded project folder
+  useEffect(() => {
+    if (isHovered || unfoldedProject) return;
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev < totalCards - 1 ? prev + 1 : 0));
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [totalCards, isHovered, unfoldedProject]);
+
   // Wheel and touch listener: allows scrolling through cards only when cursor is directly over the cards
+  // Releases cleanly to native page scroll when reaching first/last card
   useEffect(() => {
     const el = deckStageRef.current;
     if (!el) return;
@@ -281,43 +294,15 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
       // If viewing inside an unfolded folder, lock deck scrolling completely
       if (unfoldedProjectRef.current) return;
 
-      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      if (Math.abs(delta) < 8) return;
-
-      const now = Date.now();
-      const currentIdx = activeIndexRef.current;
-
-      if (delta > 0) {
-        // Scrolling Down:
-        if (currentIdx < totalCards - 1) {
-          // If we haven't reached the last card yet, lock page and advance card
-          e.preventDefault();
-          e.stopPropagation();
-
-          if (now - lastScrollTime.current >= 420) {
-            lastScrollTime.current = now;
-            setActiveIndex((prev) => Math.min(totalCards - 1, prev + 1));
-          }
-        } else {
-          // Last card reached: smoothly scroll the page down
-          window.scrollBy({ top: delta, behavior: 'auto' });
-        }
-      } else if (delta < 0) {
-        // Scrolling Up:
-        if (currentIdx > 0) {
-          // If we haven't reached the first card yet, lock page and step backward
-          e.preventDefault();
-          e.stopPropagation();
-
-          if (now - lastScrollTime.current >= 420) {
-            lastScrollTime.current = now;
-            setActiveIndex((prev) => Math.max(0, prev - 1));
-          }
-        } else {
-          // First card reached: smoothly scroll the page up
-          window.scrollBy({ top: delta, behavior: 'auto' });
-        }
-      }
+      stepCardOnWheel(e, {
+        currentIdx: activeIndexRef.current,
+        maxIdx: totalCards - 1,
+        lastWheelTime: lastScrollTime,
+        lastEdgeTime,
+        onStep: setActiveIndex,
+        stepCooldownMs: 380,
+        edgeSettleMs: 420,
+      });
     };
 
     const handleTouchStart = (e: TouchEvent) => {
@@ -357,6 +342,8 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     // Keyboard navigation (Arrow keys)
     const handleKeyDown = (e: KeyboardEvent) => {
       if (unfoldedProjectRef.current) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         if (activeIndexRef.current < totalCards - 1) {
           e.preventDefault();
@@ -419,7 +406,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
           ? `0 25px 60px -15px rgba(15, 23, 42, 0.22), 0 4px 12px -2px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)`
           : `0 10px 30px -8px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7)`,
       }}
-      className="relative lg:min-h-[485px] rounded-2xl sm:rounded-3xl border border-slate-300/80 p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center overflow-hidden"
+      className="relative lg:min-h-[30.5rem] rounded-2xl sm:rounded-3xl border border-slate-300/80 p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center overflow-hidden"
     >
       {/* Subtle Architectural Blueprint Grid Watermark */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:20px_20px]" />
@@ -457,7 +444,6 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
               {proj.title}
             </h3>
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-medium text-slate-600 mt-1">
-              <MapPin className="w-3.5 h-3.5 text-slate-400" />
               <span>{proj.location}</span>
               <span>•</span>
               <span style={{ color: proj.accentColor }} className="font-bold">{proj.tonnage}</span>
@@ -472,19 +458,13 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
 
         {/* Technical Specifications Strip */}
         <div className="bg-white/75 backdrop-blur-xs rounded-xl p-2.5 border border-black/5 space-y-1.5 shadow-2xs">
-          <div className="flex items-center gap-2">
-            <ShieldCheck style={{ color: proj.accentColor }} className="w-4 h-4 shrink-0" />
-            <div className="text-[11px] font-mono leading-tight">
-              <span className="text-slate-400 uppercase tracking-wider text-[9.5px] mr-1.5">Governing Standard:</span>
-              <strong className="text-slate-900 font-bold">{proj.standard}</strong>
-            </div>
+          <div className="text-[11px] font-mono leading-tight">
+            <span className="text-slate-400 uppercase tracking-wider text-[9.5px] mr-1.5">Governing Standard:</span>
+            <strong className="text-slate-900 font-bold">{proj.standard}</strong>
           </div>
-          <div className="flex items-center gap-2">
-            <FileText style={{ color: proj.accentColor }} className="w-4 h-4 shrink-0" />
-            <div className="text-[11px] font-mono leading-tight text-slate-700">
-              <span className="text-slate-400 uppercase tracking-wider text-[9.5px] mr-1.5">Deliverables:</span>
-              <span className="font-medium text-slate-900">{proj.deliverables}</span>
-            </div>
+          <div className="text-[11px] font-mono leading-tight text-slate-700">
+            <span className="text-slate-400 uppercase tracking-wider text-[9.5px] mr-1.5">Deliverables:</span>
+            <span className="font-medium text-slate-900">{proj.deliverables}</span>
           </div>
         </div>
 
@@ -498,8 +478,8 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
               }}
               className="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-white text-slate-900 border border-slate-300/80 shadow-xs hover:bg-slate-50 transition-all inline-flex items-center gap-2 cursor-pointer hover:border-slate-400 hover:scale-105 active:scale-95"
             >
-              <Maximize2 className="w-3.5 h-3.5 text-slate-600" />
               <span>View Project Drawings</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-600" />
             </button>
 
             <button
@@ -547,8 +527,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
           </div>
 
           <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0 z-10">
-            <span className="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-lg bg-slate-900/90 text-white backdrop-blur-md shadow-lg inline-flex items-center gap-1.5">
-              <Maximize2 className="w-3 h-3 text-[#0099ff]" />
+            <span className="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-lg bg-slate-900/90 text-white backdrop-blur-md shadow-lg inline-flex items-center">
               <span>View Project Drawings</span>
             </span>
           </div>
@@ -561,7 +540,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
     <>
       <div
         aria-label="Stacked project showcase"
-        className="w-full max-w-[1160px] mx-auto px-4 sm:px-6 select-none relative"
+        className="w-full max-w-[74rem] mx-auto px-4 sm:px-6 select-none relative"
       >
         <div className="w-full flex flex-col items-center">
 
@@ -616,9 +595,20 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                 <span>Previous</span>
               </button>
 
-              <span className="font-mono text-xs font-bold text-slate-600 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-2xs">
-                {projects[activeIndex].num} / 0{totalCards}
-              </span>
+              <div className="flex items-center gap-1.5">
+                {projects.map((p, idx) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    aria-label={`Select ${p.shortTitle}`}
+                    onClick={() => setActiveIndex(idx)}
+                    style={{ backgroundColor: activeIndex === idx ? p.accentColor : undefined }}
+                    className={`h-2 rounded-full transition-all ${
+                      activeIndex === idx ? 'w-5' : 'w-2 bg-slate-300'
+                    }`}
+                  />
+                ))}
+              </div>
 
               <button
                 type="button"
@@ -634,7 +624,9 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
           {/* Desktop (lg+): Stacking Card Deck Stage with responsive staggered folder tabs */}
           <div
             ref={deckStageRef}
-            className="hidden lg:flex relative w-full h-[570px] pt-24 items-center justify-center"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            className="hidden lg:flex relative w-full h-[36rem] pt-24 items-center justify-center"
           >
             {projects.map((proj, idx) => {
               const isCurrent = idx === activeIndex;
@@ -649,9 +641,9 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
               const zIndex = isCurrent ? 30 : isPast ? 20 - depth : 10;
 
               // Proportional folder tab offset guaranteed to fit stageWidth
-              const tabWidth = 210;
+              const tabWidth = Math.round(Math.max(195, Math.min(260, stageWidth * 0.19)));
               const maxOffset = Math.max(0, stageWidth - tabWidth - 12);
-              const tabStep = projects.length > 1 ? Math.min(115, maxOffset / (projects.length - 1)) : 0;
+              const tabStep = projects.length > 1 ? Math.min(Math.round(tabWidth * 0.55), maxOffset / (projects.length - 1)) : 0;
               const tabLeftOffset = Math.min(idx * tabStep, maxOffset);
 
               return (
@@ -664,7 +656,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                     opacity: opacity,
                   }}
                   transition={{
-                    duration: 0.52,
+                    duration: 0.85,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   style={{
@@ -673,7 +665,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                     right: 0,
                     top: 0,
                     height: 'auto',
-                    minHeight: '510px',
+                    minHeight: '31.5rem',
                     zIndex,
                     transformOrigin: 'center top',
                     pointerEvents: isCurrent ? 'auto' : isPast ? 'auto' : 'none',
@@ -681,7 +673,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                   }}
                   onClick={isPast ? () => setActiveIndex(idx) : undefined}
                 >
-                  <article className="relative w-full min-h-[510px] pt-10 box-border">
+                  <article className="relative w-full min-h-[31.5rem] pt-[2.75rem] box-border">
                     {/* Top Folder Tab Header */}
                     <div
                       style={{
@@ -756,7 +748,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                 color: unfoldedProject.project.textColor,
                 boxShadow: '0 30px 80px -15px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.15)',
               }}
-              className="relative max-w-6xl w-full max-h-[92vh] rounded-[28px] sm:rounded-[36px] p-5 sm:p-8 flex flex-col justify-between overflow-hidden border-2 border-t-[6px] overscroll-contain"
+              className="relative max-w-6xl w-full max-h-[92dvh] rounded-[28px] sm:rounded-[36px] p-5 sm:p-8 flex flex-col overflow-hidden border-2 border-t-[6px] overscroll-contain"
             >
               {/* Subtle Architectural Grid Pattern */}
               <div className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:20px_20px]" />
@@ -770,9 +762,8 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                       color: unfoldedProject.project.accentColor,
                       borderColor: `${unfoldedProject.project.accentColor}35`,
                     }}
-                    className="px-3 py-1 rounded-lg border font-mono text-xs font-extrabold flex items-center gap-2"
+                    className="px-3 py-1 rounded-lg border font-mono text-xs font-extrabold inline-flex items-center"
                   >
-                    <FolderOpen className="w-4 h-4" />
                     <span>{unfoldedProject.project.shortTitle.toUpperCase()}</span>
                   </div>
 
@@ -791,7 +782,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
               </div>
 
               {/* Main Unfolded Spread: Drawing & Detailed Specifications */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center py-4 relative z-10 overflow-y-auto max-h-[calc(90vh-140px)]">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start py-4 relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain">
                 {/* LEFT / MAIN COLUMN: High-Res Drawing Sheet Display with Navigation Arrows (7 cols) */}
                 <div className="lg:col-span-7 flex flex-col space-y-3">
                   <div className="relative w-full h-[240px] sm:h-[360px] md:h-[420px] rounded-2xl bg-white/95 border border-black/10 p-3 sm:p-4 shadow-sm flex items-center justify-center overflow-hidden group">
@@ -884,7 +875,6 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                         {unfoldedProject.project.title}
                       </h3>
                       <div className="flex items-center gap-2 text-xs font-mono font-medium text-slate-600 mt-1">
-                        <MapPin className="w-3.5 h-3.5 text-slate-400" />
                         <span>{unfoldedProject.project.location}</span>
                         <span>•</span>
                         <span style={{ color: unfoldedProject.project.accentColor }} className="font-bold">
@@ -899,19 +889,13 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
 
                     {/* Governing Code & Deliverables */}
                     <div className="bg-white/80 rounded-2xl p-3.5 border border-black/5 space-y-2.5 shadow-2xs">
-                      <div className="flex items-center gap-2.5">
-                        <ShieldCheck style={{ color: unfoldedProject.project.accentColor }} className="w-4 h-4 shrink-0" />
-                        <div className="text-xs font-mono leading-tight">
-                          <span className="text-slate-400 uppercase tracking-wider text-[10px] mr-1.5 block sm:inline">Governing Standard:</span>
-                          <strong className="text-slate-900 font-bold">{unfoldedProject.project.standard}</strong>
-                        </div>
+                      <div className="text-xs font-mono leading-tight">
+                        <span className="text-slate-400 uppercase tracking-wider text-[10px] mr-1.5 block sm:inline">Governing Standard:</span>
+                        <strong className="text-slate-900 font-bold">{unfoldedProject.project.standard}</strong>
                       </div>
-                      <div className="flex items-center gap-2.5">
-                        <FileText style={{ color: unfoldedProject.project.accentColor }} className="w-4 h-4 shrink-0" />
-                        <div className="text-xs font-mono leading-tight text-slate-700">
-                          <span className="text-slate-400 uppercase tracking-wider text-[10px] mr-1.5 block sm:inline">Deliverables:</span>
-                          <span className="font-medium text-slate-900">{unfoldedProject.project.deliverables}</span>
-                        </div>
+                      <div className="text-xs font-mono leading-tight text-slate-700">
+                        <span className="text-slate-400 uppercase tracking-wider text-[10px] mr-1.5 block sm:inline">Deliverables:</span>
+                        <span className="font-medium text-slate-900">{unfoldedProject.project.deliverables}</span>
                       </div>
                     </div>
                   </div>

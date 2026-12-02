@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, Upload } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import type { JobOpening } from '../types';
 import { JOB_OPENINGS } from '../data/siteData';
 
@@ -46,12 +46,12 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onShowToast }) =
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
               viewport={{ once: true }}
-              className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-8 sm:p-10 shadow-xs hover:border-[#0099ff] transition-all flex flex-col justify-between border-t-4 ${
+              className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xs hover:border-[#0099ff] transition-all flex flex-col justify-between border-t-4 ${
                 idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <span className="chip text-[#0099ff]">
                     {job.department}
                   </span>
@@ -136,7 +136,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onShowToast }) =
                   <div>
                     <label className="label block mb-1 text-slate-600">Attach Resume / CV (PDF)</label>
                     <div className="border border-dashed border-slate-300 hover:border-[#0099ff] bg-slate-50 rounded-xl p-4 text-center cursor-pointer">
-                      <Upload className="w-4 h-4 text-[#0099ff] mx-auto mb-1" />
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0099ff] block mb-1">PDF Upload</span>
                       <span className="label text-slate-500 block">Click to browse resume PDF</span>
                     </div>
                   </div>

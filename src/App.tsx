@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from 'react';
+import { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TopBar } from './components/TopBar';
 import { Header } from './components/Header';
@@ -24,11 +24,42 @@ export function App() {
   const [isChangingPage, setIsChangingPage] = useState<boolean>(false);
   const [isEnquireOpen, setIsEnquireOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [headerHeight, setHeaderHeight] = useState<number>(124);
+  const headerWrapRef = useRef<HTMLDivElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const el = headerWrapRef.current;
+    if (!el) return;
+    const syncHeight = () => {
+      const h = Math.round(el.getBoundingClientRect().height);
+      if (h > 0) {
+        setHeaderHeight(h);
+        document.documentElement.style.setProperty('--header-offset', `${h}px`);
+      }
+    };
+    syncHeight();
+    const ro = new ResizeObserver(syncHeight);
+    ro.observe(el);
+    window.addEventListener('resize', syncHeight);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', syncHeight);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   const showToast = (msg: string) => {
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     setToastMessage(msg);
-    setTimeout(() => {
+    toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
+      toastTimerRef.current = null;
     }, 4500);
   };
 
@@ -68,7 +99,10 @@ export function App() {
       </AnimatePresence>
 
       {/* 3. Pinned Navigation Bar (Stays permanently visible while scrolling) */}
-      <div className="fixed top-0 left-0 right-0 z-50 w-full shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+      <div
+        ref={headerWrapRef}
+        className="fixed top-0 left-0 right-0 z-50 w-full shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
+      >
         <TopBar />
         <Header
           activeTab={activeTab}
@@ -78,7 +112,13 @@ export function App() {
       </div>
 
       {/* 4. Page-to-Page View Switching */}
-      <main className="flex-grow pt-[98px] sm:pt-[116px] md:pt-[124px]">
+      <main
+        className="flex-grow"
+        style={{
+          paddingTop: `${headerHeight}px`,
+          minHeight: 'calc(100svh - var(--header-offset, 124px))',
+        }}
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}

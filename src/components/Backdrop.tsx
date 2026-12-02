@@ -18,7 +18,7 @@ export const Backdrop: React.FC<BackdropProps> = ({
   children,
 }) => {
   return (
-    <div className={`relative min-h-screen w-full bg-[#fdfdfe] text-[#0f172a] ${className}`}>
+    <div className={`relative min-h-screen w-full overflow-x-clip bg-[#fdfdfe] text-[#0f172a] ${className}`}>
       {/* Subtle structural texture (subtle, non-intrusive) */}
       {src && opacity > 0 && (
         <div

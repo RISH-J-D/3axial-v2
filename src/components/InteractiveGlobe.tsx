@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, X, ArrowLeft } from 'lucide-react';
+import { X, ArrowLeft } from 'lucide-react';
 
 export interface CountryProject {
   id: string;
@@ -784,7 +784,7 @@ export const InteractiveGlobe: React.FC = () => {
         <motion.div
           layout
           transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-          className={`relative w-full h-full flex items-center justify-center transition-all duration-500 ${selectedCountry ? 'lg:col-span-6 min-h-[520px] max-h-[600px]' : 'lg:col-span-12 min-h-[580px] sm:min-h-[640px] lg:min-h-[700px]'
+          className={`relative w-full h-full flex items-center justify-center transition-all duration-500 ${selectedCountry ? 'lg:col-span-6 min-h-[340px] sm:min-h-[480px] lg:min-h-[520px] lg:max-h-[600px]' : 'lg:col-span-12 min-h-[380px] sm:min-h-[540px] lg:min-h-[640px] xl:min-h-[700px]'
             }`}
         >
           {/* Subtle Ambient Radial Glow */}
@@ -809,7 +809,7 @@ export const InteractiveGlobe: React.FC = () => {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 40, scale: 0.96 }}
               transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
-              className="lg:col-span-6 bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm relative flex flex-col justify-between max-h-[580px] overflow-hidden"
+              className="lg:col-span-6 bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 shadow-sm relative flex flex-col justify-between lg:max-h-[580px] overflow-y-auto lg:overflow-hidden"
             >
               {/* Back to Center / Close Button */}
               <div className="flex items-center justify-between mb-2 pb-2 border-b border-slate-100 flex-shrink-0">
@@ -884,8 +884,7 @@ export const InteractiveGlobe: React.FC = () => {
                             </p>
                           </div>
                           <div className="flex items-center justify-between pt-1.5 border-t border-[#b5c1cb] text-[11px] font-mono text-slate-500">
-                            <span className="flex items-center gap-1 text-[#e8250e] font-medium">
-                              <MapPin className="w-3 h-3" />
+                            <span className="text-[#e8250e] font-medium">
                               {currentProj.location}
                             </span>
                             <span className="font-semibold text-[#0099ff]">
@@ -912,7 +911,7 @@ export const InteractiveGlobe: React.FC = () => {
                             : 'bg-[#fdfdfe] text-[#0099ff] border border-[#b5c1cb] hover:bg-slate-100'
                             }`}
                         >
-                          {idx + 1}. {p.title.split(' ')[0]}
+                          {p.title.split(' ')[0]}
                         </button>
                       ))}
                     </div>

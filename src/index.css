@@ -65,6 +65,13 @@
     width: 100%;
   }
 
+  /* Proportionally scale root em on large 2K/4K/TV displays while preserving readable mobile/laptop proportions */
+  @media (min-width: 1600px) {
+    html {
+      font-size: clamp(16px, 0.88vw, 22px);
+    }
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-text-main);
@@ -114,19 +121,21 @@
 @layer components {
   /* Page frame */
   .shell {
-    @apply mx-auto w-full max-w-[92rem] px-6 sm:px-10 lg:px-16;
+    @apply mx-auto w-full max-w-[92rem] px-4 sm:px-8 lg:px-12 xl:px-16;
   }
 
   .container-x {
-    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-[82rem] px-4 sm:px-8 lg:px-10;
   }
 
   .h-section {
-    @apply font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-slate-900 sm:text-[40px] lg:text-[46px];
+    @apply font-display font-semibold leading-[1.08] tracking-[-0.03em] text-slate-900;
+    font-size: clamp(1.85rem, 3.2vw, 3rem);
   }
 
   .lead {
-    @apply text-[15px] sm:text-[17px] leading-[1.65] text-slate-600;
+    @apply leading-[1.65] text-slate-600;
+    font-size: clamp(0.9375rem, 1.1vw, 1.125rem);
   }
 
   .logo-stripe {
@@ -134,7 +143,7 @@
   }
 
   .section {
-    @apply py-12 sm:py-16 md:py-20;
+    @apply py-8 sm:py-10 lg:py-12;
   }
 
   /* Parenthetical & Eyebrow labels */

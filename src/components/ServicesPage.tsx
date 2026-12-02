@@ -3,7 +3,7 @@ import { PageHeader } from './PageHeader';
 import { ServicesSection } from './ServicesSection';
 import { StickySpiralStandards } from './StickySpiralStandards';
 import { Backdrop } from './Backdrop';
-import { ShieldCheck, Award } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 interface ServicesPageProps {
   onNavigateHome: () => void;
@@ -17,21 +17,21 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 }) => {
   const qualityTiers = [
     {
-      tier: 'Tier 01',
+      tier: 'Model Audit',
       title: 'Automated Model Audit & Clash Scripts',
       desc: 'Custom Tekla C# Open API macros audit every beam, column, and plate against spatial clearances, minimum bolt edge distances, and 3D architectural clashes.',
       highlight: 'Tekla Open API Automation',
       color: '#1270F9'
     },
     {
-      tier: 'Tier 02',
+      tier: 'Peer Review',
       title: 'Senior Peer Review & Fabrication Checker',
       desc: 'Independent seasoned checkers verify shop fit-up, assembly piece marks, weld throat callouts, paint masks, and shipping envelope transport limits.',
       highlight: 'Shop Fit-Up Verification',
       color: '#F47106'
     },
     {
-      tier: 'Tier 03',
+      tier: 'Final Sign-Off',
       title: 'Structural PE & PM Final Sign-Off',
       desc: 'Project Manager and Licensed Professional Engineers conduct final contract alignment audits and validate automated DSTV, NC1, and DXF machine data.',
       highlight: 'PE / SE Stamped Sign-Off',
@@ -69,7 +69,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 leading-tight tracking-tight">
-                    Our 3-Tier Zero-Rework Quality Assurance Protocol<span className="text-[#28A44A]">.</span>
+                    3-Tier Quality Assurance<span className="text-[#28A44A]">.</span>
                   </h2>
                   <p className="text-slate-600 text-base sm:text-lg mt-2.5 max-w-3xl leading-relaxed">
                     Every structural assembly drawing and calculation book undergoes rigorous three-stage independent auditing before issuance to guarantee 100% shop floor fit-up.
@@ -79,8 +79,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   onClick={onOpenEnquire}
                   className="btn btn-accent self-start shrink-0"
                 >
-                  <Award className="w-4 h-4" />
                   <span>Request Quality Brief</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
 
@@ -100,7 +100,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                         >
                           {t.tier}
                         </span>
-                        <ShieldCheck style={{ color: t.color }} className="w-5 h-5" />
                       </div>
                       <h3 className="font-display font-bold text-slate-900 text-xl sm:text-[22px] leading-snug">
                         {t.title}

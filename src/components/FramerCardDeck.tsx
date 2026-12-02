@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export interface DeckCardItem {
   id: string | number;
@@ -95,32 +95,22 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
                   }}
                   className="[grid-area:1/1] w-full h-full p-5 xl:p-5 rounded-[22px] bg-white border border-slate-200 border-t-[5px] flex flex-col justify-between shadow-xs text-left"
                 >
-                  {/* Top: Number, Tag, Title & Larger Content */}
+                  {/* Top: Tag, Title & Content */}
                   <div className="space-y-3 relative z-10">
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span
-                        style={{
-                          backgroundColor: `${item.accentColor}18`,
-                          color: item.accentColor,
-                          borderColor: `${item.accentColor}35`,
-                        }}
-                        className="font-mono text-xs xl:text-sm font-bold px-2.5 py-0.5 rounded-md border shrink-0"
-                      >
-                        {item.num}
-                      </span>
-                      {item.tag && (
+                    {item.tag && (
+                      <div className="flex items-center justify-between gap-1.5">
                         <span
                           style={{
                             backgroundColor: `${item.accentColor}12`,
                             color: item.accentColor,
                             borderColor: `${item.accentColor}25`,
                           }}
-                          className="font-mono text-[10px] xl:text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full font-bold border truncate"
+                          className="font-mono text-[10px] xl:text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-bold border truncate"
                         >
                           {item.tag}
                         </span>
-                      )}
-                    </div>
+                      </div>
+                    )}
 
                     <h3 className="font-display font-extrabold text-slate-900 text-xl xl:text-[21px] leading-[1.2] tracking-tight">
                       {item.title}
@@ -135,11 +125,10 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
                   <div className="relative z-10 pt-3 mt-4 border-t border-slate-100 flex items-center justify-between gap-1">
                     <span
                       style={{ color: item.accentColor }}
-                      className="text-xs font-mono font-bold inline-flex items-center gap-1"
+                      className="text-xs font-mono font-bold"
                     >
                       <span className="hidden sm:inline">Hover to flip</span>
                       <span className="sm:hidden">Tap to flip</span>
-                      <RotateCcw className="w-3 h-3 shrink-0" />
                     </span>
                     <span className="text-[10px] uppercase font-mono tracking-wider font-semibold text-slate-400 shrink-0">
                       Details ↻
@@ -168,15 +157,6 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
                         >
                           {item.standards ?? 'AISC · CISC'}
                         </span>
-                        <span
-                          style={{
-                            backgroundColor: `${item.accentColor}15`,
-                            color: item.accentColor,
-                          }}
-                          className="font-mono text-[10px] font-bold px-2 py-0.5 rounded shrink-0"
-                        >
-                          {item.num}
-                        </span>
                       </div>
                       <h4 className="font-display font-extrabold text-slate-900 text-base xl:text-[17px] leading-snug">
                         {item.title}
@@ -191,10 +171,10 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
                         </span>
                         <ul className="space-y-1.5">
                           {item.detailedScope.map((scope, sIdx) => (
-                            <li key={sIdx} className="flex items-start gap-1.5 text-[12.5px] xl:text-[13px] text-slate-700 leading-snug font-medium">
-                              <CheckCircle2
-                                style={{ color: item.accentColor }}
-                                className="w-3.5 h-3.5 shrink-0 mt-0.5"
+                            <li key={sIdx} className="flex items-start gap-2 text-[12.5px] xl:text-[13px] text-slate-700 leading-snug font-medium">
+                              <span
+                                style={{ backgroundColor: item.accentColor }}
+                                className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5"
                               />
                               <span>{scope}</span>
                             </li>

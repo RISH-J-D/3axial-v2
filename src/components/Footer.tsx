@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 interface FooterProps {
   setActiveTab: (tab: string) => void;
@@ -8,7 +8,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) => {
   return (
-    <footer className="relative bg-slate-950 text-white border-t-4 border-[#0099ff] pt-16 pb-10 transition-all z-20 overflow-hidden">
+    <footer className="relative bg-slate-950 text-white border-t-4 border-[#0099ff] pt-12 pb-8 transition-all z-20 overflow-hidden">
       {/* Industrial Steel Construction Backdrop */}
       <img
         src="/steel-construction-bg.jpg"
@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
       <div className="shell relative z-10">
         
         {/* Closing Call to Action */}
-        <div className="pb-12 pt-2 border-b border-white/[0.12] mb-12">
+        <div className="pb-8 pt-1 border-b border-white/[0.12] mb-8">
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8 space-y-3">
               <p className="eyebrow text-[#0099ff]">
@@ -48,31 +48,31 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
         </div>
 
         {/* Sitemap Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-12 pb-14 border-b border-white/[0.12]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 border-b border-white/[0.12]">
           
           {/* Col 1 & 2: Brand & Credentials (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-5">
               <img
                 src="/footer-3axial.png"
                 alt="3Axial Logo"
                 loading="lazy"
                 decoding="async"
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
               />
               <img
                 src="/footer-aisc.png"
                 alt="AISC Member"
                 loading="lazy"
                 decoding="async"
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
               />
               <img
                 src="/footer-nisd.png"
                 alt="NISD Member"
                 loading="lazy"
                 decoding="async"
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
               />
             </div>
             
@@ -106,7 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
           <div className="lg:col-span-2">
             <p className="label mb-5 text-[#0099ff] font-bold">Explore</p>
             <ul className="space-y-3 text-sm sm:text-base text-slate-300">
-              {['Home', 'About', 'Services', 'Projects', 'Drawings', 'Careers', 'Contact'].map((tab) => (
+              {['Home', 'About', 'Services', 'Projects', 'Drawings', 'Team', 'Careers', 'Contact'].map((tab) => (
                 <li key={tab}>
                   <button
                     onClick={() => {
@@ -142,14 +142,12 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
             
             {/* Direct Phone & Email */}
             <div className="space-y-3 text-sm sm:text-base text-slate-300">
-              <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#f47106] shrink-0" />
+              <div>
                 <a href="tel:+16506956923" className="hover:text-white transition-colors font-mono font-medium">
                   +1 (650) 695-6923
                 </a>
               </div>
-              <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#0099ff] shrink-0" />
+              <div>
                 <a href="mailto:info@3axialsteeldetail.com" className="hover:text-white transition-colors font-mono font-medium">
                   info@3axialsteeldetail.com
                 </a>
@@ -158,14 +156,11 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
 
             {/* Bangalore HQ Address */}
             <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08] transition-all">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#0099ff] shrink-0 mt-1" />
-                <div className="space-y-1">
-                  <span className="text-xs font-mono font-bold text-[#0099ff] block">GLOBAL HQ (Bengaluru)</span>
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                    17B, 3rd floor, Tech Mahindra Road, Opp. Tata Power Gate No. 01, Electronic City Phase 2, Bengaluru, Karnataka - 560100, India
-                  </p>
-                </div>
+              <div className="space-y-1">
+                <span className="text-xs font-mono font-bold text-[#0099ff] block">GLOBAL HQ (Bengaluru)</span>
+                <p className="text-xs text-slate-300 leading-relaxed font-normal">
+                  17B, 3rd floor, Tech Mahindra Road, Opp. Tata Power Gate No. 01, Electronic City Phase 2, Bengaluru, Karnataka - 560100, India
+                </p>
               </div>
             </div>
 
@@ -177,17 +172,14 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
               className="group block p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#0099ff] transition-all"
               title="Open Coimbatore Branch in Google Maps"
             >
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#0099ff] shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-mono font-bold text-[#0099ff]">BRANCH OFFICE (Coimbatore)</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0099ff] transition-colors" />
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                    Door No 438 A, 1st Floor, Kamarajar Rd, Peelamedu, Lakshmipuram, Coimbatore, Tamil Nadu - 641004, India
-                  </p>
+              <div className="space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-mono font-bold text-[#0099ff]">BRANCH OFFICE (Coimbatore)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0099ff] transition-colors" />
                 </div>
+                <p className="text-xs text-slate-300 leading-relaxed font-normal">
+                  Door No 438 A, 1st Floor, Kamarajar Rd, Peelamedu, Lakshmipuram, Coimbatore, Tamil Nadu - 641004, India
+                </p>
               </div>
             </a>
 
@@ -199,17 +191,14 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
               className="group block p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#f47106] transition-all"
               title="Open Austin USA Branch Office in Google Maps"
             >
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#f47106] shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-mono font-bold text-[#f47106]">USA BRANCH (Austin, TX)</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#f47106] transition-colors" />
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                    5900 BALCONES DR STE 100, AUSTIN, TX 78731
-                  </p>
+              <div className="space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-mono font-bold text-[#f47106]">USA BRANCH (Austin, TX)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#f47106] transition-colors" />
                 </div>
+                <p className="text-xs text-slate-300 leading-relaxed font-normal">
+                  5900 BALCONES DR STE 100, AUSTIN, TX 78731
+                </p>
               </div>
             </a>
           </div>
@@ -217,7 +206,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenEnquire }) =
         </div>
 
         {/* Bottom Legal / Timezone Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs sm:text-sm font-mono text-slate-400 border-t border-white/[0.08]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 pt-8 text-xs sm:text-sm font-mono text-slate-400 border-t border-white/[0.08] text-center sm:text-left">
           <p>© {new Date().getFullYear()} 3Axial Steel Detailing Services Pvt Ltd. All rights reserved.</p>
           <p className="tracking-widest uppercase text-slate-400">Bengaluru (HQ) · Coimbatore · Austin, TX · Global</p>
         </div>

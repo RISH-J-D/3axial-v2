@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { LanguageSelector } from './LanguageSelector';
 
 interface HeaderProps {
@@ -22,13 +22,16 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
 
   // Lock body scroll and listen for Escape key when mobile menu is open
   useEffect(() => {
-    document.documentElement.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    const prevOverflow = document.body.style.overflow;
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.documentElement.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
     };
   }, [mobileMenuOpen]);
@@ -47,14 +50,14 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
   return (
     <>
       <div
-        className={`w-full transition-all duration-300 border-b border-[#929da7]/35 bg-[#fdfdfe]/95 backdrop-blur-xl ${isScrolled ? 'py-3 sm:py-3.5 shadow-[0_6px_30px_rgba(0,0,0,0.08)]' : 'py-4 sm:py-5'
+        className={`w-full transition-all duration-300 border-b border-[#929da7]/35 bg-[#fdfdfe]/95 backdrop-blur-xl ${isScrolled ? 'py-2.5 sm:py-3 shadow-[0_6px_30px_rgba(0,0,0,0.08)]' : 'py-3 sm:py-3.5'
           }`}
       >
-        <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[112rem] mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3 xl:gap-4">
 
           {/* Brand Logo / Identity + Certified Badges (AISC First, then NISD) */}
           <div
-            className="flex items-center gap-2 sm:gap-3.5 cursor-pointer select-none shrink-0"
+            className="flex items-center gap-1.5 min-[400px]:gap-2 sm:gap-3.5 cursor-pointer select-none shrink-0"
             onClick={() => {
               setActiveTab('home');
               setMobileMenuOpen(false);
@@ -63,26 +66,26 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
             <img
               src="https://www.3axialsteeldetail.com/wp-content/uploads/2025/06/3axial-logo.png"
               alt="3Axial Steel Detailing"
-              className="h-8 sm:h-10 md:h-12 w-auto object-contain transition-all"
+              className="h-7 min-[360px]:h-8 min-[420px]:h-9 sm:h-12 lg:h-12 xl:h-14 2xl:h-16 w-auto object-contain transition-all"
             />
-            <div className="h-7 sm:h-8 w-px bg-[#929da7]/40 hidden sm:block" />
+            <div className="h-5 sm:h-9 w-px bg-[#929da7]/40 shrink-0" />
             <img
               src="/aisc-badge.png"
               alt="American Institute of Steel Construction"
               title="AISC Member"
-              className="hidden sm:block h-8 sm:h-10 md:h-12 w-auto object-contain hover:scale-105 transition-transform"
+              className="h-7 min-[360px]:h-7.5 min-[420px]:h-8.5 sm:h-11 lg:h-11 xl:h-13 2xl:h-14 w-auto object-contain shrink-0 hover:scale-105 transition-transform"
             />
-            <div className="h-7 sm:h-8 w-px bg-[#929da7]/40 hidden sm:block" />
+            <div className="h-5 sm:h-9 w-px bg-[#929da7]/40 shrink-0" />
             <img
               src="/nisd-badge.png"
               alt="National Institute of Steel Detailing"
               title="NISD Member"
-              className="hidden sm:block h-8 sm:h-10 md:h-12 w-auto object-contain hover:scale-105 transition-transform"
+              className="h-7 min-[360px]:h-7.5 min-[420px]:h-8.5 sm:h-11 lg:h-11 xl:h-13 2xl:h-14 w-auto object-contain shrink-0 hover:scale-105 transition-transform"
             />
           </div>
 
-          {/* Desktop Navigation (Enlarged, crisp text links with active indicator dot) */}
-          <nav aria-label="Main Navigation" className="hidden xl:flex items-center gap-1.5">
+          {/* Desktop Navigation (Fits cleanly from 1024px small laptops up to 4K TVs) */}
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5">
             {navItems.map(item => {
               const isActive = activeTab === item.id;
               return (
@@ -90,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative px-4 py-2.5 text-base lg:text-[1.0625rem] font-sans font-semibold transition-colors duration-200 tracking-normal ${isActive ? 'text-[#0099ff]' : 'text-slate-800 hover:text-[#0099ff]'
+                  className={`relative px-2.5 xl:px-3.5 2xl:px-4 py-2.5 text-sm xl:text-[15px] 2xl:text-[1.0625rem] font-sans font-semibold transition-colors duration-200 tracking-normal whitespace-nowrap ${isActive ? 'text-[#0099ff]' : 'text-slate-800 hover:text-[#0099ff]'
                     }`}
                 >
                   <span>{item.label}</span>
@@ -107,31 +110,30 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <a
               href="tel:+16506956923"
-              className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-base font-mono font-semibold text-slate-800 bg-white border border-[#929da7]/45 hover:border-[#0099ff] hover:text-[#0099ff] transition-colors shadow-xs"
+              className="hidden xl:inline-flex items-center px-4 2xl:px-5 py-2.5 2xl:py-3 rounded-full text-sm 2xl:text-base font-mono font-semibold text-slate-800 bg-white border border-[#929da7]/45 hover:border-[#0099ff] hover:text-[#0099ff] transition-colors shadow-xs whitespace-nowrap"
               title="Call Senior Estimation Desk"
             >
-              <Phone className="w-4 h-4 text-[#e8250e]" />
               <span>+1 (650) 695-6923</span>
             </a>
 
             <button
               onClick={onOpenEnquire}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-4.5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-base font-sans font-bold tracking-wide text-white bg-[#f47106] hover:bg-[#dc6000] transition-all shadow-sm active:scale-[0.98]"
+              className="inline-flex items-center gap-1 sm:gap-2 px-2.5 min-[380px]:px-3.5 sm:px-5 xl:px-7 py-2 sm:py-3 rounded-full text-[11px] min-[380px]:text-xs sm:text-sm xl:text-base font-sans font-bold tracking-wide text-white bg-[#f47106] hover:bg-[#dc6000] transition-all shadow-sm active:scale-[0.98] whitespace-nowrap"
             >
               <span>Get Quote</span>
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ArrowUpRight className="w-3 h-3 min-[380px]:w-3.5 min-[380px]:h-3.5 sm:w-4 sm:h-4" />
             </button>
 
-            {/* Mobile Menu Hamburger */}
+            {/* Mobile Menu Hamburger (< lg) */}
             <button
               type="button"
               aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#929da7]/40 bg-white text-slate-800 transition-colors hover:border-[#0099ff]"
+              className="lg:hidden relative flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#929da7]/40 bg-white text-slate-800 transition-colors hover:border-[#0099ff]"
             >
               <span className="relative block h-3 w-5">
                 <span
@@ -157,7 +159,8 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="xl:hidden absolute top-full left-0 right-0 bg-[#fdfdfe] border-b border-[#929da7]/35 shadow-2xl z-40 p-5 sm:p-6 max-h-[calc(100dvh-96px)] overflow-y-auto"
+            style={{ maxHeight: 'calc(100dvh - var(--header-offset, 96px))' }}
+            className="lg:hidden absolute top-full left-0 right-0 bg-[#fdfdfe] border-b border-[#929da7]/35 shadow-2xl z-40 p-5 sm:p-6 overflow-y-auto overscroll-contain"
           >
             <div className="flex flex-col gap-2">
               {navItems.map(item => {
@@ -186,9 +189,8 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
               <div className="pt-4 border-t border-[#929da7]/25 mt-2 flex flex-col gap-3">
                 <a
                   href="tel:+16506956923"
-                  className="flex items-center justify-center gap-2 py-3.5 rounded-full text-sm font-mono font-semibold text-slate-800 bg-slate-50 border border-[#929da7]/40"
+                  className="flex items-center justify-center py-3.5 rounded-full text-sm font-mono font-semibold text-slate-800 bg-slate-50 border border-[#929da7]/40"
                 >
-                  <Phone className="w-4 h-4 text-[#e8250e]" />
                   <span>+1 (650) 695-6923</span>
                 </a>
                 <button

@@ -25,19 +25,17 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         onNavigateHome={onNavigateHome}
       />
 
-      <div className="min-h-[calc(100vh-280px)] flex flex-col justify-between">
-        {/* The Project Showcase Deck: Positioned cleanly with a generous gap below the header */}
-        <div className="section pt-12 sm:pt-18 pb-10 sm:pb-14">
+      <div className="flex flex-col">
+        {/* The Project Showcase Deck */}
+        <div className="pt-6 sm:pt-10 pb-4 sm:pb-6">
           <ProjectsScrollStack onOpenEnquire={onOpenEnquire} />
         </div>
 
         {/* Arc Wave 3D Carousel: Upcoming Fabrication & Tender Models Pipeline */}
-        <div className="section py-6">
-          <ArcWaveCarousel onOpenEnquire={onOpenEnquire} />
-        </div>
+        <ArcWaveCarousel onOpenEnquire={onOpenEnquire} />
 
         {/* Project Inquiry Banner at the bottom */}
-        <div className="section pt-4 pb-16">
+        <div className="pt-4 pb-10 sm:pb-12">
           <div className="shell">
             <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="space-y-1.5">
