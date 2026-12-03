@@ -2,6 +2,7 @@ import React from 'react';
 import { PageHeader } from './PageHeader';
 import { TeamSection } from './TeamSection';
 import { Backdrop } from './Backdrop';
+import { ScrollReveal } from './ScrollReveal';
 
 interface TeamPageProps {
   onNavigateHome: () => void;
@@ -25,22 +26,22 @@ export const TeamPage: React.FC<TeamPageProps> = ({
       <div className="py-8 sm:py-10">
         <div className="shell">
           <div className="bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-2">
+            <ScrollReveal delay={0} className="space-y-2">
               <span className="display-sm text-2xl font-display font-medium text-slate-900 block">120+ In-House Detailers</span>
               <p className="text-xs text-slate-600 leading-relaxed">Tekla certified structural detailers operating in synchronized project pods with dedicated leads.</p>
-            </div>
-            <div className="space-y-2">
+            </ScrollReveal>
+            <ScrollReveal delay={0.06} className="space-y-2">
               <span className="display-sm text-2xl font-display font-medium text-slate-900 block">15+ Years Avg. Experience</span>
               <p className="text-xs text-slate-600 leading-relaxed">Senior project managers with deep background in US, Canadian, and European structural erection.</p>
-            </div>
-            <div className="space-y-2">
+            </ScrollReveal>
+            <ScrollReveal delay={0.12} className="space-y-2">
               <span className="display-sm text-2xl font-display font-medium text-slate-900 block">Dual-Shift Production</span>
               <p className="text-xs text-slate-600 leading-relaxed">24/7 overlap coverage across US Eastern, Central, Mountain, and Pacific working hours.</p>
-            </div>
-            <div className="space-y-2">
+            </ScrollReveal>
+            <ScrollReveal delay={0.18} className="space-y-2">
               <span className="display-sm text-2xl font-display font-medium text-slate-900 block">Zero-Clash QA Standard</span>
               <p className="text-xs text-slate-600 leading-relaxed">Three-tier model validation and connection verification before releasing shop fabrication packages.</p>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

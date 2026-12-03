@@ -1,4 +1,5 @@
 import React from 'react';
+import { ScrollReveal } from './ScrollReveal';
 
 interface StatsSectionProps {
   flush?: boolean;
@@ -31,8 +32,9 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ flush = false }) => 
   const grid = (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
       {stats.map((item, index) => (
-        <div
+        <ScrollReveal
           key={index}
+          delay={index * 0.12}
           className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs hover:border-[#0099ff] transition-all border-t-4 ${
             index % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
           }`}
@@ -50,7 +52,7 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ flush = false }) => 
           <p className="text-xs text-slate-600 leading-relaxed">
             {item.desc}
           </p>
-        </div>
+        </ScrollReveal>
       ))}
     </div>
   );

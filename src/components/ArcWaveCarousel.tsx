@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { stepCardOnWheel } from '../utils/cardWheelNav';
+import { ScrollReveal } from './ScrollReveal';
 
 export interface UpcomingProject {
   id: string;
@@ -652,8 +653,8 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
         maxIdx: itemCount - 1,
         lastWheelTime: lastWheelStepRef,
         lastEdgeTime: lastWheelEdgeRef,
-        stepCooldownMs: 260,
-        edgeSettleMs: 420,
+        stepCooldownMs: 220,
+        edgeSettleMs: 120,
         onStep: (nextIdx) => {
           const dir = nextIdx > currentPassIdx ? 1 : -1;
           wheelPassIdxRef.current = nextIdx;
@@ -675,20 +676,24 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
       <div className="shell mb-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-slate-200/80">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f47106]/10 text-[#f47106] text-xs font-mono font-bold tracking-wider uppercase mb-3">
+            <ScrollReveal delay={0} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f47106]/10 text-[#f47106] text-xs font-mono font-bold tracking-wider uppercase mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-[#f47106]" />
               <span>Upcoming Fabrication &amp; Tender Models</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
-              Upcoming Projects Pipeline<span className="text-[#0099ff]">.</span>
-            </h2>
-            <p className="text-slate-600 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
-              Explore 3D structural models currently in pre-bid estimation, advance bill of materials (ABM), and fabrication detailing across North America.
-            </p>
+            </ScrollReveal>
+            <ScrollReveal delay={0.05}>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
+                Upcoming Projects Pipeline<span className="text-[#0099ff]">.</span>
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.1}>
+              <p className="text-slate-600 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
+                Explore 3D structural models currently in pre-bid estimation, advance bill of materials (ABM), and fabrication detailing across North America.
+              </p>
+            </ScrollReveal>
           </div>
 
           {/* Navigation Controls */}
-          <div className="flex items-center gap-3 self-start md:self-end">
+          <ScrollReveal delay={0.1} className="flex items-center gap-3 self-start md:self-end">
             <button
               onClick={() => step(-1)}
               aria-label="Previous model"
@@ -703,11 +708,12 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
             >
               <ChevronRight className="w-5 h-5" />
             </button>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
 
       {/* 3D Arc Wave Carousel Stage */}
+      <ScrollReveal delay={0.08}>
       <div
         ref={containerRef}
         role="region"
@@ -784,6 +790,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
                 alt={project.title}
                 draggable={false}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover block select-none pointer-events-none transform transition-transform duration-700 ease-out group-hover:scale-105"
               />
 
@@ -851,6 +858,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </div>
   );
 };

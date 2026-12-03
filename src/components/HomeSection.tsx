@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { HeroVideoBanner } from './HeroVideoBanner';
 import { Backdrop } from './Backdrop';
 import { GlobalDeliveryMap } from './GlobalDeliveryMap';
 import { FramerCardDeck, type DeckCardItem } from './FramerCardDeck';
 import { FocusReasonsDeck, type ReasonItem } from './FocusReasonsDeck';
+import { ScrollReveal } from './ScrollReveal';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -273,30 +273,32 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       <section className="pt-8 sm:pt-12 pb-0 bg-[#fdfdfe]/40 backdrop-blur-[1px]">
         <div className="shell">
           <div className="max-w-5xl mx-auto text-center space-y-6">
-            <p className="eyebrow">
-              About 3 Axial
-            </p>
+            <ScrollReveal delay={0}>
+              <p className="eyebrow">
+                About 3 Axial
+              </p>
+            </ScrollReveal>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="display-lg text-slate-900"
-            >
-              A detailing partner built on shop-floor experience<span className="text-[#0099ff]">.</span>
-            </motion.h2>
+            <ScrollReveal delay={0.06}>
+              <h2 className="display-lg text-slate-900">
+                A detailing partner built on shop-floor experience<span className="text-[#0099ff]">.</span>
+              </h2>
+            </ScrollReveal>
 
             <div className="space-y-6 max-w-4xl mx-auto text-slate-700 text-base sm:text-lg md:text-xl leading-relaxed text-left sm:text-center font-normal">
-              <p>
-                <strong className="text-slate-950 font-bold">3Axial Steel Detailing Services Pvt Ltd</strong> is a premier steel detailing firm headquartered in Bengaluru, with engineering branch operations in Coimbatore and Austin, Texas (USA), delivering code-compliant steel detailing across North America, Europe and Australia. Across more than 1200 projects, we have worked in every construction segment — industrial, commercial, residential, infrastructure, stadia and power plants.
-              </p>
-              <p>
-                Founded in 2018 by professionals with hands-on experience in structural and mechanical steel design and fabrication, many of our core team began their careers on the shop floor and in the field. That practical background, combined with strong engineering acumen, lets us bridge the gap between design and execution.
-              </p>
+              <ScrollReveal delay={0.1}>
+                <p>
+                  <strong className="text-slate-950 font-bold">3Axial Steel Detailing Services Pvt Ltd</strong> is a premier steel detailing firm headquartered in Bengaluru, with engineering branch operations in Coimbatore and Austin, Texas (USA), delivering code-compliant steel detailing across North America, Europe and Australia. Across more than 1200 projects, we have worked in every construction segment — industrial, commercial, residential, infrastructure, stadia and power plants.
+                </p>
+              </ScrollReveal>
+              <ScrollReveal delay={0.15}>
+                <p>
+                  Founded in 2018 by professionals with hands-on experience in structural and mechanical steel design and fabrication, many of our core team began their careers on the shop floor and in the field. That practical background, combined with strong engineering acumen, lets us bridge the gap between design and execution.
+                </p>
+              </ScrollReveal>
             </div>
 
-            <div className="pt-4">
+            <ScrollReveal delay={0.2} className="pt-4">
               <button
                 onClick={() => onNavigateTab('about')}
                 className="btn btn-secondary shadow-md px-8 py-4 text-base font-bold"
@@ -304,12 +306,12 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                 <span>More about the company</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
 
         {/* Edge-to-Edge Continuous Scrolling Ticker (Designed Exactly Like Image 2) */}
-        <div className="w-full mt-8 sm:mt-10 bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-4 overflow-hidden marquee-wrap">
+        <ScrollReveal className="w-full mt-8 sm:mt-10 bg-slate-950/95 backdrop-blur-md border-y border-[#929da7]/30 py-4 overflow-hidden marquee-wrap">
           <div className="animate-marquee-ltr flex items-center gap-12 pr-12 whitespace-nowrap">
             {[
               { label: 'AISC Licensed Partner', color: '#1270F9' },
@@ -342,7 +344,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
               </span>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 3. Strategic Vision & Mission (Right below About 3 Axial & above Stats/Highlights) */}
@@ -350,7 +352,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         <div className="shell">
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
             {/* Our Vision Card */}
-            <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm overflow-hidden flex flex-col hover:border-[#0099ff] transition-all">
+            <ScrollReveal delay={0} className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm overflow-hidden flex flex-col hover:border-[#0099ff] transition-all">
               <div className="relative w-full h-56 sm:h-68 overflow-hidden bg-[#fdfdfe]">
                 <img
                   src="/vision.jpg"
@@ -376,10 +378,10 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   </p>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Our Mission Card */}
-            <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm overflow-hidden flex flex-col hover:border-[#f47106] transition-all">
+            <ScrollReveal delay={0.12} className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm overflow-hidden flex flex-col hover:border-[#f47106] transition-all">
               <div className="relative w-full h-56 sm:h-68 overflow-hidden bg-[#fdfdfe]">
                 <img
                   src="/mission.jpg"
@@ -405,7 +407,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   </p>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -415,31 +417,31 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         <div className="shell">
           {/* 4 Key Numerical Stats with Generous Size */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-8 max-w-6xl mx-auto text-center">
-            <div className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
+            <ScrollReveal delay={0} className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
               <span className="display-md block text-[#0099ff] font-bold text-3xl sm:text-5xl">9+</span>
               <span className="label block mt-2 sm:mt-3 text-slate-800 font-bold text-xs sm:text-base">Years of experience</span>
-            </div>
+            </ScrollReveal>
 
-            <div className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
+            <ScrollReveal delay={0.12} className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
               <span className="display-md block text-[#f47106] font-bold text-3xl sm:text-5xl">1200+</span>
               <span className="label block mt-2 sm:mt-3 text-slate-800 font-bold text-xs sm:text-base">Projects delivered</span>
-            </div>
+            </ScrollReveal>
 
-            <div className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
+            <ScrollReveal delay={0.24} className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm hover:border-[#0099ff] transition-all">
               <span className="display-md block text-[#0099ff] font-bold text-3xl sm:text-5xl">5+</span>
               <span className="label block mt-2 sm:mt-3 text-slate-800 font-bold text-xs sm:text-base">Countries served</span>
-            </div>
+            </ScrollReveal>
 
-            <div className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
+            <ScrollReveal delay={0.36} className="p-4 sm:p-7 lg:p-9 rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm hover:border-[#f47106] transition-all">
               <span className="display-md block text-[#f47106] font-bold text-3xl sm:text-5xl">30+</span>
               <span className="label block mt-2 sm:mt-3 text-slate-800 font-bold text-xs sm:text-base">Long-term clients</span>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Engineering Integrity & Certified Quality Assurance Highlights */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto mt-8 sm:mt-10">
             {/* Pillar 1: Licensed Connection Design & PE/SE Stamping */}
-            <div className="p-6 sm:p-8 lg:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#1270F9] shadow-sm hover:border-[#1270F9] transition-all flex flex-col justify-between text-left">
+            <ScrollReveal delay={0} className="p-6 sm:p-8 lg:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#1270F9] shadow-sm hover:border-[#1270F9] transition-all flex flex-col justify-between text-left">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold px-3 py-1 rounded-md bg-[#1270F9]/10 text-[#1270F9] border border-[#1270F9]/20">
@@ -476,10 +478,10 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                 <span className="font-mono text-xs font-bold text-slate-600">Verification Engines</span>
                 <span className="font-mono text-xs font-bold text-[#1270F9]">IDEA StatiCa · ADSC · RAM</span>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Pillar 2: 3-Tier Zero-Rework Quality Assurance (QA/QC) */}
-            <div className="p-6 sm:p-8 lg:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#28A44A] shadow-sm hover:border-[#28A44A] transition-all flex flex-col justify-between text-left">
+            <ScrollReveal delay={0.12} className="p-6 sm:p-8 lg:p-9 rounded-3xl bg-white border border-[#929da7]/35 border-t-4 border-t-[#28A44A] shadow-sm hover:border-[#28A44A] transition-all flex flex-col justify-between text-left">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold px-3 py-1 rounded-md bg-[#28A44A]/10 text-[#28A44A] border border-[#28A44A]/20">
@@ -516,7 +518,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                 <span className="font-mono text-xs font-bold text-slate-600">Quality Track Record</span>
                 <span className="font-mono text-xs font-bold text-[#28A44A]">0% Shop Floor Rework</span>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -526,21 +528,27 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
         <div className="mx-auto w-full max-w-[104rem] px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 max-w-[100rem] mx-auto">
             <div>
-              <p className="eyebrow mb-2">
-                What We Detail
-              </p>
-              <h2 className="font-display font-extrabold text-slate-900 text-2xl sm:text-3xl md:text-[34px] leading-tight">
-                Structural and miscellaneous steel, across every sector<span className="text-[#0099ff]">.</span>
-              </h2>
+              <ScrollReveal delay={0}>
+                <p className="eyebrow mb-2">
+                  What We Detail
+                </p>
+              </ScrollReveal>
+              <ScrollReveal delay={0.06}>
+                <h2 className="font-display font-extrabold text-slate-900 text-2xl sm:text-3xl md:text-[34px] leading-tight">
+                  Structural and miscellaneous steel, across every sector<span className="text-[#0099ff]">.</span>
+                </h2>
+              </ScrollReveal>
             </div>
 
-            <button
-              onClick={() => onNavigateTab('services')}
-              className="btn btn-accent px-6 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-bold shadow-md hover:scale-105 transition-all whitespace-nowrap self-start sm:self-auto inline-flex items-center gap-2.5"
-            >
-              <span>All Services</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <ScrollReveal delay={0.1}>
+              <button
+                onClick={() => onNavigateTab('services')}
+                className="btn btn-accent px-6 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-bold shadow-md hover:scale-105 transition-all whitespace-nowrap self-start sm:self-auto inline-flex items-center gap-2.5"
+              >
+                <span>All Services</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </ScrollReveal>
           </div>
 
           {/* Single-Line Evenly Distributed 3D Hover-Flip Cards with Single Centered Action Button Below */}
@@ -554,14 +562,16 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       {/* 5. Why 3 Axial? (6 Core Commitments) - Interactive 3D Depth Focus Carousel */}
       <section className="scroll-mt-32 py-8 sm:py-12 border-b border-[#929da7]/30 bg-transparent overflow-hidden">
         <div className="shell space-y-4 sm:space-y-6">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
+          <ScrollReveal className="text-center max-w-3xl mx-auto space-y-3">
             <h2 className="font-display font-extrabold text-slate-900 text-3xl sm:text-4xl md:text-[40px] leading-tight">
               Why 3 Axial<span className="text-[#f47106]">.</span>
             </h2>
-          </div>
+          </ScrollReveal>
 
           {/* Interactive Depth-Focus Carousel with Center Full-Sharp Focus & Progressive Blur */}
-          <FocusReasonsDeck items={whyReasons} />
+          <ScrollReveal delay={0.08}>
+            <FocusReasonsDeck items={whyReasons} />
+          </ScrollReveal>
         </div>
       </section>
 
@@ -571,56 +581,66 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
           <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 sm:gap-14">
             {/* Left Title & Eyebrow */}
             <div className="lg:max-w-md w-full space-y-4">
-              <div className="flex items-center gap-3">
+              <ScrollReveal delay={0} className="flex items-center gap-3">
                 <span className="w-8 h-[3px] bg-[#f47106]" />
                 <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] font-bold text-emerald-800">
                   LICENSED SOFTWARE
                 </span>
-              </div>
-              <h3 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 leading-tight">
-                Working natively in the platforms your team{' '}
-                <span className="italic font-serif text-emerald-800">already uses.</span>
-              </h3>
+              </ScrollReveal>
+              <ScrollReveal delay={0.07}>
+                <h3 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 leading-tight">
+                  Working natively in the platforms your team{' '}
+                  <span className="italic font-serif text-emerald-800">already uses.</span>
+                </h3>
+              </ScrollReveal>
             </div>
 
             {/* Right Software Logos Box with Dividers */}
             <div className="w-full lg:flex-1 bg-white border border-[#929da7]/40 rounded-3xl p-6 sm:p-8 shadow-sm">
               <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#929da7]/25 items-center">
                 {/* Tekla */}
-                <div className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
+                <ScrollReveal delay={0} className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-tekla.png"
                     alt="Tekla Structures"
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-16 sm:max-h-20 max-w-full w-auto object-contain"
                   />
-                </div>
+                </ScrollReveal>
 
                 {/* SDS2 */}
-                <div className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
+                <ScrollReveal delay={0.06} className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-sds2.png"
                     alt="SDS2 by ALLPLAN"
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-16 sm:max-h-20 max-w-full w-auto object-contain"
                   />
-                </div>
+                </ScrollReveal>
 
                 {/* Bluebeam */}
-                <div className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
+                <ScrollReveal delay={0.12} className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-bluebeam.png"
                     alt="Bluebeam Revu"
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-16 sm:max-h-20 max-w-full w-auto object-contain"
                   />
-                </div>
+                </ScrollReveal>
 
                 {/* AutoCAD */}
-                <div className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
+                <ScrollReveal delay={0.18} className="flex items-center justify-center p-4 sm:p-5 h-28 sm:h-32 hover:opacity-90 transition-opacity">
                   <img
                     src="/software-autocad.png"
                     alt="Autodesk AutoCAD"
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-16 sm:max-h-20 max-w-full w-auto object-contain"
                   />
-                </div>
+                </ScrollReveal>
               </div>
             </div>
           </div>
@@ -634,18 +654,23 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
       <section className="section border-b border-[#929da7]/30 bg-[#fdfdfe]/35 scroll-mt-28">
         <div className="shell space-y-6">
           <div className="text-center space-y-2.5">
-            <p className="eyebrow">
-              Client Perspectives
-            </p>
-            <h2 className="display-lg text-slate-900">
-              What our clients say about partnering with 3 Axial<span className="text-[#0099ff]">.</span>
-            </h2>
+            <ScrollReveal delay={0}>
+              <p className="eyebrow">
+                Client Perspectives
+              </p>
+            </ScrollReveal>
+            <ScrollReveal delay={0.06}>
+              <h2 className="display-lg text-slate-900">
+                What our clients say about partnering with 3 Axial<span className="text-[#0099ff]">.</span>
+              </h2>
+            </ScrollReveal>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto pt-2">
             {testimonials.map((t, idx) => (
-              <div
+              <ScrollReveal
                 key={idx}
+                delay={idx * 0.12}
                 className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 p-6 sm:p-8 lg:p-11 flex flex-col justify-between shadow-sm hover:border-[#0099ff] transition-all border-t-4 border-t-[#0099ff]"
               >
                 <p className="font-sans text-lg sm:text-xl text-slate-800 leading-relaxed font-normal mb-8">
@@ -663,7 +688,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                     </p>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -675,20 +700,26 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             {/* Left Info & Brochure Download */}
             <div className="lg:col-span-6 space-y-6 sm:space-y-8">
-              <p className="eyebrow">
-                Enquire
-              </p>
+              <ScrollReveal delay={0}>
+                <p className="eyebrow">
+                  Enquire
+                </p>
+              </ScrollReveal>
 
-              <h2 className="display-lg text-slate-900">
-                Tell us about your project<span className="text-[#0099ff]">.</span>
-              </h2>
+              <ScrollReveal delay={0.05}>
+                <h2 className="display-lg text-slate-900">
+                  Tell us about your project<span className="text-[#0099ff]">.</span>
+                </h2>
+              </ScrollReveal>
 
-              <p className="text-slate-700 text-base sm:text-lg md:text-xl leading-relaxed">
-                Submit an inquiry to speak directly with an engineering lead about scope, timelines and estimation.
-              </p>
+              <ScrollReveal delay={0.1}>
+                <p className="text-slate-700 text-base sm:text-lg md:text-xl leading-relaxed">
+                  Submit an inquiry to speak directly with an engineering lead about scope, timelines and estimation.
+                </p>
+              </ScrollReveal>
 
               <div className="space-y-3 pt-2">
-                <div>
+                <ScrollReveal delay={0.04}>
                   <a
                     href="tel:+16506956923"
                     className="inline-flex items-center gap-3 text-base sm:text-lg font-mono font-bold text-slate-900 hover:text-[#0099ff] transition-colors"
@@ -696,9 +727,9 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                     <span className="text-xs uppercase tracking-widest text-[#f47106] font-extrabold">TEL</span>
                     <span>+1 (650) 695-6923</span>
                   </a>
-                </div>
+                </ScrollReveal>
 
-                <div>
+                <ScrollReveal delay={0.08}>
                   <a
                     href="mailto:info@3axialsteeldetail.com"
                     className="inline-flex items-center gap-3 text-base sm:text-lg font-mono font-bold text-slate-900 hover:text-[#0099ff] transition-colors"
@@ -706,70 +737,76 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                     <span className="text-xs uppercase tracking-widest text-[#0099ff] font-extrabold">EMAIL</span>
                     <span>info@3axialsteeldetail.com</span>
                   </a>
-                </div>
+                </ScrollReveal>
               </div>
 
               {/* Global HQ and Branch Offices */}
               <div className="space-y-3 pt-2">
                 {/* Global HQ (Bengaluru) (Clickable Map Link) */}
-                <a
-                  href="https://maps.app.goo.gl/iiVEUYgx1TT73sG36"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-[#0099ff] transition-all shadow-xs border-l-4 border-l-[#0099ff]"
-                  title="Open Bengaluru HQ in Google Maps"
-                >
-                  <div className="text-xs sm:text-sm text-slate-700">
-                    <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-[#0099ff] transition-colors">
-                      <span>Global HQ (Bengaluru)</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#0099ff]" />
+                <ScrollReveal delay={0}>
+                  <a
+                    href="https://maps.app.goo.gl/iiVEUYgx1TT73sG36"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-[#0099ff] transition-all shadow-xs border-l-4 border-l-[#0099ff]"
+                    title="Open Bengaluru HQ in Google Maps"
+                  >
+                    <div className="text-xs sm:text-sm text-slate-700">
+                      <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-[#0099ff] transition-colors">
+                        <span>Global HQ (Bengaluru)</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#0099ff]" />
+                      </div>
+                      <p className="text-slate-600 text-xs mt-0.5 leading-relaxed font-normal">
+                        17B, 3rd floor, Tech Mahindra Road, Opp. Tata Power Gate No. 01, Electronic City Phase 2, Bengaluru, Karnataka - 560100
+                      </p>
                     </div>
-                    <p className="text-slate-600 text-xs mt-0.5 leading-relaxed font-normal">
-                      17B, 3rd floor, Tech Mahindra Road, Opp. Tata Power Gate No. 01, Electronic City Phase 2, Bengaluru, Karnataka - 560100
-                    </p>
-                  </div>
-                </a>
+                  </a>
+                </ScrollReveal>
 
                 {/* Coimbatore Branch (Clickable Map Link) */}
-                <a
-                  href="https://maps.app.goo.gl/gKHvPtPitJQvQEdZ9?g_st=aw"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-emerald-600 transition-all shadow-xs border-l-4 border-l-emerald-600"
-                  title="Open Coimbatore Branch in Google Maps"
-                >
-                  <div className="text-xs sm:text-sm text-slate-700">
-                    <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
-                      <span>Branch Office (Coimbatore)</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-emerald-600" />
+                <ScrollReveal delay={0.06}>
+                  <a
+                    href="https://maps.app.goo.gl/gKHvPtPitJQvQEdZ9?g_st=aw"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-emerald-600 transition-all shadow-xs border-l-4 border-l-emerald-600"
+                    title="Open Coimbatore Branch in Google Maps"
+                  >
+                    <div className="text-xs sm:text-sm text-slate-700">
+                      <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+                        <span>Branch Office (Coimbatore)</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-emerald-600" />
+                      </div>
+                      <p className="text-slate-600 text-xs mt-0.5 leading-relaxed font-normal">
+                        Door No 438 A, 1st Floor, Kamarajar Rd, Peelamedu, Lakshmipuram, Coimbatore, Tamil Nadu - 641004
+                      </p>
                     </div>
-                    <p className="text-slate-600 text-xs mt-0.5 leading-relaxed font-normal">
-                      Door No 438 A, 1st Floor, Kamarajar Rd, Peelamedu, Lakshmipuram, Coimbatore, Tamil Nadu - 641004
-                    </p>
-                  </div>
-                </a>
+                  </a>
+                </ScrollReveal>
 
                 {/* USA Branch (Clickable Map Link) */}
-                <a
-                  href="https://maps.app.goo.gl/QZQ683EXPvxZHiecA"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-[#f47106] transition-all shadow-xs border-l-4 border-l-[#f47106]"
-                  title="Open Austin USA Branch in Google Maps"
-                >
-                  <div className="text-xs sm:text-sm text-slate-700">
-                    <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-[#f47106] transition-colors">
-                      <span>USA Branch (Austin, Texas)</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#f47106]" />
+                <ScrollReveal delay={0.12}>
+                  <a
+                    href="https://maps.app.goo.gl/QZQ683EXPvxZHiecA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block p-3.5 rounded-2xl bg-white border border-[#929da7]/35 hover:border-[#f47106] transition-all shadow-xs border-l-4 border-l-[#f47106]"
+                    title="Open Austin USA Branch in Google Maps"
+                  >
+                    <div className="text-xs sm:text-sm text-slate-700">
+                      <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 group-hover:text-[#f47106] transition-colors">
+                        <span>USA Branch (Austin, Texas)</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#f47106]" />
+                      </div>
+                      <p className="text-slate-600 text-xs mt-0.5 leading-relaxed font-normal">
+                        5900 BALCONES DR STE 100, AUSTIN, TX 78731
+                      </p>
                     </div>
-                    <p className="text-slate-600 text-xs mt-0.5 leading-relaxed font-normal">
-                      5900 BALCONES DR STE 100, AUSTIN, TX 78731
-                    </p>
-                  </div>
-                </a>
+                  </a>
+                </ScrollReveal>
               </div>
 
-              <div className="pt-2">
+              <ScrollReveal delay={0.12} className="pt-2">
                 <button
                   onClick={handleDownloadBrochure}
                   className="btn btn-ghost px-7 py-4 text-base font-bold"
@@ -777,11 +814,11 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   <span>Download Company Brochure</span>
                   <ArrowUpRight className="w-4 h-4 text-[#0099ff]" />
                 </button>
-              </div>
+              </ScrollReveal>
             </div>
 
             {/* Right Interactive Form */}
-            <div className="lg:col-span-6">
+            <ScrollReveal delay={0.12} className="lg:col-span-6">
               <div className="bg-[#fdfdfe] border border-[#929da7]/45 rounded-3xl p-6 sm:p-8 lg:p-11 shadow-sm">
                 {formSubmitted ? (
                   <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-8 rounded-2xl text-center space-y-3">
@@ -847,7 +884,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
                   </form>
                 )}
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -859,19 +896,25 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
           className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_50%,rgba(0,153,255,0.22),transparent_70%)] pointer-events-none" 
         />
         <div className="shell relative z-10 text-center max-w-4xl mx-auto space-y-5">
-          <p className="inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono font-bold tracking-widest text-[#0099ff] bg-[#0099ff]/15 border border-[#0099ff]/40 shadow-xs">
-            Have drawings ready for estimation?
-          </p>
+          <ScrollReveal delay={0}>
+            <p className="inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono font-bold tracking-widest text-[#0099ff] bg-[#0099ff]/15 border border-[#0099ff]/40 shadow-xs">
+              Have drawings ready for estimation?
+            </p>
+          </ScrollReveal>
 
-          <h2 className="display-lg text-white">
-            Let’s talk scope<span className="text-[#0099ff]">.</span>
-          </h2>
+          <ScrollReveal delay={0.06}>
+            <h2 className="display-lg text-white">
+              Let’s talk scope<span className="text-[#0099ff]">.</span>
+            </h2>
+          </ScrollReveal>
 
-          <p className="text-slate-200 text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed font-normal">
-            Share your general arrangements or structural drawings and we’ll provide a scope breakdown and estimation within 24 hours.
-          </p>
+          <ScrollReveal delay={0.1}>
+            <p className="text-slate-200 text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed font-normal">
+              Share your general arrangements or structural drawings and we’ll provide a scope breakdown and estimation within 24 hours.
+            </p>
+          </ScrollReveal>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 pt-4">
+          <ScrollReveal delay={0.14} className="flex flex-wrap items-center justify-center gap-5 pt-4">
             <button
               onClick={onOpenEnquire}
               className="btn btn-accent px-8 py-4 text-base font-bold shadow-2xl"
@@ -886,7 +929,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
               <span>Email Our Team</span>
               <ArrowRight className="w-4 h-4" />
             </a>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </Backdrop>

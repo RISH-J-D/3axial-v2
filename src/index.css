@@ -56,7 +56,6 @@
   html {
     background-color: var(--color-bg);
     color: var(--color-text-main);
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;

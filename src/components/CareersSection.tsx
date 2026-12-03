@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { JobOpening } from '../types';
 import { JOB_OPENINGS } from '../data/siteData';
+import { ScrollReveal } from './ScrollReveal';
 
 interface CareersSectionProps {
   onShowToast: (msg: string) => void;
@@ -27,25 +28,28 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onShowToast }) =
       <div className="shell">
         
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <p className="eyebrow mb-2">
-            Join 3 Axial Engineering
-          </p>
-          <h2 className="display-md">
-            Shape Global Steel Structures<span className="dot">.</span>
-          </h2>
-          <p className="lede text-sm mt-3">
-            Build your career with an enterprise team delivering world-class Tekla 3D modeling and connection design.
-          </p>
+          <ScrollReveal delay={0}>
+            <p className="eyebrow mb-2">
+              Join 3 Axial Engineering
+            </p>
+          </ScrollReveal>
+          <ScrollReveal delay={0.06}>
+            <h2 className="display-md">
+              Shape Global Steel Structures<span className="dot">.</span>
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={0.1}>
+            <p className="lede text-sm mt-3">
+              Build your career with an enterprise team delivering world-class Tekla 3D modeling and connection design.
+            </p>
+          </ScrollReveal>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {JOB_OPENINGS.map((job, idx) => (
-            <motion.div
+            <ScrollReveal
               key={job.id}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              viewport={{ once: true }}
+              delay={(idx % 2) * 0.14}
               className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xs hover:border-[#0099ff] transition-all flex flex-col justify-between border-t-4 ${
                 idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
               }`}
@@ -91,7 +95,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ onShowToast }) =
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-            </motion.div>
+            </ScrollReveal>
           ))}
         </div>
 

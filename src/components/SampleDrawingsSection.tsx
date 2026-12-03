@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight } from 'lucide-react';
 import type { SampleDrawing } from '../types';
 import { SAMPLE_DRAWINGS } from '../data/siteData';
+import { ScrollReveal } from './ScrollReveal';
 
 export const SampleDrawingsSection: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'shop' | 'ab' | 'structural' | 'misc'>('all');
@@ -30,19 +31,25 @@ export const SampleDrawingsSection: React.FC = () => {
     <div className="shell">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12">
-        <p className="eyebrow mb-2">
-          Technical Verification
-        </p>
-        <h2 className="display-md">
-          Sample Tekla Shop Drawings<span className="dot">.</span>
-        </h2>
-        <p className="lede text-sm mt-3">
-          Inspect sample erection plans, anchor bolt layouts, shop member details, and miscellaneous steel drawings crafted for international fabricators.
-        </p>
+        <ScrollReveal delay={0}>
+          <p className="eyebrow mb-2">
+            Technical Verification
+          </p>
+        </ScrollReveal>
+        <ScrollReveal delay={0.06}>
+          <h2 className="display-md">
+            Sample Tekla Shop Drawings<span className="dot">.</span>
+          </h2>
+        </ScrollReveal>
+        <ScrollReveal delay={0.1}>
+          <p className="lede text-sm mt-3">
+            Inspect sample erection plans, anchor bolt layouts, shop member details, and miscellaneous steel drawings crafted for international fabricators.
+          </p>
+        </ScrollReveal>
       </div>
 
       {/* Category Controls & Download Brochure Button */}
-      <div className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-4 sm:p-5 shadow-xs mb-10">
+      <ScrollReveal delay={0.08} className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-4 sm:p-5 shadow-xs mb-10">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             {[
@@ -80,18 +87,19 @@ export const SampleDrawingsSection: React.FC = () => {
             )}
           </button>
         </div>
-      </div>
+      </ScrollReveal>
 
       {/* Drawing Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {filteredDrawings.map((draw, idx) => (
-          <div
+          <ScrollReveal
             key={draw.id}
+            delay={(idx % 3) * 0.08}
             className={`group rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 shadow-xs overflow-hidden flex flex-col justify-between cursor-pointer hover:border-[#0099ff] transition-all border-t-4 ${
               idx % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
             }`}
-            onClick={() => setActiveDrawing(draw)}
           >
+            <div onClick={() => setActiveDrawing(draw)} className="h-full flex flex-col justify-between">
             <div>
               <div className="relative aspect-[16/11] overflow-hidden bg-slate-950">
                 <img
@@ -127,7 +135,8 @@ export const SampleDrawingsSection: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
+            </div>
+          </ScrollReveal>
         ))}
       </div>
 

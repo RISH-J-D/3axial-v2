@@ -3,6 +3,7 @@ import { PageHeader } from './PageHeader';
 import { ServicesSection } from './ServicesSection';
 import { StickySpiralStandards } from './StickySpiralStandards';
 import { Backdrop } from './Backdrop';
+import { ScrollReveal } from './ScrollReveal';
 import { ArrowUpRight } from 'lucide-react';
 
 interface ServicesPageProps {
@@ -60,35 +61,42 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             <div className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-8 sm:p-12 shadow-sm space-y-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#929da7]/25">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                  <ScrollReveal delay={0} className="flex flex-wrap items-center gap-2.5 mb-3">
                     <span className="font-mono text-xs sm:text-[13px] uppercase tracking-widest font-bold text-[#28A44A] px-3 py-1 rounded bg-[#28A44A]/10 border border-[#28A44A]/25">
                       Quality Control Architecture
                     </span>
                     <span className="font-mono text-xs sm:text-[13px] uppercase tracking-widest font-bold text-[#1270F9] px-3 py-1 rounded bg-[#1270F9]/10 border border-[#1270F9]/25">
                       PE / SE Stamped
                     </span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 leading-tight tracking-tight">
-                    3-Tier Quality Assurance<span className="text-[#28A44A]">.</span>
-                  </h2>
-                  <p className="text-slate-600 text-base sm:text-lg mt-2.5 max-w-3xl leading-relaxed">
-                    Every structural assembly drawing and calculation book undergoes rigorous three-stage independent auditing before issuance to guarantee 100% shop floor fit-up.
-                  </p>
+                  </ScrollReveal>
+                  <ScrollReveal delay={0.05}>
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 leading-tight tracking-tight">
+                      3-Tier Quality Assurance<span className="text-[#28A44A]">.</span>
+                    </h2>
+                  </ScrollReveal>
+                  <ScrollReveal delay={0.1}>
+                    <p className="text-slate-600 text-base sm:text-lg mt-2.5 max-w-3xl leading-relaxed">
+                      Every structural assembly drawing and calculation book undergoes rigorous three-stage independent auditing before issuance to guarantee 100% shop floor fit-up.
+                    </p>
+                  </ScrollReveal>
                 </div>
-                <button
-                  onClick={onOpenEnquire}
-                  className="btn btn-accent self-start shrink-0"
-                >
-                  <span>Request Quality Brief</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
+                <ScrollReveal delay={0.12} className="self-start shrink-0">
+                  <button
+                    onClick={onOpenEnquire}
+                    className="btn btn-accent"
+                  >
+                    <span>Request Quality Brief</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                </ScrollReveal>
               </div>
 
               {/* 3 Tiers Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {qualityTiers.map((t, idx) => (
-                  <div
+                  <ScrollReveal
                     key={idx}
+                    delay={idx * 0.08}
                     style={{ borderTopColor: t.color }}
                     className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 border-t-4 shadow-xs flex flex-col justify-between text-left space-y-5"
                   >
@@ -113,7 +121,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       <span className="text-slate-400">Standard</span>
                       <span style={{ color: t.color }}>{t.highlight}</span>
                     </div>
-                  </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>

@@ -178,8 +178,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
         lastWheelTime,
         lastEdgeTime,
         onStep: setActiveIndex,
-        stepCooldownMs: 360,
-        edgeSettleMs: 420,
+        stepCooldownMs: 260,
+        edgeSettleMs: 120,
       });
     };
 

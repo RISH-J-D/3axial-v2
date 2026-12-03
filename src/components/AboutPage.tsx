@@ -3,6 +3,7 @@ import { PageHeader } from './PageHeader';
 import { StatsSection } from './StatsSection';
 import { Backdrop } from './Backdrop';
 import { SectorCarousel, type SectorItem } from './SectorCarousel';
+import { ScrollReveal } from './ScrollReveal';
 import { ArrowUpRight } from 'lucide-react';
 
 interface AboutPageProps {
@@ -127,36 +128,44 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="space-y-8 sm:space-y-10">
               {/* Header Eyebrow & Bold Heading */}
               <div className="max-w-4xl space-y-3">
-                <div className="flex items-center gap-3">
+                <ScrollReveal delay={0} className="flex items-center gap-3">
                   <span className="w-8 h-[2px] bg-[#f47106]" />
                   <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] font-extrabold text-[#f47106]">
                     Specialised Detailing &amp; Estimation
                   </span>
-                </div>
-                <h2 className="display-lg text-slate-900 text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-[1.1] tracking-tight">
-                  High-quality steel drafting, detailing, and estimation services<span className="text-[#0099ff]">.</span>
-                </h2>
+                </ScrollReveal>
+                <ScrollReveal delay={0.06}>
+                  <h2 className="display-lg text-slate-900 text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-[1.1] tracking-tight">
+                    High-quality steel drafting, detailing, and estimation services<span className="text-[#0099ff]">.</span>
+                  </h2>
+                </ScrollReveal>
               </div>
 
               {/* Two-Column Editorial Spread - Seamlessly Filled Without Gaps */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch pt-2 border-t border-[#929da7]/25">
                 {/* Left Column: Lead Narrative & Full Value Proposition */}
                 <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
-                  <p className="font-display text-lg sm:text-xl md:text-[22px] text-slate-900 font-semibold leading-relaxed tracking-tight">
-                    “At 3 Axial Steel, we specialise in delivering high-quality steel drafting, detailing, and estimation services tailored for diverse construction needs across global markets.”
-                  </p>
+                  <ScrollReveal delay={0}>
+                    <p className="font-display text-lg sm:text-xl md:text-[22px] text-slate-900 font-semibold leading-relaxed tracking-tight">
+                      “At 3 Axial Steel, we specialise in delivering high-quality steel drafting, detailing, and estimation services tailored for diverse construction needs across global markets.”
+                    </p>
+                  </ScrollReveal>
 
-                  <p className="text-slate-700 text-base leading-relaxed font-normal">
-                    Backed by years of experience and a team of dedicated professionals, we provide solutions that enhance structural integrity, reduce fabrication errors, and optimize project timelines.
-                  </p>
+                  <ScrollReveal delay={0.06}>
+                    <p className="text-slate-700 text-base leading-relaxed font-normal">
+                      Backed by years of experience and a team of dedicated professionals, we provide solutions that enhance structural integrity, reduce fabrication errors, and optimize project timelines.
+                    </p>
+                  </ScrollReveal>
 
-                  <p className="text-slate-700 text-base leading-relaxed font-normal">
-                    With every structure we detail, we bring unmatched precision, commitment, and craftsmanship. Our team thrives on delivering architectural and structural steel detailing solutions that are not only technically sound but also on time and quality-assured. We pride ourselves on being a <strong className="text-slate-950 font-bold">one-stop solution</strong> for the construction industry’s steel detailing needs — from concept to construction-ready outputs.
-                  </p>
+                  <ScrollReveal delay={0.12}>
+                    <p className="text-slate-700 text-base leading-relaxed font-normal">
+                      With every structure we detail, we bring unmatched precision, commitment, and craftsmanship. Our team thrives on delivering architectural and structural steel detailing solutions that are not only technically sound but also on time and quality-assured. We pride ourselves on being a <strong className="text-slate-950 font-bold">one-stop solution</strong> for the construction industry’s steel detailing needs — from concept to construction-ready outputs.
+                    </p>
+                  </ScrollReveal>
                 </div>
 
                 {/* Right Column: Scope of Detailing in Premium Box */}
-                <div className="lg:col-span-6 flex flex-col justify-between">
+                <ScrollReveal delay={0.1} className="lg:col-span-6 flex flex-col justify-between">
                   <div className="p-7 sm:p-9 bg-slate-900 text-white rounded-3xl shadow-xl relative overflow-hidden flex flex-col justify-between h-full border border-slate-800">
                     <div className="absolute top-0 right-0 w-36 h-36 bg-[#1270F9]/20 rounded-full blur-3xl pointer-events-none" />
                     <div>
@@ -172,7 +181,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       <span className="text-[#28A44A] font-bold uppercase tracking-wider">100% Code Verified</span>
                     </div>
                   </div>
-                </div>
+                </ScrollReveal>
               </div>
             </div>
 
@@ -187,13 +196,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="absolute bottom-0 right-1 translate-y-1/2 font-mono text-xs text-slate-300 pointer-events-none">+</div>
 
               <div className="max-w-4xl mx-auto space-y-4 px-2">
-                <blockquote className="font-display text-xl sm:text-3xl md:text-[36px] text-slate-900 font-bold leading-[1.24] tracking-tight">
-                  “Experience our work firsthand and witness our efficiency in action — we believe every first-time customer is a customer for life.”
-                </blockquote>
+                <ScrollReveal delay={0}>
+                  <blockquote className="font-display text-xl sm:text-3xl md:text-[36px] text-slate-900 font-bold leading-[1.24] tracking-tight">
+                    “Experience our work firsthand and witness our efficiency in action — we believe every first-time customer is a customer for life.”
+                  </blockquote>
+                </ScrollReveal>
 
-                <p className="font-sans text-sm sm:text-base text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
-                  We are shaping the future of business by building strong foundations through smart structural design and precise steel detailing.
-                </p>
+                <ScrollReveal delay={0.08}>
+                  <p className="font-sans text-sm sm:text-base text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
+                    We are shaping the future of business by building strong foundations through smart structural design and precise steel detailing.
+                  </p>
+                </ScrollReveal>
               </div>
             </div>
 
@@ -203,23 +216,29 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="space-y-6 sm:space-y-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-7xl mx-auto">
                 <div className="max-w-3xl space-y-3">
-                  <div className="flex items-center gap-3">
+                  <ScrollReveal delay={0} className="flex items-center gap-3">
                     <span className="w-8 h-[2px] bg-[#1270F9]" />
                     <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.25em] font-extrabold text-[#1270F9]">
                       Proven Sector Capabilities
                     </span>
-                  </div>
-                  <h3 className="display-md text-slate-900 text-2xl sm:text-4xl font-display font-bold">
-                    Specialized detailing solutions across construction sectors<span className="text-[#1270F9]">.</span>
-                  </h3>
+                  </ScrollReveal>
+                  <ScrollReveal delay={0.06}>
+                    <h3 className="display-md text-slate-900 text-2xl sm:text-4xl font-display font-bold">
+                      Specialized detailing solutions across construction sectors<span className="text-[#1270F9]">.</span>
+                    </h3>
+                  </ScrollReveal>
                 </div>
-                <p className="text-slate-600 text-sm max-w-md leading-relaxed">
-                  With proven expertise at 3 Axial, our detailing capabilities span industrial plants, commercial buildings, and infrastructure projects across 8 specialized construction sectors.
-                </p>
+                <ScrollReveal delay={0.1}>
+                  <p className="text-slate-600 text-sm max-w-md leading-relaxed">
+                    With proven expertise at 3 Axial, our detailing capabilities span industrial plants, commercial buildings, and infrastructure projects across 8 specialized construction sectors.
+                  </p>
+                </ScrollReveal>
               </div>
 
               {/* 3D Auto-Scrolling Sector Showcase with Real Images */}
-              <SectorCarousel items={sectors} />
+              <ScrollReveal delay={0.08}>
+                <SectorCarousel items={sectors} />
+              </ScrollReveal>
             </div>
 
           </div>
@@ -255,19 +274,26 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           {/* Core Pillars / Technology Benchmark */}
           <div className="bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] rounded-3xl p-7 sm:p-10 shadow-sm space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <p className="label text-xs sm:text-sm text-[#f47106] font-bold">Technology Benchmark</p>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 leading-tight tracking-tight">
-                Why Fabricators Partner with <span className="text-[#0099ff]">3 Axial</span><span className="dot">.</span>
-              </h2>
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                Our technology stack and quality protocols set the standard for modern structural steel detailing.
-              </p>
+              <ScrollReveal delay={0}>
+                <p className="label text-xs sm:text-sm text-[#f47106] font-bold">Technology Benchmark</p>
+              </ScrollReveal>
+              <ScrollReveal delay={0.05}>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 leading-tight tracking-tight">
+                  Why Fabricators Partner with <span className="text-[#0099ff]">3 Axial</span><span className="dot">.</span>
+                </h2>
+              </ScrollReveal>
+              <ScrollReveal delay={0.1}>
+                <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+                  Our technology stack and quality protocols set the standard for modern structural steel detailing.
+                </p>
+              </ScrollReveal>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               {coreValues.map((v, idx) => (
-                <div
+                <ScrollReveal
                   key={idx}
+                  delay={idx * 0.08}
                   className={`p-6 sm:p-8 bg-slate-50/70 border border-[#929da7]/30 rounded-3xl flex items-start gap-4 sm:gap-5 hover:bg-white hover:border-[#0099ff] transition-all border-l-4 ${idx % 2 === 0 ? 'border-l-[#0099ff]' : 'border-l-[#f47106]'
                     }`}
                 >
@@ -275,13 +301,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">{v.title}</h3>
                     <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{v.desc}</p>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
 
           {/* Bottom Action CTA */}
-          <div className="bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] rounded-3xl p-7 sm:p-10 shadow-sm text-center space-y-4">
+          <ScrollReveal className="bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] rounded-3xl p-7 sm:p-10 shadow-sm text-center space-y-4">
             <h3 className="display-sm text-slate-900">Need Precision Steel Detailing for Your Project?</h3>
             <p className="lede max-w-xl mx-auto text-sm">
               Our estimation team provides thorough pre-bid tonnage reviews and preliminary Tekla models within 24 to 48 hours.
@@ -295,7 +321,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </Backdrop>

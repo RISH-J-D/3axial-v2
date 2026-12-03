@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { stepCardOnWheel } from '../utils/cardWheelNav';
+import { ScrollReveal } from './ScrollReveal';
 
 interface StickySpiralStandardsProps {
   onOpenEnquire: () => void;
@@ -212,27 +213,33 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
         <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200/60">
             <div>
-              <div className="inline-flex items-center gap-2 mb-2">
+              <ScrollReveal delay={0} className="inline-flex items-center gap-2 mb-2">
                 <span className="w-5 h-[2px] bg-[#0099ff]" />
                 <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] font-extrabold text-[#0099ff]">
                   Engineering Codes
                 </span>
-              </div>
-              <h2 className="display-sm text-slate-900 text-2xl sm:text-3xl lg:text-4xl font-display font-bold leading-tight tracking-tight">
-                Global Structural Code Compliance<span className="text-[#0099ff]">.</span>
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base mt-1.5 max-w-2xl leading-relaxed">
-                Every drawing package is modeled and formatted under strict international jurisdiction standards to ensure zero fabrication clash and guaranteed compliance.
-              </p>
+              </ScrollReveal>
+              <ScrollReveal delay={0.05}>
+                <h2 className="display-sm text-slate-900 text-2xl sm:text-3xl lg:text-4xl font-display font-bold leading-tight tracking-tight">
+                  Global Structural Code Compliance<span className="text-[#0099ff]">.</span>
+                </h2>
+              </ScrollReveal>
+              <ScrollReveal delay={0.1}>
+                <p className="text-slate-600 text-sm sm:text-base mt-1.5 max-w-2xl leading-relaxed">
+                  Every drawing package is modeled and formatted under strict international jurisdiction standards to ensure zero fabrication clash and guaranteed compliance.
+                </p>
+              </ScrollReveal>
             </div>
 
-            <button
-              onClick={onOpenEnquire}
-              className="btn btn-primary self-start inline-flex items-center gap-2 text-xs font-bold py-2.5 px-5 rounded-xl shadow-md cursor-pointer shrink-0"
-            >
-              <span>Consult Engineering Lead</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
+            <ScrollReveal delay={0.12} className="self-start shrink-0">
+              <button
+                onClick={onOpenEnquire}
+                className="btn btn-primary inline-flex items-center gap-2 text-xs font-bold py-2.5 px-5 rounded-xl shadow-md cursor-pointer"
+              >
+                <span>Consult Engineering Lead</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </ScrollReveal>
           </div>
 
           {/* 
@@ -240,6 +247,7 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
             Background is transparent so backdrop image shows through clearly.
             Spiral scrolling happens ONLY when the cursor is directly on a spiral card.
           */}
+          <ScrollReveal delay={0.08}>
           <div
             ref={spiralStageRef}
             onTouchStart={handleTouchStart}
@@ -358,6 +366,7 @@ export const StickySpiralStandards: React.FC<StickySpiralStandardsProps> = ({ on
               })}
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Mobile touch indicator dots */}
           <div className="flex md:hidden items-center justify-center gap-2 pt-2">

@@ -1,17 +1,10 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import type { SiteDef } from './globalMap/WorldScene';
 import { ErrorBoundary } from './ErrorBoundary';
+import { ScrollReveal } from './ScrollReveal';
 
 // three.js is only downloaded once the map is about to scroll into view.
 const WorldScene = lazy(() => import('./globalMap/WorldScene'));
-
-const reveal = {
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }
-};
 
 // at: lon/lat where each site's structure stands, set clear of its neighbours; a leader runs back to the city.
 const SITES: SiteDef[] = [
@@ -50,14 +43,18 @@ export const GlobalDeliveryMap: React.FC = () => {
     >
       <div className="container-x">
         <div className="grid grid-cols-1 gap-6 lg:gap-10 lg:grid-cols-12">
-          <motion.div {...reveal} className="lg:col-span-5">
-            <span className="eyebrow">Global Delivery</span>
-            <h2 className="h-section mt-3 sm:mt-4">Aligned with your <em className="text-brand">working day.</em></h2>
-          </motion.div>
-          <motion.p {...reveal} className="lead lg:col-span-6 lg:col-start-7 lg:pt-8">
+          <div className="lg:col-span-5">
+            <ScrollReveal delay={0}>
+              <span className="eyebrow">Global Delivery</span>
+            </ScrollReveal>
+            <ScrollReveal delay={0.06}>
+              <h2 className="h-section mt-3 sm:mt-4">Aligned with your <em className="text-brand">working day.</em></h2>
+            </ScrollReveal>
+          </div>
+          <ScrollReveal delay={0.1} className="lead lg:col-span-6 lg:col-start-7 lg:pt-8">
             Our dual-shift engineering teams overlap with office hours across North America, Europe and
             Australia — so questions are answered and revisions turned around while your team is online.
-          </motion.p>
+          </ScrollReveal>
         </div>
       </div>
 

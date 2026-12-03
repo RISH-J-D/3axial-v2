@@ -300,8 +300,8 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
         lastWheelTime: lastScrollTime,
         lastEdgeTime,
         onStep: setActiveIndex,
-        stepCooldownMs: 380,
-        edgeSettleMs: 420,
+        stepCooldownMs: 260,
+        edgeSettleMs: 120,
       });
     };
 

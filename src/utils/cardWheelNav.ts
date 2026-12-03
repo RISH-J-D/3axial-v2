@@ -23,8 +23,8 @@ export function stepCardOnWheel(e: WheelEvent, options: StepCardWheelOptions): v
     lastWheelTime,
     lastEdgeTime,
     onStep,
-    stepCooldownMs = 340,
-    edgeSettleMs = 420,
+    stepCooldownMs = 260,
+    edgeSettleMs = 120,
     minDelta = 6,
   } = options;
 

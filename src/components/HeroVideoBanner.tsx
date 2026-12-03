@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { ScrollReveal } from './ScrollReveal';
 
 interface HeroVideoBannerProps {
   onOpenEnquire: () => void;
@@ -49,33 +49,26 @@ export const HeroVideoBanner: React.FC<HeroVideoBannerProps> = ({ onOpenEnquire,
       {/* Hero Content Container - Vertically Centered with Generous Spacing */}
       <div className="relative z-20 max-w-5xl 2xl:max-w-6xl w-full mx-auto px-4 sm:px-8 text-center flex-grow flex flex-col items-center justify-center py-4 sm:py-6 xl:py-8">
         {/* Hero Title with Larger, Bold, Crisp Typography */}
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.32, 0.72, 0, 1] }}
-          className="display-xl text-white mb-2.5 sm:mb-4 xl:mb-6 drop-shadow-xl text-[clamp(1.85rem,min(4.5vw,6.2svh),4.5rem)] font-display font-bold leading-[1.1] break-words"
-        >
-          Precision steel detailing,<br />
-          <span className="text-[#0099ff]">engineered for fabrication</span>
-          <span className="text-[#e8250e]">.</span>
-        </motion.h1>
+        <ScrollReveal delay={0.04} y={32}>
+          <h1 className="display-xl text-white mb-2.5 sm:mb-4 xl:mb-6 drop-shadow-xl text-[clamp(1.85rem,min(4.5vw,6.2svh),4.5rem)] font-display font-bold leading-[1.1] break-words">
+            Precision steel detailing,<br />
+            <span className="text-[#0099ff]">engineered for fabrication</span>
+            <span className="text-[#e8250e]">.</span>
+          </h1>
+        </ScrollReveal>
 
         {/* Subtitle with Increased Readability */}
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-sm sm:text-lg md:text-xl text-slate-100 max-w-3xl mb-4 sm:mb-6 xl:mb-10 leading-relaxed font-normal"
-        >
-          Licensed connection engineering, 3D Tekla BIM modeling, pre-bid estimation, and clash-free shop drawings with guaranteed zero shop-floor rework across North America, Europe and Australia.
-        </motion.p>
+        <ScrollReveal delay={0.1} y={32}>
+          <p className="text-sm sm:text-lg md:text-xl text-slate-100 max-w-3xl mb-4 sm:mb-6 xl:mb-10 leading-relaxed font-normal">
+            Licensed connection engineering, 3D Tekla BIM modeling, pre-bid estimation, and clash-free shop drawings with guaranteed zero shop-floor rework across North America, Europe and Australia.
+          </p>
+        </ScrollReveal>
 
         {/* CTA Buttons */}
-        <motion.div
+        <ScrollReveal
+          delay={0.14}
+          y={28}
           className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-4 sm:mb-6 xl:mb-10"
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
         >
           <button
             onClick={onOpenEnquire}
@@ -92,34 +85,29 @@ export const HeroVideoBanner: React.FC<HeroVideoBannerProps> = ({ onOpenEnquire,
             <span>View Our Projects</span>
             <ArrowUpRight className="w-4 h-4" />
           </button>
-        </motion.div>
+        </ScrollReveal>
 
         {/* Key Stats Row */}
-        <motion.div
-          className="w-full max-w-4xl grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5 pt-3 sm:pt-5 xl:pt-8 border-t border-white/20"
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          <div className="p-3 sm:p-5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/15 text-center shadow-lg">
+        <div className="w-full max-w-4xl grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5 pt-3 sm:pt-5 xl:pt-8 border-t border-white/20">
+          <ScrollReveal delay={0} className="p-3 sm:p-5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/15 text-center shadow-lg">
             <span className="display-sm block text-white font-bold text-xl sm:text-2xl lg:text-3xl">1200+</span>
             <span className="text-[11px] sm:text-xs text-slate-200 font-mono font-medium block mt-1">Projects Delivered</span>
-          </div>
+          </ScrollReveal>
 
-          <div className="p-3 sm:p-5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/15 text-center shadow-lg">
+          <ScrollReveal delay={0.06} className="p-3 sm:p-5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/15 text-center shadow-lg">
             <span className="display-sm block text-emerald-400 font-bold text-lg sm:text-xl lg:text-2xl">PE / SE</span>
             <span className="text-[11px] sm:text-xs text-slate-200 font-mono font-medium block mt-1">Stamped Connections</span>
-          </div>
+          </ScrollReveal>
 
-          <div className="p-3 sm:p-5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/15 text-center shadow-lg flex items-center justify-center">
+          <ScrollReveal delay={0.12} className="p-3 sm:p-5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/15 text-center shadow-lg flex items-center justify-center">
             <span className="display-sm block text-[#0099ff] font-bold text-base sm:text-lg lg:text-xl leading-snug">3-Tier QA/QC Protocol</span>
-          </div>
+          </ScrollReveal>
 
-          <div className="p-3 sm:p-5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/15 text-center shadow-lg">
+          <ScrollReveal delay={0.18} className="p-3 sm:p-5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/15 text-center shadow-lg">
             <span className="display-sm block text-[#e8250e] font-bold text-xl sm:text-2xl lg:text-3xl">24/7</span>
             <span className="text-[11px] sm:text-xs text-slate-200 font-mono font-medium block mt-1">Dual-Shift Support</span>
-          </div>
-        </motion.div>
+          </ScrollReveal>
+        </div>
       </div>
 
       {/* Marquee Standards / Software Ticker Docked at Bottom */}

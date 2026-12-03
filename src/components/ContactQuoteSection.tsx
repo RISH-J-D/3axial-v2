@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { ScrollReveal } from './ScrollReveal';
 
 interface ContactQuoteSectionProps {
   onShowToast: (msg: string) => void;
@@ -50,7 +51,7 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           
           {/* Left Column: Interactive Project Quotation Form */}
-          <div className="lg:col-span-7 bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-10 shadow-sm relative">
+          <ScrollReveal delay={0} className="lg:col-span-7 bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-10 shadow-sm relative">
             <div className="mb-8">
               <span className="eyebrow block mb-2">Direct Estimation Desk</span>
               <h3 className="display-sm text-2xl sm:text-3xl text-slate-900">
@@ -175,101 +176,107 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
                 )}
               </button>
             </form>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Direct Contact Info, Google Maps Locations & Brochure */}
           <div className="lg:col-span-5 space-y-6">
             
             {/* Global Headquarters (Bangalore) Card with Google Maps Link */}
-            <a
-              href="https://maps.app.goo.gl/iiVEUYgx1TT73sG36"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block bg-[#fdfdfe] border border-[#929da7]/35 hover:border-[#0099ff] rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-md transition-all border-l-4 border-l-[#0099ff]"
-              title="Open Bengaluru HQ on Google Maps"
-            >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div>
-                  <span className="label text-[#0099ff] font-bold block text-[11px]">Global Headquarters</span>
-                  <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-[#0099ff] transition-colors mt-0.5">
-                    3Axial Steel Detailing Services Pvt Ltd
-                  </h4>
+            <ScrollReveal delay={0}>
+              <a
+                href="https://maps.app.goo.gl/iiVEUYgx1TT73sG36"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block bg-[#fdfdfe] border border-[#929da7]/35 hover:border-[#0099ff] rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-md transition-all border-l-4 border-l-[#0099ff]"
+                title="Open Bengaluru HQ on Google Maps"
+              >
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div>
+                    <span className="label text-[#0099ff] font-bold block text-[11px]">Global Headquarters</span>
+                    <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-[#0099ff] transition-colors mt-0.5">
+                      3Axial Steel Detailing Services Pvt Ltd
+                    </h4>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#0099ff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#0099ff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
-                17B, 3rd floor, Tech Mahindra Road,<br />
-                Opp. Tata Power Gate No. 01, Electronic City Phase 2,<br />
-                Bengaluru, Karnataka - 560100, India
-              </p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
+                  17B, 3rd floor, Tech Mahindra Road,<br />
+                  Opp. Tata Power Gate No. 01, Electronic City Phase 2,<br />
+                  Bengaluru, Karnataka - 560100, India
+                </p>
 
-              <div className="mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-[#0099ff]">
-                <span>View on Google Maps</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </div>
-            </a>
+                <div className="mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-[#0099ff]">
+                  <span>View on Google Maps</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </div>
+              </a>
+            </ScrollReveal>
 
             {/* Coimbatore Branch Office Card with Google Maps Link */}
-            <a
-              href="https://maps.app.goo.gl/gKHvPtPitJQvQEdZ9?g_st=aw"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block bg-[#fdfdfe] border border-[#929da7]/35 hover:border-[#0099ff] rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-md transition-all border-l-4 border-l-emerald-600"
-              title="Open Coimbatore Branch on Google Maps"
-            >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div>
-                  <span className="label text-emerald-600 font-bold block text-[11px]">Branch Office (India)</span>
-                  <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-emerald-600 transition-colors mt-0.5">
-                    Coimbatore Engineering Branch
-                  </h4>
+            <ScrollReveal delay={0.06}>
+              <a
+                href="https://maps.app.goo.gl/gKHvPtPitJQvQEdZ9?g_st=aw"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block bg-[#fdfdfe] border border-[#929da7]/35 hover:border-[#0099ff] rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-md transition-all border-l-4 border-l-emerald-600"
+                title="Open Coimbatore Branch on Google Maps"
+              >
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div>
+                    <span className="label text-emerald-600 font-bold block text-[11px]">Branch Office (India)</span>
+                    <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-emerald-600 transition-colors mt-0.5">
+                      Coimbatore Engineering Branch
+                    </h4>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
-              </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
-                Door No 438 A, 1st Floor, Kamarajar Rd,<br />
-                Peelamedu, Lakshmipuram,<br />
-                Coimbatore, Tamil Nadu - 641004, India
-              </p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
+                  Door No 438 A, 1st Floor, Kamarajar Rd,<br />
+                  Peelamedu, Lakshmipuram,<br />
+                  Coimbatore, Tamil Nadu - 641004, India
+                </p>
 
-              <div className="mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-600">
-                <span>View on Google Maps</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </div>
-            </a>
+                <div className="mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-600">
+                  <span>View on Google Maps</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </div>
+              </a>
+            </ScrollReveal>
 
             {/* USA Branch Office Card with Google Maps Link */}
-            <a
-              href="https://maps.app.goo.gl/QZQ683EXPvxZHiecA"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block bg-[#fdfdfe] border border-[#929da7]/35 hover:border-[#f47106] rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-md transition-all border-l-4 border-l-[#f47106]"
-              title="Open Austin USA Branch Office on Google Maps"
-            >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div>
-                  <span className="label text-[#f47106] font-bold block text-[11px]">USA Branch Office</span>
-                  <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-[#f47106] transition-colors mt-0.5">
-                    North American Operations (Austin, TX)
-                  </h4>
+            <ScrollReveal delay={0.1}>
+              <a
+                href="https://maps.app.goo.gl/QZQ683EXPvxZHiecA"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block bg-[#fdfdfe] border border-[#929da7]/35 hover:border-[#f47106] rounded-3xl p-6 sm:p-7 shadow-xs hover:shadow-md transition-all border-l-4 border-l-[#f47106]"
+                title="Open Austin USA Branch Office on Google Maps"
+              >
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div>
+                    <span className="label text-[#f47106] font-bold block text-[11px]">USA Branch Office</span>
+                    <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg group-hover:text-[#f47106] transition-colors mt-0.5">
+                      North American Operations (Austin, TX)
+                    </h4>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#f47106] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#f47106] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
-              </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
-                5900 BALCONES DR STE 100,<br />
-                AUSTIN, TX 78731, USA
-              </p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-2">
+                  5900 BALCONES DR STE 100,<br />
+                  AUSTIN, TX 78731, USA
+                </p>
 
-              <div className="mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-[#f47106]">
-                <span>View on Google Maps</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </div>
-            </a>
+                <div className="mt-3 pt-3 border-t border-[#929da7]/20 flex items-center gap-1.5 text-xs font-mono font-bold text-[#f47106]">
+                  <span>View on Google Maps</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </div>
+              </a>
+            </ScrollReveal>
 
             {/* Direct Phone & Email */}
-            <div className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
+            <ScrollReveal delay={0.14} className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
               <div>
                 <h4 className="font-display font-bold text-slate-900 text-sm">Direct Phone</h4>
                 <a href="tel:+16506956923" className="text-sm sm:text-base font-mono font-bold text-[#0099ff] hover:text-[#f47106] transition-colors block mt-0.5">
@@ -285,10 +292,10 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
                 </a>
                 <span className="text-xs text-slate-500 font-mono">Drawing files &amp; RFQ submissions</span>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Download Corporate Brochure Card */}
-            <div className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs space-y-3">
+            <ScrollReveal delay={0.18} className="bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs space-y-3">
               <span className="label text-[#0099ff] block font-bold">Capabilities Deck</span>
               <h4 className="font-display font-bold text-slate-900 text-base sm:text-lg">Corporate Brochure & Samples</h4>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -301,7 +308,7 @@ export const ContactQuoteSection: React.FC<ContactQuoteSectionProps> = ({ onShow
                 <span>Download Capability Deck (PDF)</span>
                 <ArrowUpRight className="w-4 h-4 text-[#0099ff]" />
               </button>
-            </div>
+            </ScrollReveal>
 
           </div>
 

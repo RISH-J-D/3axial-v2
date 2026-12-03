@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { TopBar } from './components/TopBar';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -7,6 +7,7 @@ import { Preloader } from './components/Preloader';
 import { HomeSection } from './components/HomeSection';
 import { ToastNotification } from './components/ToastNotification';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { SmoothScrollController, smoothScrollTo } from './components/SmoothScrollController';
 
 // Lazy Loaded Pages & Modals for High Performance
 const AboutPage = lazy(() => import('./components/AboutPage').then(m => ({ default: m.AboutPage })));
@@ -65,13 +66,13 @@ export function App() {
 
   const handleTabChange = (tabId: string) => {
     if (tabId === activeTab) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      smoothScrollTo(0);
       return;
     }
 
     setIsChangingPage(true);
     setActiveTab(tabId);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    smoothScrollTo(0, true);
 
     setTimeout(() => {
       setIsChangingPage(false);
@@ -79,7 +80,9 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fdfdfe] text-[#0f172a] font-sans antialiased relative selection:bg-[#0099ff]/25 selection:text-slate-900">
+    <MotionConfig reducedMotion="user">
+      <SmoothScrollController />
+      <div className="min-h-screen flex flex-col bg-[#fdfdfe] text-[#0f172a] font-sans antialiased relative selection:bg-[#0099ff]/25 selection:text-slate-900">
       {/* 1. Initial High-Tech Steel Preloader */}
       {isInitialLoading && (
         <Preloader onComplete={() => setIsInitialLoading(false)} />
@@ -221,6 +224,7 @@ export function App() {
         onClose={() => setToastMessage(null)}
       />
     </div>
+    </MotionConfig>
   );
 }
 

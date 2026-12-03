@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { ScrollReveal } from './ScrollReveal';
 
 export interface DeckCardItem {
   id: string | number;
@@ -34,12 +35,16 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
         className="w-full max-w-[100rem] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 xl:gap-4 py-4 items-stretch"
         style={{ perspective: 1400 }}
       >
-        {items.map((item) => {
+        {items.map((item, idx) => {
           const isFlipped = flippedCardId === item.id;
 
           return (
-            <div
+            <ScrollReveal
               key={item.id}
+              delay={idx * 0.06}
+              className="relative h-full min-h-[375px] w-full"
+            >
+            <div
               onPointerEnter={(e) => {
                 lastPointerType.current = e.pointerType;
                 if (e.pointerType === 'mouse') {
@@ -209,13 +214,14 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
                 </div>
               </motion.div>
             </div>
+            </ScrollReveal>
           );
         })}
       </div>
 
       {/* Single Unified Action Button Below All Cards - Visible and Neat */}
       {onAction && (
-        <div className="mt-6 sm:mt-8 flex justify-center">
+        <ScrollReveal delay={0.12} className="mt-6 sm:mt-8 flex justify-center">
           <button
             onClick={() => onAction()}
             className="btn btn-accent px-8 sm:px-9 py-3 sm:py-3.5 text-sm sm:text-base font-bold shadow-md hover:scale-105 transition-all inline-flex items-center gap-2"
@@ -223,7 +229,7 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
             <span>Discuss a Project</span>
             <ArrowRight className="w-4 h-4" />
           </button>
-        </div>
+        </ScrollReveal>
       )}
     </div>
   );
