@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { stepCardOnWheel } from '../utils/cardWheelNav';
 
 export interface UpcomingProject {
   id: string;
@@ -410,6 +411,9 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
   const dragDistanceRef = useRef(0);
   const didDragRef = useRef(false);
   const wheelTimerRef = useRef<number | null>(null);
+  const wheelPassIdxRef = useRef<number | null>(null);
+  const lastWheelStepRef = useRef<number>(0);
+  const lastWheelEdgeRef = useRef<number>(0);
 
   // Resize handler
   useEffect(() => {
@@ -611,7 +615,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
     window.addEventListener('pointercancel', onPointerUp);
   };
 
-  // Wheel handling: horizontal wheel/trackpad swipe rotates smoothly, vertical wheel scrolls page
+  // Wheel handling: horizontal swipe/Shift+wheel spins continuously; mouse scroll wheel steps smoothly and exits cleanly at edges
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -620,7 +624,6 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
       const absX = Math.abs(e.deltaX);
       const absY = Math.abs(e.deltaY);
 
-      // Only intercept horizontal trackpad gestures or Shift+wheel so vertical page scroll never traps
       if (absX > absY || e.shiftKey) {
         e.preventDefault();
         const delta = e.shiftKey ? e.deltaY : e.deltaX;
@@ -636,7 +639,27 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
           s.aim = Math.round(s.aim === null ? s.pos : s.aim);
           s.lastTouch = performance.now();
         }, 200);
+        return;
       }
+
+      if (wheelPassIdxRef.current === null) {
+        wheelPassIdxRef.current = e.deltaY > 0 ? 0 : itemCount - 1;
+      }
+      const currentPassIdx = wheelPassIdxRef.current;
+
+      stepCardOnWheel(e, {
+        currentIdx: currentPassIdx,
+        maxIdx: itemCount - 1,
+        lastWheelTime: lastWheelStepRef,
+        lastEdgeTime: lastWheelEdgeRef,
+        stepCooldownMs: 260,
+        edgeSettleMs: 420,
+        onStep: (nextIdx) => {
+          const dir = nextIdx > currentPassIdx ? 1 : -1;
+          wheelPassIdxRef.current = nextIdx;
+          step(dir);
+        },
+      });
     };
 
     el.addEventListener('wheel', onWheel, { passive: false });
@@ -644,7 +667,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
       el.removeEventListener('wheel', onWheel);
       if (wheelTimerRef.current) window.clearTimeout(wheelTimerRef.current);
     };
-  }, [cardW, gap]);
+  }, [itemCount, step]);
 
   return (
     <div className="w-full relative py-6 sm:py-8 select-none overflow-hidden">
@@ -697,6 +720,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
         onPointerLeave={() => {
           stateRef.current.hovered = false;
           stateRef.current.lastTouch = performance.now() - 600;
+          wheelPassIdxRef.current = null;
         }}
         className="relative w-full overflow-hidden cursor-grab active:cursor-grabbing"
         style={{

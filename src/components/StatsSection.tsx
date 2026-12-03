@@ -12,9 +12,9 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ flush = false }) => 
       desc: 'AISC 360/341 stamped calculation books across 50 US States and Canada'
     },
     {
-      number: '0%',
+      number: 'High accurate',
       label: 'Shop Floor Rework (QA/QC)',
-      desc: 'Strict 3-tier internal checking protocol guarantees zero fit-up errors'
+      desc: 'Strict 3-tier internal checking protocol guarantees high accuracy'
     },
     {
       number: '1200+',
@@ -38,7 +38,7 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ flush = false }) => 
           }`}
         >
           <div className="mb-2">
-            <span className={`display-sm text-3xl font-display font-medium tracking-tight ${
+            <span className={`display-sm text-2xl xl:text-3xl font-display font-medium tracking-tight leading-tight block ${
               index % 2 === 0 ? 'text-[#0099ff]' : 'text-[#f47106]'
             }`}>
               {item.number}

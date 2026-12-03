@@ -351,19 +351,24 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
             {/* Our Vision Card */}
             <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#0099ff] shadow-sm overflow-hidden flex flex-col hover:border-[#0099ff] transition-all">
-              <div className="relative w-full h-56 sm:h-64 bg-slate-900 overflow-hidden">
+              <div className="relative w-full h-56 sm:h-68 overflow-hidden bg-[#fdfdfe]">
                 <img
-                  src="/vision-3d.png"
-                  alt="3 Axial Detailing 3D Structural Blueprint Vision"
+                  src="/vision.jpg"
+                  alt="Precision steel bridge framing, gears, and pocket watch representing timely vision"
                   loading="lazy"
                   decoding="async"
+                  style={{
+                    WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%)',
+                    maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%)',
+                  }}
                   className="w-full h-full object-cover"
                 />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#fdfdfe] via-[#fdfdfe]/70 to-transparent" />
               </div>
 
-              <div className="p-8 sm:p-10 space-y-4 flex-grow flex flex-col justify-between">
+              <div className="relative z-10 -mt-10 sm:-mt-12 px-7 pb-8 sm:px-10 sm:pb-10 space-y-4 flex-grow flex flex-col justify-between">
                 <div>
-                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
+                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-3">
                     Our Vision<span className="text-[#0099ff]">.</span>
                   </h3>
                   <p className="font-sans text-lg sm:text-xl text-slate-800 leading-relaxed font-normal">
@@ -375,19 +380,24 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
             {/* Our Mission Card */}
             <div className="rounded-3xl bg-[#fdfdfe] border border-[#929da7]/35 border-t-4 border-t-[#f47106] shadow-sm overflow-hidden flex flex-col hover:border-[#f47106] transition-all">
-              <div className="relative w-full h-56 sm:h-64 bg-slate-900 overflow-hidden">
+              <div className="relative w-full h-56 sm:h-68 overflow-hidden bg-[#fdfdfe]">
                 <img
-                  src="/mission-fabrication.jpg"
-                  alt="3 Axial Detailing Engineers & Fabrication Plant Mission"
+                  src="/mission.jpg"
+                  alt="Structural engineering blueprints, brass dividers, and 3D truss model"
                   loading="lazy"
                   decoding="async"
+                  style={{
+                    WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%)',
+                    maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%)',
+                  }}
                   className="w-full h-full object-cover"
                 />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#fdfdfe] via-[#fdfdfe]/70 to-transparent" />
               </div>
 
-              <div className="p-8 sm:p-10 space-y-4 flex-grow flex flex-col justify-between">
+              <div className="relative z-10 -mt-10 sm:-mt-12 px-7 pb-8 sm:px-10 sm:pb-10 space-y-4 flex-grow flex flex-col justify-between">
                 <div>
-                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-4">
+                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-3">
                     Our Mission<span className="text-[#f47106]">.</span>
                   </h3>
                   <p className="font-sans text-lg sm:text-xl text-slate-800 leading-relaxed font-normal">

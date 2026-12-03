@@ -401,7 +401,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenEnquire 
             onMouseLeave={() => setIsHovered(false)}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="hidden lg:flex relative w-full max-w-[74rem] mx-auto pt-14 h-[630px] xl:h-[37.5rem] items-center justify-center"
+            className="hidden lg:flex relative w-full max-w-[74rem] mx-auto pt-16 pb-12 h-[44.5rem] xl:h-[43rem] items-center justify-center overflow-hidden"
           >
             <div className="relative w-full h-full">
               {services.map((srv, idx) => {

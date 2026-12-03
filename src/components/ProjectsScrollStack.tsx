@@ -626,7 +626,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
             ref={deckStageRef}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="hidden lg:flex relative w-full h-[36rem] pt-24 items-center justify-center"
+            className="hidden lg:block relative w-full h-[41rem] overflow-hidden"
           >
             {projects.map((proj, idx) => {
               const isCurrent = idx === activeIndex;
@@ -634,8 +634,8 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
               const isFuture = idx > activeIndex;
               const depth = activeIndex - idx;
 
-              // Framer Scroll Stack Physics:
-              const translateY = isPast ? -Math.min(depth, 4) * 12 : isCurrent ? 0 : 760;
+              // Framer Scroll Stack Physics (strictly contained inside clipped stage):
+              const translateY = isPast ? -Math.min(depth, 4) * 12 : isCurrent ? 0 : 120;
               const scale = isPast ? 1 - Math.min(depth, 4) * 0.018 : isCurrent ? 1 : 0.985;
               const opacity = isFuture ? 0 : 1;
               const zIndex = isCurrent ? 30 : isPast ? 20 - depth : 10;
@@ -663,9 +663,9 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                     position: 'absolute',
                     left: 0,
                     right: 0,
-                    top: 0,
+                    top: '3.75rem',
                     height: 'auto',
-                    minHeight: '31.5rem',
+                    minHeight: '30.5rem',
                     zIndex,
                     transformOrigin: 'center top',
                     pointerEvents: isCurrent ? 'auto' : isPast ? 'auto' : 'none',
@@ -673,7 +673,7 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
                   }}
                   onClick={isPast ? () => setActiveIndex(idx) : undefined}
                 >
-                  <article className="relative w-full min-h-[31.5rem] pt-[2.75rem] box-border">
+                  <article className="relative w-full min-h-[30.5rem] pt-[2.75rem] box-border">
                     {/* Top Folder Tab Header */}
                     <div
                       style={{
