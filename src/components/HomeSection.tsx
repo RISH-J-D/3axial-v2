@@ -661,7 +661,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             </ScrollReveal>
             <ScrollReveal delay={0.06}>
               <h2 className="display-lg text-slate-900">
-                What our clients say about partnering with 3 Axial<span className="text-[#0099ff]">.</span>
+                Word from clients<span className="text-[#0099ff]">.</span>
               </h2>
             </ScrollReveal>
           </div>
@@ -891,9 +891,9 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
       {/* 10. Start a Project / Scope Banner */}
       <section className="py-12 sm:py-16 border-b border-[#929da7]/30 bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 text-white relative overflow-hidden">
-        <div 
-          aria-hidden="true" 
-          className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_50%,rgba(0,153,255,0.22),transparent_70%)] pointer-events-none" 
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_50%,rgba(0,153,255,0.22),transparent_70%)] pointer-events-none"
         />
         <div className="shell relative z-10 text-center max-w-4xl mx-auto space-y-5">
           <ScrollReveal delay={0}>

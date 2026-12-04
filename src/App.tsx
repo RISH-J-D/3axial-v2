@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { Preloader } from './components/Preloader';
 import { HomeSection } from './components/HomeSection';
 import { ToastNotification } from './components/ToastNotification';
+import { WebsiteAssistant } from './components/WebsiteAssistant';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SmoothScrollController, smoothScrollTo } from './components/SmoothScrollController';
 
@@ -223,6 +224,14 @@ export function App() {
         message={toastMessage}
         onClose={() => setToastMessage(null)}
       />
+
+      {/* 8. Global Website Knowledge Assistant */}
+      {!isInitialLoading && (
+        <WebsiteAssistant
+          onNavigateTab={handleTabChange}
+          onOpenEnquire={() => setIsEnquireOpen(true)}
+        />
+      )}
     </div>
     </MotionConfig>
   );
