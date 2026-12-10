@@ -31,8 +31,16 @@ export function mergeWithDefaults<T>(defaults: T, saved: unknown): T {
   return result as T;
 }
 
-const LEGACY_HERO_VIDEOS = ['/uploads/2025/08/Untitled-1280-x-600-px.mp4', '/hero-banner.mp4'];
-const LEGACY_HERO_POSTERS = ['/uploads/2025/07/Untitled-1280-x-600-px.webp', '/hero-banner-poster.webp'];
+const LEGACY_HERO_VIDEOS = [
+  '/uploads/2025/08/Untitled-1280-x-600-px.mp4',
+  '/hero-banner.mp4',
+  '/hero-banner-2026.mp4',
+];
+const LEGACY_HERO_POSTERS = [
+  '/uploads/2025/07/Untitled-1280-x-600-px.webp',
+  '/hero-banner-poster.webp',
+  '/hero-banner-2026-poster.webp',
+];
 const LEGACY_JAMUNA_IMAGE = '/uploads/2025/07/Untitled-design-2-4.webp';
 const NEXT_JAMUNA_IMAGE = '/uploads/2025/07/jamuna-kumar.webp';
 const LEGACY_JAGATHEESH_IMAGE = '/uploads/2025/07/6.webp';

@@ -28,6 +28,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   exit;
 }
 
+// Block cross-origin browser relays when an Origin header is supplied
+$originHeader = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($originHeader !== '') {
+  $originHost = strtolower((string) (parse_url($originHeader, PHP_URL_HOST) ?? ''));
+  $serverHost = strtolower((string) preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
+  $allowedOrigins = ['3axialsteeldetail.com', 'www.3axialsteeldetail.com', 'localhost', '127.0.0.1'];
+  if ($originHost === '' || (!in_array($originHost, $allowedOrigins, true) && $originHost !== $serverHost)) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'Origin not permitted.']);
+    exit;
+  }
+}
+
 // Load optional server-side config file if present (never exposed publicly)
 $configFile = __DIR__ . '/resend.config.php';
 if (is_file($configFile)) {
@@ -67,27 +80,30 @@ if ($apiKey === '' || $apiKey === 're_YOUR_RESEND_API_KEY_HERE') {
   exit;
 }
 
-// Parse JSON or multipart/form-data payload
+// Parse JSON (capped at 128 KB) or multipart/form-data payload
 $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
 $data = $_POST;
 if (stripos($contentType, 'application/json') !== false) {
-  $rawBody = file_get_contents('php://input');
+  $rawBody = file_get_contents('php://input', false, null, 0, 131072);
   $decoded = json_decode($rawBody ?: '{}', true);
   if (is_array($decoded)) {
     $data = $decoded;
   }
 }
 
-$cleanText = static function ($val, int $maxLen = 4000): string {
+$cleanText = static function ($val, int $maxLen = 4000, bool $singleLine = false): string {
   $str = trim((string) ($val ?? ''));
   $str = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $str) ?? '';
-  return mb_substr($str, 0, $maxLen);
+  if ($singleLine) {
+    $str = preg_replace('/[\r\n]+/', ' ', $str) ?? '';
+  }
+  return mb_substr(trim($str), 0, $maxLen);
 };
 
-$type = strtolower($cleanText($data['type'] ?? '', 32));
-$name = $cleanText($data['name'] ?? '', 120);
-$email = $cleanText($data['email'] ?? '', 160);
-$phone = $cleanText($data['phone'] ?? '', 60);
+$type = strtolower($cleanText($data['type'] ?? '', 32, true));
+$name = $cleanText($data['name'] ?? '', 120, true);
+$email = $cleanText($data['email'] ?? '', 160, true);
+$phone = $cleanText($data['phone'] ?? '', 60, true);
 
 if ($name === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
   http_response_code(400);
@@ -116,10 +132,10 @@ if ($type === 'career') {
     exit;
   }
 
-  $jobTitle = $cleanText($data['jobTitle'] ?? 'General Role', 160);
-  $department = $cleanText($data['department'] ?? '', 120);
-  $location = $cleanText($data['location'] ?? '', 120);
-  $experience = $cleanText($data['experience'] ?? '', 200);
+  $jobTitle = $cleanText($data['jobTitle'] ?? 'General Role', 160, true);
+  $department = $cleanText($data['department'] ?? '', 120, true);
+  $location = $cleanText($data['location'] ?? '', 120, true);
+  $experience = $cleanText($data['experience'] ?? '', 200, true);
 
   // Strict PDF-only resume handling
   if (isset($_FILES['resume']) && $_FILES['resume']['error'] !== UPLOAD_ERR_NO_FILE) {
@@ -195,9 +211,9 @@ if ($type === 'career') {
     'Resume Attached' => count($attachments) > 0 ? $attachments[0]['filename'] . ' (PDF)' : 'No file attached',
   ];
 } else {
-  $company = $cleanText($data['company'] ?? '', 160);
-  $scope = $cleanText($data['scope'] ?? ($data['service'] ?? 'General Enquiry'), 180);
-  $standards = $cleanText($data['standards'] ?? '', 180);
+  $company = $cleanText($data['company'] ?? '', 160, true);
+  $scope = $cleanText($data['scope'] ?? ($data['service'] ?? 'General Enquiry'), 180, true);
+  $standards = $cleanText($data['standards'] ?? '', 180, true);
   $message = $cleanText($data['notes'] ?? ($data['message'] ?? ''), 4000);
 
   $prefix = $type === 'bid' ? 'Project Bid Request' : ($type === 'enquiry' ? 'Home Website Enquiry' : 'Contact Desk Inquiry');
@@ -221,11 +237,10 @@ if ($type === 'career') {
   $rows['Details / Message'] = $message !== '' ? $message : 'No additional notes provided.';
 }
 
-// Resolve public origin for hosted email assets
-$hostHeader = $_SERVER['HTTP_HOST'] ?? '';
-$cleanHost = preg_replace('/[^a-zA-Z0-9.\-:]/', '', (string) $hostHeader) ?: '';
-$isLocalHost = $cleanHost === '' || stripos($cleanHost, 'localhost') !== false || strpos($cleanHost, '127.0.0.1') !== false;
-$siteUrl = $isLocalHost ? 'https://3axialsteeldetail.com' : 'https://' . $cleanHost;
+// Strict domain allowlist for email logo & links (prevents Host header poisoning)
+$rawHost = strtolower((string) preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
+$allowedPublicHosts = ['3axialsteeldetail.com', 'www.3axialsteeldetail.com'];
+$siteUrl = in_array($rawHost, $allowedPublicHosts, true) ? 'https://' . $rawHost : 'https://3axialsteeldetail.com';
 $logoUrl = $siteUrl . '/images/3axial-email-logo.png';
 
 // Escaped template variables
@@ -627,7 +642,7 @@ curl_close($ch);
 
 if ($responseBody === false || $curlErr !== '') {
   http_response_code(502);
-  echo json_encode(['ok' => false, 'error' => 'Could not reach Resend mail server: ' . $curlErr]);
+  echo json_encode(['ok' => false, 'error' => 'Could not reach Resend mail server right now. Please try again shortly.']);
   exit;
 }
 

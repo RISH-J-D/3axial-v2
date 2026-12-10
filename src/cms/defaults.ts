@@ -112,8 +112,8 @@ export const DEFAULT_CMS_CONFIG: CmsConfig = {
         'Accurate 3D Tekla modeling, licensed connection design, pre-bid estimates, and error-free shop drawings — trusted across North America, Europe and Australia.',
       primaryCta: 'Request a Quote',
       secondaryCta: 'View Our Projects',
-      videoUrl: '/hero-banner-2026.mp4',
-      posterUrl: '/hero-banner-2026-poster.webp',
+      videoUrl: '/hero-banner-v3.mp4',
+      posterUrl: '/hero-banner-v3-poster.webp',
       stats: [
         { id: 'hs-1', tag: '01 · Experience', value: '1200+', label: 'Projects Completed', color: '#0099ff' },
         { id: 'hs-2', tag: '02 · Engineering', value: 'PE / SE', label: 'Licensed Connections', color: '#f47106' },

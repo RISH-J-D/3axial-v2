@@ -186,7 +186,7 @@ export function SegmentedControl<T extends string | number>({
 
 const PRESET_ASSETS = [
   { label: 'Select built-in asset...', value: '' },
-  { label: 'Hero Poster Frame', value: '/hero-banner-2026-poster.webp' },
+  { label: 'Hero Poster Frame', value: '/hero-banner-v3-poster.webp' },
   { label: 'Steel Backdrop', value: '/steel-construction-bg.webp' },
   { label: 'Contact Video Poster', value: '/contact us/poster.webp' },
   { label: 'Vision Image', value: '/vision.webp' },
@@ -212,7 +212,7 @@ const PRESET_ASSETS = [
 
 const PRESET_VIDEOS = [
   { label: 'Select built-in video...', value: '' },
-  { label: 'Hero Background Film (3 Axial)', value: '/hero-banner-2026.mp4' },
+  { label: 'Hero Background Film (3 Axial)', value: '/hero-banner-v3.mp4' },
   { label: 'Contact Corporate Film', value: "/contact us/Strength. Accuracy. Speed - That's 3 Axial.mp4" },
 ];
 
