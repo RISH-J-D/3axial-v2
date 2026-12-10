@@ -54,8 +54,8 @@ const TimelineMilestone: React.FC<{
       data-drag-label={srv.title}
       className={`relative flex flex-row-reverse ${
         isContentRight ? 'md:flex-row-reverse' : 'md:flex-row'
-      } items-start md:items-center gap-3 sm:gap-7 lg:gap-12 py-4 sm:py-8 md:min-h-[calc(100svh-var(--header-offset,124px)-110px)] ${
-        isLast ? 'mb-0' : 'mb-8 sm:mb-16'
+      } items-start md:items-center gap-3 sm:gap-7 lg:gap-12 py-3 sm:py-6 md:min-h-[calc(100svh-var(--header-offset,124px)-140px)] ${
+        isLast ? 'mb-0' : 'mb-6 sm:mb-12'
       }`}
     >
       {/* Mobile Stack (< md): Image + Content together; Desktop (md+): Content Side */}
@@ -153,12 +153,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = () => {
 
   return (
     <>
-      <section className="py-6 sm:py-10 px-3 sm:px-8 lg:px-10 bg-transparent relative">
+      <section className="py-3 sm:py-6 px-3 sm:px-8 lg:px-10 bg-transparent relative">
         <div ref={timelineRef} className="max-w-[1380px] mx-auto relative">
           {/* Vertical Track Spine + Animated Scroll Progress Fill */}
           <div
             aria-hidden="true"
-            className="absolute left-[11px] sm:left-4 md:left-1/2 top-8 bottom-8 w-[2px] bg-slate-300 md:-translate-x-1/2 overflow-hidden rounded-full"
+            className="absolute left-[11px] sm:left-4 md:left-1/2 top-6 bottom-8 w-[2px] bg-slate-300 md:-translate-x-1/2 overflow-hidden rounded-full"
           >
             <motion.div
               style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
