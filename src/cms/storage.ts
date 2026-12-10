@@ -46,10 +46,16 @@ function migrateLegacyAssets(config: CmsConfig): CmsConfig {
     config.home.hero.posterUrl = DEFAULT_CMS_CONFIG.home.hero.posterUrl;
   }
   if (Array.isArray(config.team?.members)) {
+    const defaultById = new Map(DEFAULT_CMS_CONFIG.team.members.map((dm) => [dm.id, dm]));
     config.team.members = config.team.members.map((m) => {
-      if (m.image === LEGACY_JAMUNA_IMAGE) return { ...m, image: NEXT_JAMUNA_IMAGE };
-      if (m.image === LEGACY_JAGATHEESH_IMAGE) return { ...m, image: NEXT_JAGATHEESH_IMAGE };
-      return m;
+      let next = m;
+      if (next.image === LEGACY_JAMUNA_IMAGE) next = { ...next, image: NEXT_JAMUNA_IMAGE };
+      if (next.image === LEGACY_JAGATHEESH_IMAGE) next = { ...next, image: NEXT_JAGATHEESH_IMAGE };
+      if (!next.description) {
+        const def = defaultById.get(next.id);
+        if (def?.description) next = { ...next, description: def.description };
+      }
+      return next;
     });
   }
   // Refresh unmodified legacy service copy to exact updated Services copy once

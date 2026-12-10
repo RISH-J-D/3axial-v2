@@ -241,43 +241,57 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'tm-1',
     name: 'Jagatheesh R',
     role: 'President / Owner',
-    image: '/uploads/2025/07/jagatheesh-r.webp'
+    image: '/uploads/2025/07/jagatheesh-r.webp',
+    description:
+      'Founded 3 Axial in 2018 after years of hands-on shop-floor and structural steel experience. Leads company vision, global client partnerships, and final quality standards.'
   },
   {
     id: 'tm-2',
     name: 'Jamuna Kumar',
     role: 'Director',
-    image: '/uploads/2025/07/jamuna-kumar.webp'
+    image: '/uploads/2025/07/jamuna-kumar.webp',
+    description:
+      'Oversees operations, planning, and global client coordination across North America, Europe, and Australia so every project runs smoothly from start to finish.'
   },
   {
     id: 'tm-3',
     name: 'Manoj Kumar',
     role: 'Vice President',
-    image: '/uploads/2025/07/5-1.webp'
+    image: '/uploads/2025/07/5-1.webp',
+    description:
+      'Directs multi-shift production capacity and engineering workflows, helping our teams scale quickly for large commercial and heavy industrial builds.'
   },
   {
     id: 'tm-7',
     name: 'Selva Perumal',
     role: 'Head - Execution & Deliveries',
-    image: '/uploads/2025/07/3.webp'
+    image: '/uploads/2025/07/3.webp',
+    description:
+      'Leads daily detailing execution and our 3-step quality check process so every Tekla model and shop package leaves error-free and on schedule.'
   },
   {
     id: 'tm-4',
     name: 'Anand Kailash',
     role: 'Sr. Project Manager',
-    image: '/uploads/2025/07/4-2.webp'
+    image: '/uploads/2025/07/4-2.webp',
+    description:
+      'Specializes in complex commercial towers, hospitals, and seismic framing under AISC and CISC standards from early 3D models to final fabrication sheets.'
   },
   {
     id: 'tm-5',
     name: 'Sathish Subramanian',
     role: 'Project Manager',
-    image: '/uploads/2025/07/1-3.webp'
+    image: '/uploads/2025/07/1-3.webp',
+    description:
+      'Guides structural and miscellaneous steel teams through fast RFI updates, connection checks, and direct daily support for fabricators.'
   },
   {
     id: 'tm-6',
     name: 'Antony Arokiam Ulaganathan',
     role: 'Project Manager',
-    image: '/uploads/2025/07/2-3.webp'
+    image: '/uploads/2025/07/2-3.webp',
+    description:
+      'Manages heavy industrial, conveyor, and wide-span steel packages in Tekla Structures, ensuring clean shop drawings and accurate CNC files.'
   }
 ];
 

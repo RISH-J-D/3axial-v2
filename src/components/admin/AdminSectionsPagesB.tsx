@@ -253,6 +253,7 @@ export const TeamEditorSection: React.FC<EditorProps> = ({ draft, updateDraft })
           name: 'New Team Lead',
           role: 'Project Manager',
           image: '/uploads/2025/07/3.webp',
+          description: 'Leads steel detailing teams and quality checks from 3D Tekla modeling to shop release.',
         })}
         getTitle={(m) => m.name}
         getSubtitle={(m) => m.role}
@@ -263,6 +264,13 @@ export const TeamEditorSection: React.FC<EditorProps> = ({ draft, updateDraft })
               <TextField label="Full Name" value={item.name} onChange={(name) => update({ name })} />
               <TextField label="Role / Designation" value={item.role} onChange={(role) => update({ role })} />
             </div>
+            <TextField
+              label="Hover Bio / Description"
+              value={item.description ?? ''}
+              onChange={(description) => update({ description })}
+              multiline
+              rows={3}
+            />
             <ImageField label="Portrait Photo" value={item.image} onChange={(image) => update({ image })} />
           </div>
         )}
