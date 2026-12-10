@@ -529,3 +529,10 @@ dialog.brochure-dialog::backdrop {
 [data-cms-center-odd="false"] .ag-grid {
   justify-content: flex-start;
 }
+
+@media (min-width: 1024px) {
+  .team-flex-item {
+    flex: var(--team-grow, 1) 1 0%;
+    min-width: 0;
+  }
+}

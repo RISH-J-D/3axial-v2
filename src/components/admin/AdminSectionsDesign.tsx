@@ -270,7 +270,7 @@ export const DesignAndPhoneSection: React.FC<EditorProps> = ({ draft, updateDraf
         <ImageField label="Global Page Backdrop Image" value={design.backdropImage} onChange={(backdropImage) => setDesign({ backdropImage })} />
       </SectionGroup>
 
-      <SectionGroup title="Phone UI & Responsive Orientation Controls" subtitle="Control mobile grid layout, phone portrait/landscape orientation behavior, header badges, and touch density.">
+      <SectionGroup title="Phone UI & Responsive Orientation Controls" subtitle="Control mobile grid layout, phone portrait/landscape orientation, header badges, and touch density. Test any width live using the Resize slider in the preview toolbar.">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <SegmentedControl
             label="Phone Card Layout"

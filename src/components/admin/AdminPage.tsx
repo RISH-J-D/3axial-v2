@@ -379,8 +379,8 @@ export const AdminPage: React.FC<{ onExitAdmin: () => void }> = ({ onExitAdmin }
 
   return (
     <div className="admin-studio-root min-h-screen bg-slate-100 text-slate-900 flex flex-col">
-      {/* Top Admin Control Header */}
-      <header className="sticky top-0 z-40 bg-slate-950 text-white border-b border-slate-800 px-4 sm:px-6 py-3 shadow-md">
+      {/* Top Admin Control Header (unpinned on narrow mobile so viewport stays usable, sticky on sm+) */}
+      <header className="sm:sticky sm:top-0 z-40 bg-slate-950 text-white border-b border-slate-800 px-3 sm:px-6 py-2.5 sm:py-3 shadow-md">
         <div className="max-w-[1800px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
@@ -411,7 +411,7 @@ export const AdminPage: React.FC<{ onExitAdmin: () => void }> = ({ onExitAdmin }
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setShowPreview((p) => !p)}
