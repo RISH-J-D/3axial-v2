@@ -371,10 +371,16 @@ export const HomeEditorSection: React.FC<EditorProps> = ({ draft, updateDraft })
         </div>
         <TextField label="Global Delivery Description" value={home.globalDescription} onChange={(globalDescription) => setHome({ globalDescription })} multiline rows={2} />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+          <TextField label="Testimonials Eyebrow" value={home.testimonialsEyebrow} onChange={(testimonialsEyebrow) => setHome({ testimonialsEyebrow })} />
+          <TextField label="Enquire Eyebrow" value={home.enquireEyebrow} onChange={(enquireEyebrow) => setHome({ enquireEyebrow })} />
           <TextField label="Enquire Heading" value={home.enquireHeading} onChange={(enquireHeading) => setHome({ enquireHeading })} />
           <TextField label="Brochure Button Label" value={home.brochureButtonLabel} onChange={(brochureButtonLabel) => setHome({ brochureButtonLabel })} />
         </div>
-        <TextField label="Bottom CTA Banner Heading" value={home.bottomHeading} onChange={(bottomHeading) => setHome({ bottomHeading })} />
+        <TextField label="Enquire Description" value={home.enquireDescription} onChange={(enquireDescription) => setHome({ enquireDescription })} multiline rows={2} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+          <TextField label="Bottom CTA Badge" value={home.bottomBadge} onChange={(bottomBadge) => setHome({ bottomBadge })} />
+          <TextField label="Bottom CTA Banner Heading" value={home.bottomHeading} onChange={(bottomHeading) => setHome({ bottomHeading })} />
+        </div>
         <TextField label="Bottom CTA Description" value={home.bottomDescription} onChange={(bottomDescription) => setHome({ bottomDescription })} multiline rows={2} />
       </SectionGroup>
 
@@ -584,8 +590,8 @@ export const ServicesEditorSection: React.FC<EditorProps> = ({ draft, updateDraf
     <div className="space-y-5">
       <SectionGroup
         groupId="services-header"
-        title="Services Page Vertical Timeline Overview"
-        subtitle="The Services page displays only the sticky 'Services.' header and the alternating Image + Content Vertical Timeline milestones below."
+        title="Services Page Header & Vertical Timeline Overview"
+        subtitle="Edit the Services header badge, title, and short summary sentence shown above the alternating vertical timeline."
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <TextField
@@ -599,6 +605,13 @@ export const ServicesEditorSection: React.FC<EditorProps> = ({ draft, updateDraf
             onChange={(title) => setServices({ header: { ...services.header, title } })}
           />
         </div>
+        <TextField
+          label="Header Subtitle (Summary Sentence)"
+          value={services.header.subtitle}
+          onChange={(subtitle) => setServices({ header: { ...services.header, subtitle } })}
+          multiline
+          rows={2}
+        />
       </SectionGroup>
 
       <EntityListEditor

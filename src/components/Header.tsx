@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
               alt="3Axial Steel Detailing"
               fetchPriority="high"
               decoding="async"
-              className="h-7 min-[360px]:h-8 min-[420px]:h-9 sm:h-12 lg:h-12 xl:h-14 2xl:h-16 w-auto object-contain transition-all"
+              className="h-6 min-[360px]:h-7.5 min-[420px]:h-9 sm:h-11 lg:h-10 xl:h-13 2xl:h-16 w-auto object-contain transition-all"
             />
             {phoneUi.phoneHeaderMode !== 'minimal' && (
               <>
@@ -90,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
                   alt="American Institute of Steel Construction"
                   title="AISC Member"
                   decoding="async"
-                  className={`${phoneUi.phoneHeaderMode === 'compact' ? 'hidden sm:block' : 'block'} h-7 min-[360px]:h-7.5 min-[420px]:h-8.5 sm:h-11 lg:h-11 xl:h-13 2xl:h-14 w-auto object-contain shrink-0 hover:scale-105 transition-transform`}
+                  className={`${phoneUi.phoneHeaderMode === 'compact' ? 'hidden sm:block' : 'block'} h-6 min-[360px]:h-7 min-[420px]:h-8.5 sm:h-10 lg:h-9 xl:h-12 2xl:h-14 w-auto object-contain shrink-0 hover:scale-105 transition-transform`}
                 />
                 <div className={`${phoneUi.phoneHeaderMode === 'compact' ? 'hidden sm:block' : 'block'} h-5 sm:h-9 w-px bg-[#929da7]/40 shrink-0`} />
                 <img
@@ -98,14 +98,14 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
                   alt="National Institute of Steel Detailing"
                   title="NISD Member"
                   decoding="async"
-                  className={`${phoneUi.phoneHeaderMode === 'compact' ? 'hidden sm:block' : 'block'} h-7 min-[360px]:h-7.5 min-[420px]:h-8.5 sm:h-11 lg:h-11 xl:h-13 2xl:h-14 w-auto object-contain shrink-0 hover:scale-105 transition-transform`}
+                  className={`${phoneUi.phoneHeaderMode === 'compact' ? 'hidden sm:block' : 'block'} h-6 min-[360px]:h-7 min-[420px]:h-8.5 sm:h-10 lg:h-9 xl:h-12 2xl:h-14 w-auto object-contain shrink-0 hover:scale-105 transition-transform`}
                 />
               </>
             )}
           </div>
 
           {/* Desktop Navigation (Fits cleanly from 1024px small laptops up to 4K TVs with FULL CAPS labels) */}
-          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-0.5 2xl:gap-1.5">
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-0 xl:gap-0.5 2xl:gap-1.5">
             {navItems.map(item => {
               const isActive = activeTab === item.id;
               return (
@@ -113,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenE
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative px-2 xl:px-2.5 2xl:px-3.5 py-2 text-xs xl:text-[13px] 2xl:text-[15px] font-sans font-semibold transition-colors duration-200 tracking-wide whitespace-nowrap ${isActive ? 'text-[#0099ff]' : 'text-slate-800 hover:text-[#0099ff]'
+                  className={`relative px-1.5 xl:px-2.5 2xl:px-3.5 py-2 text-[11px] xl:text-[13px] 2xl:text-[15px] font-sans font-semibold transition-colors duration-200 tracking-wide whitespace-nowrap ${isActive ? 'text-[#0099ff]' : 'text-slate-800 hover:text-[#0099ff]'
                     }`}
                 >
                   <span>{item.label}</span>

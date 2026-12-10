@@ -14,7 +14,7 @@ export const HeroVideoBanner: React.FC<HeroVideoBannerProps> = ({ onOpenEnquire,
   const { hero } = config.home;
   const { phoneUi } = config;
   const resolvedVideoUrl = useResolvedMediaUrl(hero.videoUrl);
-  const statsCols = hero.stats.length <= 2 ? 'grid-cols-2' : hero.stats.length === 3 ? 'grid-cols-2 lg:grid-cols-3' : 'grid-cols-2 lg:grid-cols-4';
+  const statsCols = hero.stats.length <= 2 ? 'grid-cols-2' : hero.stats.length === 3 ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-2 md:grid-cols-4';
 
   return (
     <div

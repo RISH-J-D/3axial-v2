@@ -389,6 +389,7 @@ export const ContactEditorSection: React.FC<EditorProps> = ({ draft, updateDraft
           <TextField label="Quote Desk Heading" value={contact.quoteHeading} onChange={(quoteHeading) => setContact({ quoteHeading })} />
         </div>
         <TextField label="Quote Desk Subtitle" value={contact.quoteSubtitle} onChange={(quoteSubtitle) => setContact({ quoteSubtitle })} multiline rows={2} />
+        <TextField label="Quote Form Submit Button Label" value={contact.quoteSubmitButton} onChange={(quoteSubmitButton) => setContact({ quoteSubmitButton })} />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
           <TextField label="Capabilities Deck Heading" value={contact.deckHeading} onChange={(deckHeading) => setContact({ deckHeading })} />
           <TextField label="Deck Button Label" value={contact.deckButtonLabel} onChange={(deckButtonLabel) => setContact({ deckButtonLabel })} />

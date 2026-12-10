@@ -228,6 +228,7 @@ export const ImageField: React.FC<{
 }> = ({ label, value, onChange }) => {
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
+  const resolvedThumb = useResolvedMediaUrl(value);
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -247,8 +248,8 @@ export const ImageField: React.FC<{
       {label && <span className="block text-xs font-semibold text-slate-700">{label}</span>}
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200 overflow-hidden min-w-0">
         <div className="w-16 h-14 rounded-lg bg-white border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center p-1">
-          {value ? (
-            <img src={value} alt={label || 'Image'} className="w-full h-full object-contain" />
+          {resolvedThumb ? (
+            <img src={resolvedThumb} alt={label || 'Image'} className="w-full h-full object-contain" />
           ) : (
             <ImageIcon className="w-5 h-5 text-slate-300" />
           )}

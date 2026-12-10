@@ -143,7 +143,7 @@ export const AdminPage: React.FC<{ onExitAdmin: () => void }> = ({ onExitAdmin }
 
   const [activeSection, setActiveSection] = useState<AdminSectionId>('home');
   const [showPreview, setShowPreview] = useState(true);
-  const [viewport, setViewport] = useState<PreviewViewport>('phone-portrait');
+  const [viewport, setViewport] = useState<PreviewViewport>('desktop');
   const [previewTab, setPreviewTab] = useState('home');
   const [banner, setBanner] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [selectedHint, setSelectedHint] = useState<{
@@ -319,6 +319,7 @@ export const AdminPage: React.FC<{ onExitAdmin: () => void }> = ({ onExitAdmin }
     if (!hasUnsavedChanges) return;
     if (window.confirm('Discard all unpublished draft edits and revert to live website content?')) {
       discardDraft();
+      setSelectedHint(null);
       notify('Draft changes discarded.');
     }
   };
@@ -326,6 +327,7 @@ export const AdminPage: React.FC<{ onExitAdmin: () => void }> = ({ onExitAdmin }
   const handleReset = () => {
     if (window.confirm('Reset ALL website content, styles, careers, and images back to factory defaults?')) {
       resetToDefaults(session);
+      setSelectedHint(null);
       notify('Restored factory defaults across draft and live website.');
     }
   };
@@ -718,7 +720,7 @@ export const AdminPage: React.FC<{ onExitAdmin: () => void }> = ({ onExitAdmin }
 
         {/* Right Sticky Live Responsive Preview Pane (Desktop / Tablet / Phone Portrait / Phone Landscape) */}
         {showPreview && (
-          <aside className="lg:col-span-4 xl:col-span-5 lg:sticky lg:top-20 h-[540px] sm:h-[640px] lg:h-[calc(100vh-6.5rem)]">
+          <aside className="lg:col-span-4 xl:col-span-5 lg:sticky lg:top-20 h-[min(560px,78dvh)] sm:h-[min(640px,80dvh)] lg:h-[calc(100vh-6.5rem)]">
             <AdminPreviewFrame
               viewport={viewport}
               onChangeViewport={setViewport}

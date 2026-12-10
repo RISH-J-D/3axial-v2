@@ -212,7 +212,7 @@ export const DesignAndPhoneSection: React.FC<EditorProps> = ({ draft, updateDraf
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-2 border-t border-slate-100">
             <SliderField
-              label="Carousel Auto-Advance Interval"
+              label="Showcase Deck Auto-Advance Interval"
               value={design.autoSlideSeconds ?? 3}
               min={0.5}
               max={5}
@@ -221,7 +221,7 @@ export const DesignAndPhoneSection: React.FC<EditorProps> = ({ draft, updateDraf
               onChange={(autoSlideSeconds) => setDesign({ autoSlideSeconds })}
             />
             <div className="space-y-1.5">
-              <span className="block text-xs font-semibold text-slate-700">Auto-Scroll Interval Presets</span>
+              <span className="block text-xs font-semibold text-slate-700">Auto-Scroll Interval Presets (Testimonials fixed at 3s)</span>
               <div className="flex flex-wrap gap-1.5">
                 {[0.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((sec) => {
                   const active = Math.abs((design.autoSlideSeconds ?? 3) - sec) < 0.05;

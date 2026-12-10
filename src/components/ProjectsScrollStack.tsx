@@ -284,11 +284,11 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
             top: 'var(--header-offset, 108px)',
             height: 'calc(100svh - var(--header-offset, 108px))',
           }}
-          className="sticky flex items-center py-2.5 sm:py-4 lg:py-5 overflow-y-auto lg:overflow-visible"
+          className="sticky flex items-center py-2.5 sm:py-4 lg:py-5 overflow-y-auto md:overflow-visible"
         >
-          <div className="w-full h-full max-h-[760px] lg:max-h-[640px] grid grid-cols-[26px_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 sm:gap-x-5 sm:gap-y-4 lg:grid-cols-[minmax(0,0.95fr)_44px_minmax(0,1.1fr)] lg:grid-rows-1 lg:gap-8 xl:gap-12 items-center">
-            {/* ZONE 1: Frameless Content (Top-Right on Mobile/Tablet, Left on Desktop) */}
-            <div className="col-start-2 row-start-1 lg:col-start-1 lg:row-start-1 min-w-0 grid items-center">
+          <div className="w-full h-full max-h-[760px] md:max-h-[640px] grid grid-cols-[26px_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 sm:gap-x-5 sm:gap-y-4 md:grid-cols-[minmax(0,0.95fr)_38px_minmax(0,1.08fr)] md:grid-rows-1 md:gap-6 lg:grid-cols-[minmax(0,0.95fr)_44px_minmax(0,1.1fr)] lg:gap-8 xl:gap-12 items-center">
+            {/* ZONE 1: Frameless Content (Top-Right on Mobile, Left on Tablet Landscape / Desktop) */}
+            <div className="col-start-2 row-start-1 md:col-start-1 md:row-start-1 min-w-0 grid items-center">
               {projects.map((proj, idx) => (
                 <ScrollSyncedContentCard
                   key={proj.id}
@@ -303,8 +303,8 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
               ))}
             </div>
 
-            {/* ZONE 2: Vertical Scroll Progress Stepper Rail (Left Rail on Mobile/Tablet, Middle Between Content & Image on Desktop) */}
-            <div className="col-start-1 row-start-1 row-span-2 lg:col-start-2 lg:row-start-1 lg:row-span-1 relative h-[min(320px,62svh)] lg:h-[340px] flex flex-col justify-between items-center py-1 select-none self-center">
+            {/* ZONE 2: Vertical Scroll Progress Stepper Rail (Left Rail on Phone, Middle Between Content & Image on Tablet/Desktop) */}
+            <div className="col-start-1 row-start-1 row-span-2 md:col-start-2 md:row-start-1 md:row-span-1 relative h-[min(320px,62svh)] md:h-[min(320px,64svh)] lg:h-[340px] flex flex-col justify-between items-center py-1 select-none self-center">
               <div
                 aria-hidden="true"
                 className="absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-[2px] bg-slate-300/90 rounded-full overflow-hidden"
@@ -348,8 +348,8 @@ export const ProjectsScrollStack: React.FC<ProjectsScrollStackProps> = ({ onOpen
               })}
             </div>
 
-            {/* ZONE 3: Frameless Showcase Image / Morphing Sub-Images Grid (Bottom on Mobile/Tablet, Right on Desktop) */}
-            <div className="col-start-2 row-start-2 lg:col-start-3 lg:row-start-1 h-full min-h-[180px] sm:min-h-[240px] lg:max-h-[580px] min-w-0 flex items-center justify-center bg-transparent">
+            {/* ZONE 3: Frameless Showcase Image / Morphing Sub-Images Grid (Bottom on Phone, Right on Tablet/Desktop) */}
+            <div className="col-start-2 row-start-2 md:col-start-3 md:row-start-1 h-full min-h-[160px] sm:min-h-[210px] md:max-h-[56svh] lg:max-h-[580px] min-w-0 flex items-center justify-center bg-transparent">
               <AnimatePresence mode="wait">
                 {galleryMode === 'cover' ? (
                   <motion.div
