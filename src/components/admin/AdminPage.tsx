@@ -384,7 +384,7 @@ export const AdminPage: React.FC<{ onExitAdmin: () => void }> = ({ onExitAdmin }
         <div className="max-w-[1800px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
-              src="/uploads/2025/06/3axial-logo.webp"
+              src={draftConfig.chrome.headerLogo || '/uploads/2025/06/3axial-logo.webp'}
               alt="3 Axial"
               className="h-8 w-auto bg-white rounded-lg px-1.5 py-0.5 object-contain shrink-0"
             />
@@ -726,6 +726,7 @@ export const AdminPage: React.FC<{ onExitAdmin: () => void }> = ({ onExitAdmin }
               onChangeViewport={setViewport}
               previewTab={previewTab}
               onChangeTab={setPreviewTab}
+              draftConfig={draftConfig}
             />
           </aside>
         )}

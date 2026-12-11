@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Monitor, Smartphone, Tablet, RotateCw, MousePointerClick, Play, SlidersHorizontal } from 'lucide-react';
 
+import type { CmsConfig } from '../../cms/types';
+
 export type PreviewViewport = 'desktop' | 'tablet' | 'phone-portrait' | 'phone-landscape' | 'custom';
 
 interface AdminPreviewFrameProps {
@@ -8,6 +10,7 @@ interface AdminPreviewFrameProps {
   onChangeViewport: (vp: PreviewViewport) => void;
   previewTab: string;
   onChangeTab: (tab: string) => void;
+  draftConfig?: CmsConfig;
 }
 
 const PREVIEW_CHANNEL = '3axial-cms-preview-v1';
@@ -35,11 +38,30 @@ export const AdminPreviewFrame: React.FC<AdminPreviewFrameProps> = ({
   onChangeViewport,
   previewTab,
   onChangeTab,
+  draftConfig,
 }) => {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [inspectMode, setInspectMode] = useState(true);
   const [customWidth, setCustomWidth] = useState(420);
   const [customHeight, setCustomHeight] = useState(760);
+  // Keep initial iframe src constant so changing tabs navigates smoothly via BroadcastChannel without full page reloads
+  const [initialIframeSrc] = useState(
+    () => `/?cmsPreview=draft&tab=${encodeURIComponent(previewTab)}`
+  );
+
+  const syncIframeState = () => {
+    try {
+      const ch = new BroadcastChannel(PREVIEW_CHANNEL);
+      ch.postMessage({ type: 'NAVIGATE_TAB', tab: previewTab });
+      ch.postMessage({ type: 'INSPECTOR_MODE', enabled: inspectMode });
+      if (draftConfig) {
+        ch.postMessage({ type: 'DRAFT_UPDATE', payload: draftConfig });
+      }
+      ch.close();
+    } catch {
+      // ignore channel errors
+    }
+  };
 
   useEffect(() => {
     try {
@@ -221,7 +243,8 @@ export const AdminPreviewFrame: React.FC<AdminPreviewFrameProps> = ({
           <iframe
             ref={iframeRef}
             title="Draft Live Website Preview"
-            src={`/?cmsPreview=draft&tab=${encodeURIComponent(previewTab)}`}
+            src={initialIframeSrc}
+            onLoad={syncIframeState}
             className="w-full h-full border-0 bg-white"
           />
         </div>

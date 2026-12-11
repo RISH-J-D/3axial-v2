@@ -926,6 +926,10 @@ export const DEFAULT_CMS_CONFIG: CmsConfig = {
         ],
       },
     ],
+    upcomingEyebrow: 'Upcoming Fabrication & Tender Models',
+    upcomingHeading: 'Upcoming Projects Pipeline',
+    upcomingSubtitle:
+      'Explore 3D structural models currently in pre-bid estimation, advance bill of materials (ABM), and fabrication detailing across North America.',
     upcomingPipeline: [
       { id: 'up-1', image: '/upcoming/image.webp', title: 'Horizon Logistics Hub', category: 'Warehouse & Distribution', location: 'Dallas, TX', tons: '1,450 Tons', description: 'Tall distribution warehouse with clear-span frames, crane bays, and storage mezzanines.', status: 'In Estimation' },
       { id: 'up-2', image: '/upcoming/image copy.webp', title: 'Titan Heavy Processing Facility', category: 'Heavy Industrial', location: 'Birmingham, AL', tons: '2,800 Tons', description: 'Heavy factory framing and crane girders built for high heat and heavy loads.', status: 'In Detailing' },

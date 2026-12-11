@@ -20,7 +20,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   const { projects } = config;
 
   return (
-    <Backdrop src="/steel-construction-bg.webp" opacity={0.20}>
+    <Backdrop>
       {/* Consistent Page Header with White/Slate Surface matching Services, Drawings & About */}
       <div
         data-edit-section="projects"

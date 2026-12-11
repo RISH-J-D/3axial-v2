@@ -16,7 +16,7 @@ export const TeamPage: React.FC<TeamPageProps> = ({
   const { team } = config;
 
   return (
-    <Backdrop src="/steel-construction-bg.webp" opacity={0.20}>
+    <Backdrop>
       <div
         data-edit-section="team"
         data-edit-group="team-header"

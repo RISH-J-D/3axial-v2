@@ -18,7 +18,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   const { services } = config;
 
   return (
-    <Backdrop src="/steel-construction-bg.webp" opacity={0.20}>
+    <Backdrop>
       <div className="relative">
         <div
           data-edit-section="services"
@@ -27,7 +27,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           data-edit-field="Header Badge, Header Title & Subtitle"
         >
           <PageHeader
-            title="Services"
+            title={services.header.title}
             subtitle={services.header.subtitle}
             badge={services.header.badge}
             currentTab="Services"

@@ -35,6 +35,15 @@ export const ProjectsEditorSection: React.FC<EditorProps> = ({ draft, updateDraf
           <TextField label="CTA Heading" value={projects.ctaHeading} onChange={(ctaHeading) => setProjects({ ctaHeading })} />
           <TextField label="CTA Button" value={projects.ctaButton} onChange={(ctaButton) => setProjects({ ctaButton })} />
         </div>
+        <TextField label="CTA Description / Subtitle" value={projects.ctaSubtitle} onChange={(ctaSubtitle) => setProjects({ ctaSubtitle })} multiline rows={2} />
+      </SectionGroup>
+
+      <SectionGroup groupId="projects-pipeline" title="Upcoming Pipeline 3D Carousel Header">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <TextField label="Pipeline Badge / Eyebrow" value={projects.upcomingEyebrow} onChange={(upcomingEyebrow) => setProjects({ upcomingEyebrow })} />
+          <TextField label="Pipeline Heading" value={projects.upcomingHeading} onChange={(upcomingHeading) => setProjects({ upcomingHeading })} />
+        </div>
+        <TextField label="Pipeline Subtitle" value={projects.upcomingSubtitle} onChange={(upcomingSubtitle) => setProjects({ upcomingSubtitle })} multiline rows={2} />
       </SectionGroup>
 
       <EntityListEditor
@@ -145,7 +154,11 @@ export const DrawingsEditorSection: React.FC<EditorProps> = ({ draft, updateDraf
         </div>
         <TextField label="Header Title" value={drawings.header.title} onChange={(title) => setDrawings({ header: { ...drawings.header, title } })} />
         <TextField label="Header Subtitle" value={drawings.header.subtitle} onChange={(subtitle) => setDrawings({ header: { ...drawings.header, subtitle } })} multiline rows={2} />
-        <TextField label="Gallery Heading" value={drawings.sectionHeading} onChange={(sectionHeading) => setDrawings({ sectionHeading })} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+          <TextField label="Gallery Eyebrow" value={drawings.sectionEyebrow} onChange={(sectionEyebrow) => setDrawings({ sectionEyebrow })} />
+          <TextField label="Gallery Heading" value={drawings.sectionHeading} onChange={(sectionHeading) => setDrawings({ sectionHeading })} />
+        </div>
+        <TextField label="Gallery Subtitle" value={drawings.sectionSubtitle} onChange={(sectionSubtitle) => setDrawings({ sectionSubtitle })} multiline rows={2} />
       </SectionGroup>
 
       <EntityListEditor
@@ -240,7 +253,10 @@ export const TeamEditorSection: React.FC<EditorProps> = ({ draft, updateDraft })
         </div>
         <TextField label="Header Title" value={team.header.title} onChange={(title) => setTeam({ header: { ...team.header, title } })} />
         <TextField label="Header Subtitle" value={team.header.subtitle} onChange={(subtitle) => setTeam({ header: { ...team.header, subtitle } })} multiline rows={2} />
-        <TextField label="Leadership Section Heading" value={team.sectionHeading} onChange={(sectionHeading) => setTeam({ sectionHeading })} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <TextField label="Leadership Section Heading" value={team.sectionHeading} onChange={(sectionHeading) => setTeam({ sectionHeading })} />
+          <TextField label="Leadership Section Subtitle" value={team.sectionSubtitle} onChange={(sectionSubtitle) => setTeam({ sectionSubtitle })} />
+        </div>
       </SectionGroup>
 
       <EntityListEditor
@@ -398,10 +414,12 @@ export const ContactEditorSection: React.FC<EditorProps> = ({ draft, updateDraft
         </div>
         <TextField label="Quote Desk Subtitle" value={contact.quoteSubtitle} onChange={(quoteSubtitle) => setContact({ quoteSubtitle })} multiline rows={2} />
         <TextField label="Quote Form Submit Button Label" value={contact.quoteSubmitButton} onChange={(quoteSubmitButton) => setContact({ quoteSubmitButton })} />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+          <TextField label="Capabilities Deck Eyebrow" value={contact.deckEyebrow} onChange={(deckEyebrow) => setContact({ deckEyebrow })} />
           <TextField label="Capabilities Deck Heading" value={contact.deckHeading} onChange={(deckHeading) => setContact({ deckHeading })} />
           <TextField label="Deck Button Label" value={contact.deckButtonLabel} onChange={(deckButtonLabel) => setContact({ deckButtonLabel })} />
         </div>
+        <TextField label="Capabilities Deck Description" value={contact.deckDescription} onChange={(deckDescription) => setContact({ deckDescription })} multiline rows={2} />
         <PdfFileField label="Brochure PDF Document" value={contact.brochureUrl} onChange={(brochureUrl) => setContact({ brochureUrl })} />
       </SectionGroup>
 

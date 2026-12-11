@@ -17,14 +17,21 @@ export const CareersPage: React.FC<CareersPageProps> = ({
   const { careers } = config;
 
   return (
-    <Backdrop src="/steel-construction-bg.webp" opacity={0.20}>
-      <PageHeader
-        title={careers.header.title}
-        subtitle={careers.header.subtitle}
-        badge={careers.header.badge}
-        currentTab="Careers"
-        onNavigateHome={onNavigateHome}
-      />
+    <Backdrop>
+      <div
+        data-edit-section="careers"
+        data-edit-group="careers-header"
+        data-edit-label="Careers Page Header Banner"
+        data-edit-field="Header Badge, Title & Subtitle"
+      >
+        <PageHeader
+          title={careers.header.title}
+          subtitle={careers.header.subtitle}
+          badge={careers.header.badge}
+          currentTab="Careers"
+          onNavigateHome={onNavigateHome}
+        />
+      </div>
 
       <CareersSection onShowToast={onShowToast} />
     </Backdrop>

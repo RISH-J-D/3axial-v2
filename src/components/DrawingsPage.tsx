@@ -18,7 +18,7 @@ export const DrawingsPage: React.FC<DrawingsPageProps> = ({
   const { drawings } = config;
 
   return (
-    <Backdrop src="/steel-construction-bg.webp" opacity={0.20}>
+    <Backdrop>
       <div
         data-edit-section="drawings"
         data-edit-group="drawings-header"

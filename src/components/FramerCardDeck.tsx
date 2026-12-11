@@ -70,8 +70,16 @@ export const FramerCardDeck: React.FC<FramerCardDeckProps> = ({
                   setFlippedCardId((prev) => (prev === item.id ? null : item.id));
                 }
               }}
-              onFocus={() => setFlippedCardId(item.id)}
-              onBlur={() => setFlippedCardId((prev) => (prev === item.id ? null : prev))}
+              onFocus={(e) => {
+                if (lastPointerType.current !== 'touch' && e.currentTarget.matches?.(':focus-visible')) {
+                  setFlippedCardId(item.id);
+                }
+              }}
+              onBlur={() => {
+                if (lastPointerType.current !== 'touch') {
+                  setFlippedCardId((prev) => (prev === item.id ? null : prev));
+                }
+              }}
               tabIndex={0}
               role="button"
               aria-label={`${item.title} - Hover or focus to flip card and view full details`}

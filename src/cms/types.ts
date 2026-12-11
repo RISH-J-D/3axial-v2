@@ -333,6 +333,9 @@ export interface CmsServicesConfig {
 export interface CmsProjectsConfig {
   header: CmsPageHeaderCopy;
   featuredProjects: CmsProjectStackItem[];
+  upcomingEyebrow: string;
+  upcomingHeading: string;
+  upcomingSubtitle: string;
   upcomingPipeline: CmsUpcomingItem[];
   ctaEyebrow: string;
   ctaHeading: string;

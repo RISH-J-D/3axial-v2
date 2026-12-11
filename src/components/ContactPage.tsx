@@ -86,7 +86,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   };
 
   return (
-    <Backdrop src="/steel-construction-bg.webp" opacity={0.20}>
+    <Backdrop>
       <div
         data-edit-section="contact"
         data-edit-group="contact-video"

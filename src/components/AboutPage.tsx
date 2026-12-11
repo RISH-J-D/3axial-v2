@@ -29,7 +29,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   const sectors: SectorItem[] = about.sectors;
 
   return (
-    <Backdrop src="/steel-construction-bg.webp" opacity={0.20}>
+    <Backdrop>
       {/* 
         Sticky Wrapper: Encompasses from the top of About Us down to the end of the 3D Sector Showcase.
         The continuous scrolling ticker sticks to the bottom of the screen throughout this entire range,

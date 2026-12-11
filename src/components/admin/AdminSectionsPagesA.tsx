@@ -529,6 +529,14 @@ export const AboutEditorSection: React.FC<EditorProps> = ({ draft, updateDraft }
         <TextField label="Quote Subtext" value={about.statementSubtext} onChange={(statementSubtext) => setAbout({ statementSubtext })} multiline rows={2} />
       </SectionGroup>
 
+      <SectionGroup groupId="about-sectors" title="Construction Sectors 3D Showcase Header">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <TextField label="Sectors Eyebrow" value={about.sectorsEyebrow} onChange={(sectorsEyebrow) => setAbout({ sectorsEyebrow })} />
+          <TextField label="Sectors Heading" value={about.sectorsHeading} onChange={(sectorsHeading) => setAbout({ sectorsHeading })} />
+        </div>
+        <TextField label="Sectors Subtitle" value={about.sectorsSubtitle} onChange={(sectorsSubtitle) => setAbout({ sectorsSubtitle })} multiline rows={2} />
+      </SectionGroup>
+
       <EntityListEditor
         groupId="about-sectors"
         title="Construction Sectors Showcase (3D Coverflow + Images)"

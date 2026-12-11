@@ -721,7 +721,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
   };
 
   return (
-    <Backdrop src="/steel-construction-bg.webp" opacity={0.22} className="space-y-0">
+    <Backdrop className="space-y-0">
       {sectionOrder.map((key) => {
         const node = renderSection(key);
         if (!node) return null;

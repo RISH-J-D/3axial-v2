@@ -38,6 +38,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
 
   const items = config.projects.upcomingPipeline;
   const itemCount = items.length || 1;
+  const autoSlideSeconds = Math.max(0.5, config.design.autoSlideSeconds ?? 3);
 
   // Responsive container sizing
   const [containerSize, setContainerSize] = useState({ w: 1200, h: 560 });
@@ -53,7 +54,7 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
   const opacityFalloff = 0.65;
   const blurEdge = 4.5;
   const darkening = 0.55;
-  const driftSpeed = 1 / 3; // Advance smoothly 1 card every 3 seconds
+  const driftSpeed = 1 / autoSlideSeconds; // Synced to Admin auto-advance interval (default 3s)
 
   const maxScale = containerSize.w >= 1700 ? 1.28 : containerSize.w >= 1440 ? 1.12 : 1;
   const scaleRatio = Math.min(maxScale, containerSize.w / 1100, containerSize.h / 540);
@@ -346,16 +347,16 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
           <div>
             <ScrollReveal delay={0} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f47106]/10 text-[#f47106] text-xs font-mono font-bold tracking-wider uppercase mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-[#f47106]" />
-              <span>Upcoming Fabrication &amp; Tender Models</span>
+              <span>{config.projects.upcomingEyebrow || 'Upcoming Fabrication & Tender Models'}</span>
             </ScrollReveal>
             <ScrollReveal delay={0.05}>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
-                Upcoming Projects Pipeline<span className="text-[#0099ff]">.</span>
+                {config.projects.upcomingHeading || 'Upcoming Projects Pipeline'}<span className="text-[#0099ff]">.</span>
               </h2>
             </ScrollReveal>
             <ScrollReveal delay={0.1}>
               <p className="text-slate-600 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
-                Explore 3D structural models currently in pre-bid estimation, advance bill of materials (ABM), and fabrication detailing across North America.
+                {config.projects.upcomingSubtitle}
               </p>
             </ScrollReveal>
           </div>
@@ -426,7 +427,10 @@ export const ArcWaveCarousel: React.FC<ArcWaveCarouselProps> = ({ onOpenEnquire 
         >
           {items.map((project, index) => (
             <div
-              key={`arc-card-${index}`}
+              key={project.id || `arc-card-${index}`}
+              data-drag-list="projects.upcomingPipeline"
+              data-drag-index={index}
+              data-drag-label={project.title}
               ref={el => {
                 cardRefs.current[index] = el;
               }}
