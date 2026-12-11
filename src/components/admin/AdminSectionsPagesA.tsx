@@ -567,6 +567,32 @@ export const AboutEditorSection: React.FC<EditorProps> = ({ draft, updateDraft }
       />
 
       <EntityListEditor
+        groupId="about-stats"
+        title="About Page Key Capability Stats (Single Line Row)"
+        items={about.stats ?? []}
+        onChange={(stats) => setAbout({ stats })}
+        createNew={() => ({
+          id: `ab-s-${Date.now()}`,
+          value: '100%',
+          label: 'New Capability Metric',
+          description: 'Short detail about quality or turnaround.',
+          color: '#0099ff',
+        })}
+        getTitle={(s) => `${s.value} — ${s.label}`}
+        addButtonLabel="Add About Stat Card"
+        renderItemEditor={(item, update) => (
+          <div className="space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <TextField label="Headline / Value" value={item.value} onChange={(value) => update({ value })} />
+              <TextField label="Title / Label" value={item.label} onChange={(label) => update({ label })} />
+              <ColorField label="Top Accent Color" value={item.color ?? '#0099ff'} onChange={(color) => update({ color })} />
+            </div>
+            <TextField label="Description" value={item.description ?? ''} onChange={(description) => update({ description })} multiline rows={2} />
+          </div>
+        )}
+      />
+
+      <EntityListEditor
         groupId="about-highlights"
         title="Technology Benchmark Pillars"
         items={about.highlights}

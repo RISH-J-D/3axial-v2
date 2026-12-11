@@ -1,59 +1,56 @@
 import React from 'react';
 import { ScrollReveal } from './ScrollReveal';
+import { useSiteConfig } from '../cms/SiteConfigContext';
 
 interface StatsSectionProps {
   flush?: boolean;
 }
 
 export const StatsSection: React.FC<StatsSectionProps> = ({ flush = false }) => {
-  const stats = [
-    {
-      number: 'PE / SE',
-      label: 'Licensed Connection Design',
-      desc: 'AISC 360/341 stamped calculation books across 50 US States and Canada'
-    },
-    {
-      number: 'High accurate',
-      label: 'Shop Floor Rework (QA/QC)',
-      desc: 'Strict 3-tier internal checking protocol guarantees high accuracy'
-    },
-    {
-      number: '1200+',
-      label: 'Delivered Projects',
-      desc: 'Commercial towers, industrial plants, stadiums & complex infrastructure'
-    },
-    {
-      number: '100%',
-      label: 'AISC & CISC Code Rigor',
-      desc: 'Clash-free Tekla 3D BIM models with automated DSTV/NC1 CNC data'
-    }
-  ];
+  const { config } = useSiteConfig();
+  const stats = config.about.stats ?? [];
+
+  if (stats.length === 0) return null;
 
   const grid = (
-    <div className="ag-grid ag-user-cols ag-gap-md sm:ag-cols-2 lg:ag-cols-4">
-      {stats.map((item, index) => (
-        <ScrollReveal
-          key={index}
-          delay={index * 0.12}
-          className={`bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs hover:border-[#0099ff] transition-all border-t-4 ${
-            index % 2 === 0 ? 'border-t-[#0099ff]' : 'border-t-[#f47106]'
-          }`}
-        >
-          <div className="mb-2">
-            <span className={`display-sm text-2xl xl:text-3xl font-display font-medium tracking-tight leading-tight block ${
-              index % 2 === 0 ? 'text-[#0099ff]' : 'text-[#f47106]'
-            }`}>
-              {item.number}
-            </span>
-          </div>
-          <h3 className="font-display font-medium text-slate-900 text-base mb-1">
-            {item.label}
-          </h3>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            {item.desc}
-          </p>
-        </ScrollReveal>
-      ))}
+    <div
+      data-edit-section="about"
+      data-edit-group="about-stats"
+      data-edit-label="About Capability Stats Bar"
+      data-edit-field="Edit About KPI Stat Cards (Single Line on Desktop)"
+      className="ag-grid ag-gap-md sm:ag-cols-2 lg:ag-cols-4"
+    >
+      {stats.map((item, index) => {
+        const accent = item.color ?? (index % 2 === 0 ? '#0099ff' : '#f47106');
+        return (
+          <ScrollReveal
+            key={item.id}
+            delay={index * 0.12}
+            data-drag-list="about.stats"
+            data-drag-index={index}
+            data-drag-label={item.label}
+            style={{ borderTopColor: accent }}
+            className="cms-card bg-[#fdfdfe] border border-[#929da7]/35 rounded-3xl p-6 sm:p-7 shadow-xs hover:border-[#0099ff] transition-all border-t-4"
+          >
+            <div className="mb-2">
+              <span
+                style={{ color: accent }}
+                className="display-sm text-2xl xl:text-[28px] font-display font-medium tracking-tight leading-tight block"
+              >
+                {item.value}
+              </span>
+            </div>
+            <h3 className="font-display font-medium text-slate-900 text-base mb-1">
+              {item.label}
+            </h3>
+            {item.description && (
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {item.description}
+              </p>
+            )}
+          </ScrollReveal>
+        );
+      })}
     </div>
   );
 

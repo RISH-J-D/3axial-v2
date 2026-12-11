@@ -45,7 +45,7 @@ export const DrawingsPage: React.FC<DrawingsPageProps> = ({
 
         {/* Quality Standard Note */}
         <div className="shell mt-8 sm:mt-10">
-          <div className="ag-grid ag-user-cols ag-gap-md bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-10 shadow-xs sm:ag-cols-2 lg:ag-cols-4 text-xs text-slate-600">
+          <div className="ag-grid ag-gap-md bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-10 shadow-xs sm:ag-cols-2 lg:ag-cols-4 text-xs text-slate-600">
             {drawings.qualityNotes.map((note, idx) => (
               <ScrollReveal
                 key={note.id}

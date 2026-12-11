@@ -315,6 +315,7 @@ export interface CmsAboutConfig {
   scopeRightTag: string;
   statementQuote: string;
   statementSubtext: string;
+  stats: CmsMetricCard[];
   highlights: CmsMetricCard[];
   sectorsEyebrow: string;
   sectorsHeading: string;

@@ -511,6 +511,36 @@ export const DEFAULT_CMS_CONFIG: CmsConfig = {
       '“Try our team on one project and see the difference for yourself — we work hard so every new client stays with us for the long run.”',
     statementSubtext:
       'We help contractors and fabricators build stronger projects through smart design and clean, easy-to-read steel drawings.',
+    stats: [
+      {
+        id: 'ab-s1',
+        value: 'PE / SE',
+        label: 'Licensed Connection Design',
+        description: 'AISC 360/341 stamped calculation books across 50 US States and Canada',
+        color: '#0099ff',
+      },
+      {
+        id: 'ab-s2',
+        value: 'High accurate',
+        label: 'Shop Floor Rework (QA/QC)',
+        description: 'Strict 3-tier internal checking protocol guarantees high accuracy',
+        color: '#f47106',
+      },
+      {
+        id: 'ab-s3',
+        value: '1200+',
+        label: 'Delivered Projects',
+        description: 'Commercial towers, industrial plants, stadiums & complex infrastructure',
+        color: '#0099ff',
+      },
+      {
+        id: 'ab-s4',
+        value: '100%',
+        label: 'AISC & CISC Code Rigor',
+        description: 'Clash-free Tekla 3D BIM models with automated DSTV/NC1 CNC data',
+        color: '#f47106',
+      },
+    ],
     highlights: [
       {
         id: 'ab-h1',

@@ -280,7 +280,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
             data-edit-group="home-stats"
             data-edit-label="Home Numerical Stats Bar"
             data-edit-field="Home Key Numerical Stats Cards (Add / Edit / Delete)"
-            className="ag-grid ag-user-cols ag-gap-md ag-cols-2 lg:ag-cols-4 max-w-6xl mx-auto text-center"
+            className="ag-grid ag-gap-md ag-cols-2 lg:ag-cols-4 max-w-6xl mx-auto text-center"
           >
             {home.stats.map((st, idx) => (
               <ScrollReveal
