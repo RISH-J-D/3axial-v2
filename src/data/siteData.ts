@@ -243,7 +243,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'President / Owner',
     image: '/uploads/2025/07/jagatheesh-r.webp',
     description:
-      'Founded 3 Axial in 2018 after years of hands-on shop-floor and structural steel experience. Leads company vision, global client partnerships, and final quality standards.'
+      "A structural steel detailing professional with 20+ years of experience across various engineering service companies and leadership positions. Possesses strong expertise in structural steel detailing, engineering services, business strategy, and international client relationships. Leads 3Axial's vision, business growth, operational excellence, and long-term development."
   },
   {
     id: 'tm-2',
@@ -251,7 +251,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Director',
     image: '/uploads/2025/07/jamuna-kumar.webp',
     description:
-      'Oversees operations, planning, and global client coordination across North America, Europe, and Australia so every project runs smoothly from start to finish.'
+      "Plays a key role in the company's leadership and strategic direction. Contributes to organizational development, corporate administration, business planning, and management decisions. Supports the company's sustainable growth and overall business objectives."
   },
   {
     id: 'tm-3',
@@ -259,7 +259,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Vice President',
     image: '/uploads/2025/07/5-1.webp',
     description:
-      'Directs multi-shift production capacity and engineering workflows, helping our teams scale quickly for large commercial and heavy industrial builds.'
+      "A sales and business development professional with 15+ years of experience in the engineering services industry. Specializes in business development, client relationship management, strategic sales, and international market expansion. Drives business opportunities and strengthens 3Axial's presence across USA and Canada."
   },
   {
     id: 'tm-7',
@@ -267,7 +267,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Head - Execution & Deliveries',
     image: '/uploads/2025/07/3.webp',
     description:
-      'Leads daily detailing execution and our 3-step quality check process so every Tekla model and shop package leaves error-free and on schedule.'
+      'A structural steel detailing professional with 14+ years of experience in project execution and delivery management. Specializes in Tekla Structures, SDS2, team leadership, project planning, and quality control. Oversees project execution, resource allocation, and timely delivery.'
   },
   {
     id: 'tm-4',
@@ -275,7 +275,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Sr. Project Manager',
     image: '/uploads/2025/07/4-2.webp',
     description:
-      'Specializes in complex commercial towers, hospitals, and seismic framing under AISC and CISC standards from early 3D models to final fabrication sheets.'
+      'A structural steel detailing professional with 15+ years of experience in large-scale and heavy-tonnage projects. Expertise in Tekla Structures, SDS2, project planning, manpower management, and quality assurance. Leads project teams and ensures efficient execution and on-time delivery.'
   },
   {
     id: 'tm-5',
@@ -283,7 +283,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Project Manager',
     image: '/uploads/2025/07/1-3.webp',
     description:
-      'Guides structural and miscellaneous steel teams through fast RFI updates, connection checks, and direct daily support for fabricators.'
+      'A structural steel detailing professional with 12+ years of experience, specializing in miscellaneous steel detailing. Experienced in Tekla Structures, 3D modelling, team leadership, and project management. Focuses on workflow optimization, quality, and efficient project execution.'
   },
   {
     id: 'tm-6',
@@ -291,7 +291,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Project Manager',
     image: '/uploads/2025/07/2-3.webp',
     description:
-      'Manages heavy industrial, conveyor, and wide-span steel packages in Tekla Structures, ensuring clean shop drawings and accurate CNC files.'
+      'A structural steel detailing professional with 15+ years of experience in the AISC detailing industry. Specializes in Tekla Structures, technical checking, fabrication drawings, quality control, and US client coordination. Focuses on project excellence, team performance, and timely delivery.'
   }
 ];
 

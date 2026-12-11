@@ -32,7 +32,7 @@ function chunkMembers<T>(list: T[], size: number): T[][] {
 }
 
 const SPRING_TRANSITION = {
-  duration: 0.44,
+  duration: 0.42,
   ease: [0.22, 1, 0.36, 1] as const,
 };
 
@@ -50,6 +50,24 @@ export const TeamSection: React.FC = () => {
   const isLeadActive = activeId === lead.id;
   const isOtherActive = activeId !== null && activeId !== lead.id;
 
+  const isDesktopMouse = (pointerType: string) =>
+    pointerType === 'mouse' && typeof window !== 'undefined' && window.innerWidth >= 1024;
+
+  const handleDesktopFocus = (e: React.FocusEvent<HTMLElement>, id: string) => {
+    if (lastPointerType.current !== 'touch' && e.currentTarget.matches?.(':focus-visible')) {
+      setActiveId(id);
+    }
+  };
+
+  const handleDesktopBlur = (e: React.FocusEvent<HTMLElement>, id: string) => {
+    if (lastPointerType.current === 'touch') return;
+    // Ignore blur triggered mid-tap inside the same team card list so sibling cards don't jump before click
+    if (e.relatedTarget instanceof HTMLElement && e.relatedTarget.dataset.dragList === 'team.members') {
+      return;
+    }
+    setActiveId((prev) => (prev === id ? null : prev));
+  };
+
   const renderLeadCard = (item: TeamMember) => {
     const active = activeId === item.id;
     const compactBecauseSiblingHovered = isOtherActive;
@@ -65,10 +83,10 @@ export const TeamSection: React.FC = () => {
         data-drag-label={item.name}
         onPointerEnter={(e) => {
           lastPointerType.current = e.pointerType;
-          if (e.pointerType === 'mouse') setActiveId(item.id);
+          if (isDesktopMouse(e.pointerType)) setActiveId(item.id);
         }}
         onPointerLeave={(e) => {
-          if (e.pointerType === 'mouse') {
+          if (isDesktopMouse(e.pointerType)) {
             setActiveId((prev) => (prev === item.id ? null : prev));
           }
         }}
@@ -76,51 +94,52 @@ export const TeamSection: React.FC = () => {
           lastPointerType.current = e.pointerType;
         }}
         onClick={() => {
-          if (lastPointerType.current !== 'mouse') {
+          if (!isDesktopMouse(lastPointerType.current)) {
             setActiveId((prev) => (prev === item.id ? null : item.id));
           }
         }}
-        onFocus={() => setActiveId(item.id)}
-        onBlur={() => setActiveId((prev) => (prev === item.id ? null : prev))}
+        onFocus={(e) => handleDesktopFocus(e, item.id)}
+        onBlur={(e) => handleDesktopBlur(e, item.id)}
         tabIndex={0}
         style={{ '--team-grow': String(leadGrow) } as React.CSSProperties}
         className={`${
           others.length > 0 ? 'w-full lg:w-auto team-flex-item' : 'max-w-xl mx-auto w-full'
-        } cms-card group relative rounded-2xl p-[2.5px] bg-gradient-to-br from-[#f47106] via-[#0099ff]/80 to-[#0099ff] shadow-[0_20px_50px_-18px_rgba(15,23,42,0.35)] hover:shadow-[0_26px_60px_-16px_rgba(0,153,255,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]`}
+        } cms-card group relative rounded-2xl p-[2.5px] bg-gradient-to-br from-[#f47106] via-[#0099ff]/80 to-[#0099ff] shadow-[0_20px_50px_-18px_rgba(15,23,42,0.35)] hover:shadow-[0_26px_60px_-16px_rgba(0,153,255,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] select-none`}
       >
         <div
-          className={`relative w-full h-full min-h-[340px] sm:min-h-[420px] lg:min-h-[540px] rounded-[14px] overflow-hidden bg-[#fdfdfe] flex flex-col ${
+          className={`relative w-full h-full lg:h-[644px] xl:h-[684px] rounded-[14px] overflow-hidden bg-[#fdfdfe] flex flex-col ${
             active ? 'lg:flex-row' : ''
           }`}
         >
-          {/* Portrait Image Container */}
+          {/* Portrait Image Container — full head/face stays completely uncovered on mobile & desktop */}
           <div
-            className={`relative overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`relative overflow-hidden bg-[#fdfdfe] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               active
-                ? 'h-[280px] sm:h-[340px] lg:h-full lg:w-[50%] shrink-0'
-                : 'w-full h-[340px] sm:h-[420px] lg:h-full flex-1'
+                ? 'w-full h-[270px] sm:h-[320px] lg:h-full lg:w-[46%] shrink-0'
+                : 'w-full h-[380px] sm:h-[440px] lg:h-full lg:flex-1'
             }`}
           >
             <ResolvedPortrait
               src={item.image}
               alt={item.name}
               eager
-              className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className={`w-full h-full object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+                active ? 'object-contain lg:object-cover' : 'object-cover sm:object-contain lg:object-cover'
+              }`}
             />
             {!active && (
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-white/95 via-white/75 to-transparent" />
-            )}
-
-            {!active && (
-              <div className="absolute inset-x-0 bottom-0 z-10 px-5 sm:px-6 pb-4 sm:pb-5 pt-6 text-left">
-                <div className="w-10 h-0.5 rounded-full bg-gradient-to-r from-[#f47106] to-[#0099ff] mb-2 transition-all duration-300" />
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-slate-900 tracking-wide leading-tight mb-1">
-                  {item.name}
-                </h3>
-                <span className="inline-block text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#f47106]">
-                  {item.role}
-                </span>
-              </div>
+              <>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-white/95 via-white/75 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 z-10 px-5 sm:px-6 pb-4 sm:pb-5 pt-4 text-left">
+                  <div className="w-10 h-0.5 rounded-full bg-gradient-to-r from-[#f47106] to-[#0099ff] mb-2 transition-all duration-300" />
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-slate-900 tracking-wide leading-tight mb-1">
+                    {item.name}
+                  </h3>
+                  <span className="inline-block text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#f47106]">
+                    {item.role}
+                  </span>
+                </div>
+              </>
             )}
           </div>
 
@@ -129,21 +148,26 @@ export const TeamSection: React.FC = () => {
             {active && (
               <motion.div
                 key="lead-bio"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="flex-1 bg-white p-5 sm:p-6 lg:p-7 flex flex-col justify-center text-left border-t lg:border-t-0 lg:border-l border-slate-100"
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="flex-1 bg-white p-5 sm:p-6 lg:p-7 flex flex-col justify-center text-left border-t lg:border-t-0 lg:border-l border-slate-100 overflow-y-auto"
               >
-                <div className="w-12 h-0.5 rounded-full bg-gradient-to-r from-[#f47106] to-[#0099ff] mb-3" />
-                <h3 className="font-display font-bold text-xl sm:text-2xl xl:text-[32px] text-slate-900 tracking-wide leading-tight mb-1.5">
+                <div className="flex items-center justify-between gap-2 mb-3 shrink-0">
+                  <div className="w-12 h-0.5 rounded-full bg-gradient-to-r from-[#f47106] to-[#0099ff]" />
+                  <span className="lg:hidden text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    Tap to close
+                  </span>
+                </div>
+                <h3 className="font-display font-bold text-xl sm:text-2xl xl:text-[30px] text-slate-900 tracking-wide leading-tight mb-1.5 shrink-0">
                   {item.name}
                 </h3>
-                <span className="inline-block text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.14em] text-[#f47106] mb-3.5">
+                <span className="inline-block text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.14em] text-[#f47106] mb-3 shrink-0">
                   {item.role}
                 </span>
                 {item.description && (
-                  <p className="text-slate-700 text-sm sm:text-base xl:text-lg leading-relaxed font-normal">
+                  <p className="text-slate-700 text-sm sm:text-base xl:text-[17px] leading-relaxed font-normal">
                     {item.description}
                   </p>
                 )}
@@ -183,122 +207,140 @@ export const TeamSection: React.FC = () => {
           transition={SPRING_TRANSITION}
           className="flex flex-col lg:flex-row gap-5 sm:gap-6 items-stretch"
         >
-          {/* Left Featured Lead */}
+          {/* Left Featured Lead (Jagatheesh R — always visible on every screen size) */}
           {renderLeadCard(lead)}
 
-          {/* Mobile & Tablet (< 1024px): Centered Adaptive Grid (auto-centers odd trailing card + respects Admin Phone UI layout) */}
+          {/* Mobile & Tablet (< 1024px): Adaptive 2-up flex grid. Only the tapped card enlarges to full row width; untouched cards stay compact and smoothly reflow with items-start. */}
           {others.length > 0 && (
-            <div className="lg:hidden ag-grid ag-user-cols ag-gap-md sm:ag-cols-2 items-stretch">
-              {others.map((member, idx) => {
-                const isOrangeFirst = idx % 2 === 0;
-                const isHovered = activeId === member.id;
+            <div className="w-full lg:hidden">
+              <motion.div
+                layout
+                transition={SPRING_TRANSITION}
+                className="flex flex-wrap justify-center items-start gap-3 sm:gap-5"
+              >
+                {others.map((member, idx) => {
+                  const isOrangeFirst = idx % 2 === 0;
+                  const isSelected = activeId === member.id;
 
-                return (
-                  <motion.div
-                    layout
-                    transition={SPRING_TRANSITION}
-                    key={`mob-${member.id}`}
-                    data-drag-list="team.members"
-                    data-drag-index={idx + 1}
-                    data-drag-label={member.name}
-                    onPointerEnter={(e) => {
-                      lastPointerType.current = e.pointerType;
-                      if (e.pointerType === 'mouse') setActiveId(member.id);
-                    }}
-                    onPointerLeave={(e) => {
-                      if (e.pointerType === 'mouse') {
-                        setActiveId((prev) => (prev === member.id ? null : prev));
-                      }
-                    }}
-                    onPointerDown={(e) => {
-                      lastPointerType.current = e.pointerType;
-                    }}
-                    onClick={() => setActiveId((prev) => (prev === member.id ? null : member.id))}
-                    onFocus={() => setActiveId(member.id)}
-                    onBlur={() => setActiveId((prev) => (prev === member.id ? null : prev))}
-                    tabIndex={0}
-                    className={`cms-card group relative rounded-2xl p-[2.5px] shadow-[0_14px_35px_-16px_rgba(15,23,42,0.28)] transition-all duration-300 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] ${
-                      isOrangeFirst
-                        ? 'bg-gradient-to-br from-[#f47106] via-[#f47106]/45 to-[#0099ff]'
-                        : 'bg-gradient-to-br from-[#0099ff] via-[#0099ff]/45 to-[#f47106]'
-                    }`}
-                  >
-                    <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-[#fdfdfe] flex flex-col">
-                      <div className="relative w-full h-[250px] min-[420px]:h-[270px] overflow-hidden shrink-0">
-                        <ResolvedPortrait
-                          src={member.image}
-                          alt={member.name}
-                          eager={idx < 3}
-                          className="w-full h-full object-cover object-top"
-                        />
-                        {!isHovered && (
-                          <>
-                            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white/95 via-white/75 to-transparent" />
-                            <div className="absolute inset-x-0 bottom-0 z-10 px-4 pb-3.5 pt-4 text-left">
+                  return (
+                    <motion.div
+                      layout
+                      transition={SPRING_TRANSITION}
+                      key={`mob-${member.id}`}
+                      data-drag-list="team.members"
+                      data-drag-index={idx + 1}
+                      data-drag-label={member.name}
+                      onPointerDown={(e) => {
+                        lastPointerType.current = e.pointerType;
+                      }}
+                      onClick={() => {
+                        setActiveId((prev) => (prev === member.id ? null : member.id));
+                      }}
+                      onFocus={(e) => handleDesktopFocus(e, member.id)}
+                      onBlur={(e) => handleDesktopBlur(e, member.id)}
+                      tabIndex={0}
+                      className={`cms-card group relative rounded-2xl p-[2.5px] shadow-[0_14px_35px_-16px_rgba(15,23,42,0.28)] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] select-none ${
+                        isSelected
+                          ? 'w-full'
+                          : 'w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)]'
+                      } ${
+                        isOrangeFirst
+                          ? 'bg-gradient-to-br from-[#f47106] via-[#f47106]/45 to-[#0099ff]'
+                          : 'bg-gradient-to-br from-[#0099ff] via-[#0099ff]/45 to-[#f47106]'
+                      }`}
+                    >
+                      <div
+                        className={`relative w-full rounded-[14px] overflow-hidden bg-[#fdfdfe] flex ${
+                          isSelected ? 'flex-row items-stretch' : 'flex-col'
+                        }`}
+                      >
+                        <div
+                          className={`relative overflow-hidden bg-[#fdfdfe] shrink-0 ${
+                            isSelected
+                              ? 'w-[36%] sm:w-[34%] min-h-[195px]'
+                              : 'w-full h-[215px] min-[420px]:h-[240px] sm:h-[265px]'
+                          }`}
+                        >
+                          <ResolvedPortrait
+                            src={member.image}
+                            alt={member.name}
+                            eager={idx < 3}
+                            className="w-full h-full object-cover object-top"
+                          />
+                          {!isSelected && (
+                            <>
+                              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/95 via-white/75 to-transparent" />
+                              <div className="absolute inset-x-0 bottom-0 z-10 px-3 sm:px-4 pb-3 pt-3 text-left">
+                                <div
+                                  className={`w-6 h-0.5 rounded-full mb-1 ${
+                                    isOrangeFirst
+                                      ? 'bg-gradient-to-r from-[#f47106] to-[#0099ff]'
+                                      : 'bg-gradient-to-r from-[#0099ff] to-[#f47106]'
+                                  }`}
+                                />
+                                <h3 className="font-display font-bold text-[13px] sm:text-base text-slate-900 leading-tight mb-0.5">
+                                  {member.name}
+                                </h3>
+                                <span
+                                  className={`block text-[9.5px] sm:text-[10.5px] font-mono font-bold uppercase tracking-[0.08em] leading-tight ${
+                                    isOrangeFirst ? 'text-[#0099ff]' : 'text-[#f47106]'
+                                  }`}
+                                >
+                                  {member.role}
+                                </span>
+                              </div>
+                            </>
+                          )}
+                        </div>
+
+                        {isSelected && (
+                          <motion.div
+                            key={`mob-bio-${member.id}`}
+                            initial={{ opacity: 0, x: 10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                            className="flex-1 bg-white p-3.5 sm:p-5 text-left border-l border-slate-100 min-w-0 flex flex-col justify-center"
+                          >
+                            <div className="flex items-center justify-between gap-2 mb-1.5">
                               <div
-                                className={`w-7 h-0.5 rounded-full mb-1.5 ${
+                                className={`w-7 h-0.5 rounded-full ${
                                   isOrangeFirst
                                     ? 'bg-gradient-to-r from-[#f47106] to-[#0099ff]'
                                     : 'bg-gradient-to-r from-[#0099ff] to-[#f47106]'
                                 }`}
                               />
-                              <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 leading-snug mb-0.5">
-                                {member.name}
-                              </h3>
-                              <span
-                                className={`block text-[10.5px] font-mono font-bold uppercase tracking-[0.1em] leading-snug ${
-                                  isOrangeFirst ? 'text-[#0099ff]' : 'text-[#f47106]'
-                                }`}
-                              >
-                                {member.role}
+                              <span className="text-[9.5px] font-mono uppercase tracking-wider text-slate-400">
+                                Tap to close
                               </span>
                             </div>
-                          </>
-                        )}
-                      </div>
-
-                      <AnimatePresence>
-                        {isHovered && (
-                          <motion.div
-                            key={`mob-bio-${member.id}`}
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                            className="bg-white overflow-hidden border-t border-slate-100"
-                          >
-                            <div className="p-4 text-left">
-                              <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug mb-0.5">
-                                {member.name}
-                              </h3>
-                              <span
-                                className={`block text-[11px] font-mono font-bold uppercase tracking-[0.12em] leading-snug mb-2 ${
-                                  isOrangeFirst ? 'text-[#0099ff]' : 'text-[#f47106]'
-                                }`}
-                              >
-                                {member.role}
-                              </span>
-                              {member.description && (
-                                <p className="text-slate-700 text-sm leading-relaxed font-normal">
-                                  {member.description}
-                                </p>
-                              )}
-                            </div>
+                            <h3 className="font-display font-bold text-[15px] sm:text-lg text-slate-900 leading-snug mb-0.5">
+                              {member.name}
+                            </h3>
+                            <span
+                              className={`block text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.1em] leading-snug mb-2 ${
+                                isOrangeFirst ? 'text-[#0099ff]' : 'text-[#f47106]'
+                              }`}
+                            >
+                              {member.role}
+                            </span>
+                            {member.description && (
+                              <p className="text-slate-700 text-xs sm:text-sm leading-relaxed font-normal">
+                                {member.description}
+                              </p>
+                            )}
                           </motion.div>
                         )}
-                      </AnimatePresence>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
             </div>
           )}
 
-          {/* Desktop (>= 1024px): Horizontal Adaptive Flex Rows with Smooth Neighbor Reflow */}
+          {/* Desktop (>= 1024px): Horizontal Adaptive Flex Rows (Only the hovered card widens; siblings smoothly resize & shift in the same row height) */}
           {others.length > 0 && (
-            <motion.div
-              layout
-              transition={SPRING_TRANSITION}
+            <div
               style={{
                 '--team-grow': String(isLeadActive ? 1.65 : isOtherActive ? 2.4 : 2.15),
               } as React.CSSProperties}
@@ -307,18 +349,16 @@ export const TeamSection: React.FC = () => {
               {otherRows.map((row, rowIdx) => {
                 const rowHasActive = row.some((m) => m.id === activeId);
                 return (
-                  <motion.div
-                    layout
-                    transition={SPRING_TRANSITION}
+                  <div
                     key={`row-${rowIdx}`}
-                    className="flex flex-row gap-6 flex-1 items-stretch"
+                    className="flex flex-row gap-6 items-stretch"
                   >
                     {row.map((member, colIdx) => {
                       const globalIdx = rowIdx * 3 + colIdx;
                       const isOrangeFirst = globalIdx % 2 === 0;
                       const isHovered = activeId === member.id;
                       const isSiblingShrunk = rowHasActive && !isHovered;
-                      const cardGrow = isHovered ? 2.45 : isSiblingShrunk ? 0.78 : 1;
+                      const cardGrow = isHovered ? 2.85 : isSiblingShrunk ? 0.68 : 1;
 
                       return (
                         <motion.div
@@ -330,14 +370,22 @@ export const TeamSection: React.FC = () => {
                           data-drag-label={member.name}
                           onPointerEnter={(e) => {
                             lastPointerType.current = e.pointerType;
-                            if (e.pointerType === 'mouse') setActiveId(member.id);
+                            if (isDesktopMouse(e.pointerType)) setActiveId(member.id);
                           }}
                           onPointerLeave={(e) => {
-                            if (e.pointerType === 'mouse') {
+                            if (isDesktopMouse(e.pointerType)) {
                               setActiveId((prev) => (prev === member.id ? null : prev));
                             }
                           }}
-                          onFocus={() => setActiveId(member.id)}
+                          onPointerDown={(e) => {
+                            lastPointerType.current = e.pointerType;
+                          }}
+                          onClick={() => {
+                            if (!isDesktopMouse(lastPointerType.current)) {
+                              setActiveId((prev) => (prev === member.id ? null : member.id));
+                            }
+                          }}
+                          onFocus={(e) => handleDesktopFocus(e, member.id)}
                           onBlur={() => setActiveId((prev) => (prev === member.id ? null : prev))}
                           tabIndex={0}
                           style={{ '--team-grow': String(cardGrow) } as React.CSSProperties}
@@ -350,14 +398,14 @@ export const TeamSection: React.FC = () => {
                           }`}
                         >
                           <div
-                            className={`relative w-full h-[290px] xl:h-[310px] rounded-[14px] overflow-hidden bg-[#fdfdfe] flex ${
+                            className={`relative w-full h-[310px] xl:h-[330px] rounded-[14px] overflow-hidden bg-[#fdfdfe] flex ${
                               isHovered ? 'flex-row' : 'flex-col'
                             }`}
                           >
                             {/* Portrait Image */}
                             <div
                               className={`relative overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                                isHovered ? 'h-full w-[44%] shrink-0' : 'w-full h-full flex-1'
+                                isHovered ? 'h-full w-[40%] shrink-0' : 'w-full h-full flex-1'
                               }`}
                             >
                               <ResolvedPortrait
@@ -399,7 +447,7 @@ export const TeamSection: React.FC = () => {
                               )}
                             </div>
 
-                            {/* Hover Bio Panel */}
+                            {/* Hover Bio Panel (Only this hovered card shows description & enlarges horizontally) */}
                             <AnimatePresence>
                               {isHovered && (
                                 <motion.div
@@ -408,27 +456,27 @@ export const TeamSection: React.FC = () => {
                                   animate={{ opacity: 1, x: 0 }}
                                   exit={{ opacity: 0, x: 14 }}
                                   transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                                  className="flex-1 bg-white p-5 flex flex-col justify-center text-left border-l border-slate-100 min-w-0"
+                                  className="flex-1 bg-white p-4 xl:p-5 flex flex-col justify-center text-left border-l border-slate-100 min-w-0 overflow-y-auto"
                                 >
                                   <div
-                                    className={`w-8 h-0.5 rounded-full mb-2.5 ${
+                                    className={`w-8 h-0.5 rounded-full mb-2 shrink-0 ${
                                       isOrangeFirst
                                         ? 'bg-gradient-to-r from-[#f47106] to-[#0099ff]'
                                         : 'bg-gradient-to-r from-[#0099ff] to-[#f47106]'
                                     }`}
                                   />
-                                  <h3 className="font-display font-bold text-xl xl:text-[22px] text-slate-900 leading-snug mb-1">
+                                  <h3 className="font-display font-bold text-lg xl:text-xl text-slate-900 leading-snug mb-0.5 shrink-0">
                                     {member.name}
                                   </h3>
                                   <span
-                                    className={`block text-xs xl:text-[13px] font-mono font-bold uppercase tracking-[0.12em] leading-snug mb-3 ${
+                                    className={`block text-[11px] xl:text-xs font-mono font-bold uppercase tracking-[0.12em] leading-snug mb-2 shrink-0 ${
                                       isOrangeFirst ? 'text-[#0099ff]' : 'text-[#f47106]'
                                     }`}
                                   >
                                     {member.role}
                                   </span>
                                   {member.description && (
-                                    <p className="text-slate-700 text-sm xl:text-base leading-relaxed font-normal">
+                                    <p className="text-slate-700 text-[13.5px] xl:text-[15px] leading-relaxed font-normal">
                                       {member.description}
                                     </p>
                                   )}
@@ -439,10 +487,10 @@ export const TeamSection: React.FC = () => {
                         </motion.div>
                       );
                     })}
-                  </motion.div>
+                  </div>
                 );
               })}
-            </motion.div>
+            </div>
           )}
         </motion.div>
       </div>

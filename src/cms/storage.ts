@@ -59,7 +59,16 @@ function migrateLegacyAssets(config: CmsConfig): CmsConfig {
       let next = m;
       if (next.image === LEGACY_JAMUNA_IMAGE) next = { ...next, image: NEXT_JAMUNA_IMAGE };
       if (next.image === LEGACY_JAGATHEESH_IMAGE) next = { ...next, image: NEXT_JAGATHEESH_IMAGE };
-      if (!next.description) {
+      const isOldPlaceholderDesc =
+        !next.description ||
+        next.description.startsWith('Founded 3 Axial in 2018 after years of') ||
+        next.description.startsWith('Oversees operations, planning, and global client') ||
+        next.description.startsWith('Directs multi-shift production capacity') ||
+        next.description.startsWith('Leads daily detailing execution') ||
+        next.description.startsWith('Specializes in complex commercial towers') ||
+        next.description.startsWith('Guides structural and miscellaneous steel teams') ||
+        next.description.startsWith('Manages heavy industrial, conveyor');
+      if (isOldPlaceholderDesc) {
         const def = defaultById.get(next.id);
         if (def?.description) next = { ...next, description: def.description };
       }
